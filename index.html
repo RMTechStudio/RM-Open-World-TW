@@ -83,7 +83,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 @media(max-width:700px){#hud{padding:8px 10px}#hud b{font-size:15px}#sprint{min-width:132px;padding:8px 10px}#minimap{width:96px;height:96px;top:104px}#streetPlate{width:138px;top:208px;padding:5px 6px}#streetName{font-size:12px}#speedNum{font-size:42px}.touch{width:68px;height:68px}.touch svg{width:32px;height:32px}}
 </style></head><body class="picker">
 <div id="game"></div>
-<div id="hud" class="panel"><b>RM OPEN WORLD</b> <span style="color:#ffd84d;font-weight:900">v2.3.5</span><div class="sub"><span id="placeName">台灣</span><br><span id="fps">-- FPS</span> · <span id="worldStats">載入中</span><br><span id="streamState">OSM 串流準備中</span></div></div>
+<div id="hud" class="panel"><b>RM OPEN WORLD</b> <span style="color:#ffd84d;font-weight:900">v2.3.6</span><div class="sub"><span id="placeName">台灣</span><br><span id="fps">-- FPS</span> · <span id="worldStats">載入中</span><br><span id="streamState">OSM 串流準備中</span></div></div>
 <div id="sprint" class="panel"><div id="sprintTitle">衝刺賽</div><div id="sprintInfo">到達黃色光柱<br>-- m · 0.0s</div></div>
 <canvas id="minimap" width="264" height="264"></canvas>
 <div id="streetPlate"><div id="streetName">—</div><div id="streetSub"></div></div>
@@ -98,7 +98,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 <div id="toast"></div>
 
 <div id="globeOverlay">
- <div id="globeHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.5</span></h1>
+ <div id="globeHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.6</span></h1>
   <p>一顆地球，放大到任何城市開車。拖曳旋轉、雙指放大、點地球選出生點。</p>
   <div id="globeSearchRow"><input id="globeSearch" placeholder="搜尋全球地點，例如：東京澀谷" enterkeyhint="search"><button class="btn secondary" id="globeSearchBtn">搜尋</button></div>
   <div id="globeResults"></div>
@@ -116,7 +116,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 </div>
 
 <div id="mapOverlay">
- <div id="mapHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.5</span></h1><p>拖曳地球、放大選出生點，手機即時串流周邊 950m 真實道路、建築與街道物件。</p>
+ <div id="mapHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.6</span></h1><p>拖曳地球、放大選出生點，手機即時串流周邊 950m 真實道路、建築與街道物件。</p>
   <div id="searchRow"><input id="search" placeholder="搜尋全球地點，例如：巴黎凱旋門" enterkeyhint="search"><button class="btn secondary" id="searchBtn">搜尋</button></div>
   <div id="results"></div>
   <div id="presets"></div>
@@ -149,6 +149,8 @@ const cache=new Map();
 const LEFT_CODES=new Set(['jp','gb','au','nz','th','id','my','sg','hk','in','ie','za','ke','tz','ug','bd','lk','np','pk','mt','cy','jm','tt','bs','bb','gy','sr','mz','zw','bw','na','ls','sz','mu','fj','pg','sb','to','ws','ki','mv','bt','mo']);
 const YELLOW_CODES=new Set(['tw','us','ca','mx','ph','kr','br','ar','cl','pe','co','ve','ec','bo','py','uy','gt','hn','sv','ni','cr','pa','do','cu','pr']);
 let REGION={code:'tw',left:false,style:'tw',country:'台灣'};
+const S2T={'这':'這','个':'個','为':'為','国':'國','际':'際','东':'東','车':'車','马':'馬','龙':'龍','门':'門','广':'廣','场':'場','桥':'橋','湾':'灣','线':'線','区':'區','县':'縣','镇':'鎮','岛':'島','滨':'濱','园':'園','学':'學','医':'醫','馆':'館','饭':'飯','乐':'樂','运':'運','动':'動','体':'體','银':'銀','邮':'郵','电':'電','话':'話','视':'視','频':'頻','录':'錄','记':'記','忆':'憶','认':'認','识':'識','语':'語','汉':'漢','简':'簡','书':'書','画':'畫','图':'圖','标':'標','号':'號','码':'碼','达':'達','远':'遠','边':'邊','侧':'側','后':'後','内':'內','间':'間','时':'時','点':'點','钟':'鐘','万':'萬','亿':'億','圆':'圓','币':'幣','价':'價','买':'買','卖':'賣','开':'開','关':'關','闭':'閉','进':'進','过':'過','还':'還','阳':'陽','阴':'陰','云':'雲','风':'風','雾':'霧','临':'臨','济':'濟','宁':'寧','苏':'蘇','沪':'滬','粤':'粵','闽':'閩','赣':'贛','鲁':'魯','晋':'晉','陕':'陝','辽':'遼','庆':'慶','贵':'貴','琼':'瓊','长':'長','宽':'寬','旧':'舊','头':'頭','实':'實','现':'現','发':'發','网':'網','络':'絡','连':'連','选':'選','择':'擇','应':'應','该':'該','让':'讓','给':'給','对':'對','与':'與','从':'從','来':'來','时':'時','会':'會','没':'沒','么':'麼','裡':'裡'};
+function toTW(t){return t?String(t).replace(/[\u4e00-\u9fff]/g,ch=>S2T[ch]||ch):t}
 function heuristicRegion(lat,lon){
  const box=(la0,la1,lo0,lo1)=>lat>=la0&&lat<=la1&&lon>=lo0&&lon<=lo1;
  if(box(21.8,25.4,119.8,122.1))return{code:'tw',country:'台灣'};
@@ -170,21 +172,23 @@ function applyRegion(code,country){
 applyRegion('tw','台灣');
 function biomeAt(lat,lon,median,buildingCount){
  const al=Math.abs(lat);
- if(median>2300||al>60)return'snow';
- if(median>1150)return'alpine';
+ if(median>2150||al>62)return'snow';
  const desertBox=(la0,la1,lo0,lo1)=>lat>=la0&&lat<=la1&&lon>=lo0&&lon<=lo1;
- if(buildingCount<70&&(desertBox(15,32,-17,35)||desertBox(12,32,35,60)||desertBox(-32,-18,112,142)||
-   desertBox(24,37,-118,-103)||desertBox(-30,-17,-72,-65)||desertBox(35,48,47,85)))return'desert';
+ // known arid regions stay desert even in a town (Alice Springs has >70 buildings)
+ if(desertBox(15,32,-17,35)||desertBox(12,32,35,60)||desertBox(-30,-19,128,141)||
+   desertBox(-33,-24,113,124)||desertBox(24,37,-118,-103)||desertBox(-30,-17,-72,-65)||
+   desertBox(35,48,47,85))return'desert';
+ if(median>900)return'alpine';
  if(al<19)return'tropical';
  return'temperate'}
 let BIOME='temperate';
 async function reverseGeocode(lat,lon){
- try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=zh-TW,en&lat=${lat}&lon=${lon}`,
+ try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=zh-TW&lat=${lat}&lon=${lon}`,
    {headers:{'Accept':'application/json'}});
   if(!r.ok)throw new Error(r.status);const a=await r.json();
   const ad=a.address||{};
-  return{name:(ad.city||ad.town||ad.village||ad.suburb||ad.county||a.name||'').trim(),
-   country:ad.country||'',code:(ad.country_code||'').toLowerCase(),display:a.display_name||''};
+  return{name:toTW((ad.city||ad.town||ad.village||ad.suburb||ad.county||a.name||'').trim()),
+   country:toTW(ad.country||''),code:(ad.country_code||'').toLowerCase(),display:toTW(a.display_name||'')};
  }catch(e){const h=heuristicRegion(lat,lon);return{name:'',country:h.country,code:h.code,display:''}}}
 
 // ---------- Leaflet map ----------
@@ -192,20 +196,23 @@ const map=L.map('map',{zoomControl:false}).setView([pick.lat,pick.lon],16);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
 let marker=L.marker([pick.lat,pick.lon],{draggable:true,icon:L.divIcon({className:'',html:'<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:#e6212c;border:3px solid #fff;transform:rotate(-45deg);box-shadow:0 3px 10px rgba(0,0,0,.4)"></div>',iconSize:[26,26],iconAnchor:[13,24]})}).addTo(map);
 function setPick(name,lat,lon,move=true){pick={name,lat,lon};marker.setLatLng([lat,lon]);if(move)map.setView([lat,lon],Math.max(map.getZoom(),16));
- $('pickInfo').innerHTML=`<b>${name}</b><br>${lat.toFixed(5)}, ${lon.toFixed(5)} · 周邊 950m 串流`;
- const h=heuristicRegion(lat,lon);if(h.code)applyRegion(h.code,h.country);
+ if(window.__placeGlobePin)__placeGlobePin(lat,lon);
+ $('pickInfo').innerHTML=`<b>${toTW(name)}</b><br>${lat.toFixed(5)}, ${lon.toFixed(5)} · 周邊 950m 串流`;
+ const h=heuristicRegion(lat,lon);
+ if(h.code)applyRegion(h.code,h.country);
+ else REGION={code:'',country:'',left:false,style:'white'}; // never show previous place's country
  updateGlobeInfo();
  clearTimeout(setPick._rev);
  setPick._rev=setTimeout(async()=>{const r=await reverseGeocode(lat,lon);
   if(Math.abs(pick.lat-lat)>1e-6||Math.abs(pick.lon-lon)>1e-6)return;
   if(r.code)applyRegion(r.code,r.country);
   if(r.name&&(name==='自選地點')){pick.name=r.name;
-   $('pickInfo').innerHTML=`<b>${pick.name}</b><br>${lat.toFixed(5)}, ${lon.toFixed(5)} · 周邊 950m 串流`}
+   $('pickInfo').innerHTML=`<b>${toTW(pick.name)}</b><br>${lat.toFixed(5)}, ${lon.toFixed(5)} · 周邊 950m 串流`}
   updateGlobeInfo()},450)}
 function updateGlobeInfo(){
  const el=$('globeInfo');if(!el)return;
- el.innerHTML=`<b style="font-size:15px">${pick.name}</b>`+
-  (REGION.country?` · ${REGION.country}`:'')+
+ el.innerHTML=`<b style="font-size:15px">${toTW(pick.name)}</b>`+
+  (REGION.country?` · ${toTW(REGION.country)}`:' · 定位中…')+
   `<br>${pick.lat.toFixed(4)}, ${pick.lon.toFixed(4)} · ${REGION.left?'靠左行駛':'靠右行駛'}`+
   `<br><span style="opacity:.75">放大進地圖微調，或直接開始駕駛</span>`}
 marker.on('dragend',()=>{const p=marker.getLatLng();setPick('自選地點',p.lat,p.lng,false)});
@@ -218,14 +225,14 @@ for(const [name,lat,lon] of PRESETS){
  $('globePresets').appendChild(g)}
 async function doSearch(inputId,boxId){
  const q=$(inputId).value.trim();if(!q)return;toast('搜尋中…');
- try{const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=zh-TW,en&q='+encodeURIComponent(q);
+ try{const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=zh-TW&q='+encodeURIComponent(q);
   const r=await fetch(u,{headers:{'Accept':'application/json'}});
   if(!r.ok)throw new Error(r.status);const a=await r.json();
   const box=$(boxId);box.innerHTML='';
   if(!a.length){box.style.display='none';toast('找不到地點，換個關鍵字或點地球選點');return}
-  for(const it of a){const d=document.createElement('div');d.textContent=it.display_name;
+  for(const it of a){const d=document.createElement('div');d.textContent=toTW(it.display_name);
    d.onclick=()=>{box.style.display='none';
-    setPick(it.display_name.split(',').slice(0,2).join(','),+it.lat,+it.lon);
+    setPick(toTW(it.display_name.split(',').slice(0,2).join(',')),+it.lat,+it.lon);
     if(window.__globeGo)__globeGo(+it.lat,+it.lon,true)};box.appendChild(d)}
   box.style.display='block';
  }catch(e){toast('搜尋失敗，點地球或地圖選點')}}
@@ -267,6 +274,34 @@ ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;sc
 let worldGroup=new THREE.Group();scene.add(worldGroup);
 let roadSegments=[],buildings=[],roadPoints=[];
 let propColliders=[],propGrid=new Map(),objectCounts={},trafficLamps=null,smallPropsGroup=null,markingCounts={};
+let obbColliders=[],obbGrid=new Map();
+function addOBB(cx,cz,ux,uz,hw,hd){ // u = local +x axis (width), length along perpendicular
+ const l=Math.hypot(ux,uz)||1;obbColliders.push({cx,cz,ux:ux/l,uz:uz/l,hw,hd})}
+function buildOBBGrid(){obbGrid=new Map();
+ obbColliders.forEach((c,i)=>{const k=Math.floor(c.cx/20)+','+Math.floor(c.cz/20);
+  if(!obbGrid.has(k))obbGrid.set(k,[]);obbGrid.get(k).push(i)})}
+function collideOBB(){const gx=Math.floor(P.pos.x/20),gz=Math.floor(P.pos.z/20),r=0.95;
+ for(let ix=gx-1;ix<=gx+1;ix++)for(let iz=gz-1;iz<=gz+1;iz++){
+  const arr=obbGrid.get(ix+','+iz);if(!arr)continue;
+  for(const i of arr){const c=obbColliders[i];
+   const dx=P.pos.x-c.cx,dz=P.pos.z-c.cz;
+   if(dx*dx+dz*dz>(c.hd+r+2)*(c.hd+r+2))continue;
+   const lx=dx*c.ux+dz*c.uz,lz=-dx*c.uz+dz*c.ux; // lz along length axis
+   const qx=THREE.MathUtils.clamp(lx,-c.hw,c.hw),qz=THREE.MathUtils.clamp(lz,-c.hd,c.hd);
+   let ex=lx-qx,ez=lz-qz;const d2=ex*ex+ez*ez;
+   if(d2>=r*r)continue;
+   let push,nlx,nlz;
+   if(d2>1e-8){const d=Math.sqrt(d2);nlx=ex/d;nlz=ez/d;push=r-d}
+   else{ // centre inside box: exit via nearest face
+    const px=c.hw-Math.abs(lx),pz=c.hd-Math.abs(lz);
+    if(px<pz){nlx=Math.sign(lx)||1;nlz=0;push=px+r}else{nlx=0;nlz=Math.sign(lz)||1;push=pz+r}}
+   const nx=nlx*c.ux-nlz*c.uz,nz=nlx*c.uz+nlz*c.ux;
+   P.pos.x+=nx*push;P.pos.z+=nz*push;
+   const vn=P.vel.x*nx+P.vel.z*nz;
+   if(vn<0){P.vel.x-=vn*nx*1.12;P.vel.z-=vn*nz*1.12;P.vel.multiplyScalar(0.74);
+    if(vn<-3&&navigator.vibrate)navigator.vibrate(40)}
+   const f={x:Math.sin(P.yaw),z:Math.cos(P.yaw)};
+   P.vx=P.vel.x*f.x+P.vel.z*f.z;P.vy=P.vel.x*(-f.z)+P.vel.z*f.x}}}
 
 /* ================= globe home ================= */
 let globeOpen=!params.has('autostart')&&params.get('globe')!=='0';
@@ -318,7 +353,7 @@ globeGroup.add(globePin);
 function placeGlobePin(lat,lon){const v=latLonToVec(lat,lon,102.4);
  globePin.position.copy(v);globePin.lookAt(v.clone().multiplyScalar(2))}
 placeGlobePin(pick.lat,pick.lon);
-let globeQuatT=null,globeVel={x:0,y:0},globeIdle=0,globeDragging=false;
+let globeQuatT=null,globeAnim=null,globeVel={x:0,y:0},globeIdle=0,globeDragging=false;
 function globeGo(lat,lon,zoom=false){
  placeGlobePin(lat,lon);
  const p=latLonToVec(lat,lon,1).normalize();
@@ -327,9 +362,14 @@ function globeGo(lat,lon,zoom=false){
  const roll=Math.atan2(north.x,north.y);
  const qRoll=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),roll);
  globeQuatT=qRoll.multiply(qAlign);globeVel={x:0,y:0};globeIdle=0;
+ // eased fixed-duration fly (raw slerp overshot / left the marker off-screen
+ // for long hops and felt like the start button was dead while it wandered)
+ const ang=globeGroup.quaternion.angleTo(globeQuatT);
+ globeAnim={from:globeGroup.quaternion.clone(),to:globeQuatT.clone(),t:0,
+  dur:THREE.MathUtils.clamp(ang*0.55,0.45,1.35)};
  if(zoom)globeDistT=Math.min(globeDistT,178)}
-window.__globeGo=globeGo;
-globeGo(pick.lat,pick.lon);globeGroup.quaternion.copy(globeQuatT);globeQuatT=null;
+window.__globeGo=globeGo;window.__placeGlobePin=placeGlobePin;
+globeGo(pick.lat,pick.lon);globeGroup.quaternion.copy(globeQuatT);globeQuatT=null;globeAnim=null;
 function showGlobe(){globeOpen=true;playing=false;document.body.classList.add('picker');
  $('globeOverlay').style.display='flex';$('mapOverlay').style.display='none';
  globeGo(pick.lat,pick.lon)}
@@ -350,7 +390,7 @@ map.on('zoomend',()=>{if(!globeOpen&&map.getZoom()<=5)showGlobe()});
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pointers.size===2)lastPinch=0; // fresh pinch baseline
   downAt=performance.now();downXY={x:e.clientX,y:e.clientY};moved=0;
-  globeDragging=true;globeIdle=0;globeQuatT=null;globeVel={x:0,y:0};
+  globeDragging=true;globeIdle=0;globeQuatT=null;globeAnim=null;globeVel={x:0,y:0};
   try{el.setPointerCapture(e.pointerId)}catch(err){}});
  addEventListener('pointermove',e=>{
   if(!globeOpen)return;
@@ -390,24 +430,26 @@ map.on('zoomend',()=>{if(!globeOpen&&map.getZoom()<=5)showGlobe()});
 function updateGlobe(dt){
  if(!globeOpen)return;
  globeIdle+=dt;
- if(globeQuatT){globeGroup.quaternion.slerp(globeQuatT,Math.min(1,dt*3.2));
-  if(globeGroup.quaternion.angleTo(globeQuatT)<0.002)globeQuatT=null}
+ if(globeAnim){globeAnim.t+=dt/globeAnim.dur;
+  const k=Math.min(1,globeAnim.t),e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  globeGroup.quaternion.slerpQuaternions(globeAnim.from,globeAnim.to,e);
+  if(k>=1){globeGroup.quaternion.copy(globeAnim.to);globeAnim=null;globeQuatT=null}}
  else if(!globeDragging){
   if(Math.abs(globeVel.x)>0.002||Math.abs(globeVel.y)>0.002){
    const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(globeVel.x*dt,globeVel.y*dt,0,'YXZ'));
    globeGroup.quaternion.premultiply(q);
    const damp=Math.exp(-dt*2.2);globeVel.x*=damp;globeVel.y*=damp}
-  else if(globeIdle>4){ // slow auto-rotate around earth axis (local Y)
+  else if(globeIdle>4&&!globeAnim){ // slow auto-rotate around earth axis (local Y)
    const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),dt*0.02);
    globeGroup.quaternion.multiply(q)}}
  globeDist+=(globeDistT-globeDist)*Math.min(1,dt*5);
  globeCam.position.set(0,0,globeDist);globeCam.lookAt(0,0,0);
  globePin.scale.setScalar(THREE.MathUtils.clamp(globeDist/240,0.55,1.3));
  {const lbl=$('globePinLabel'),v=new THREE.Vector3();globePin.getWorldPosition(v);
-  if(v.z>14){const pr=v.clone().project(globeCam);
-   lbl.style.display='block';lbl.textContent=pick.name;
-   lbl.style.left=((pr.x*0.5+0.5)*innerWidth)+'px';
-   lbl.style.top=((-pr.y*0.5+0.5)*innerHeight)+'px'}
+  if(v.z>8){const pr=v.clone().project(globeCam);
+   lbl.style.display='block';lbl.textContent=toTW(pick.name);
+   lbl.style.left=THREE.MathUtils.clamp((pr.x*0.5+0.5)*innerWidth,44,innerWidth-44)+'px';
+   lbl.style.top=THREE.MathUtils.clamp((-pr.y*0.5+0.5)*innerHeight,64,innerHeight-64)+'px'}
   else lbl.style.display='none'}
  if(globeDistT<=118&&globeDist<124)showMap(); // zoomed in past threshold -> map picker
 }
@@ -581,6 +623,8 @@ let waterSegs=[],roadCorridorSegs=[]; // collected before terrain mesh for carvi
 function applyTerrainDensity(buildingCount){const T=terrain;if(params.has('debug'))console.log('[density] call',buildingCount,!!T.raw);if(!T.raw)return;
  const range=T.range[1]-T.range[0];
  T.factor=buildingCount>150?(range>160?0.20:0.28):buildingCount>60?0.45:1;
+ if(T.median>900||range>650)T.factor=Math.max(T.factor,0.82); // alpine valley: mountains stay
+ else if(T.median>450&&range>320)T.factor=Math.max(T.factor,0.62);
  // despike raw grid: clamp deviation from 3x3 median (cliff/building returns)
  const desp=new Float32Array(T.raw);
  for(let iz=1;iz<T.n-1;iz++)for(let ix=1;ix<T.n-1;ix++){
@@ -617,7 +661,7 @@ function terrainMesh(buildingCount){buildingCountHint=buildingCount;const T=terr
    if(!wGrid.has(k))wGrid.set(k,[]);wGrid.get(k).push(w)}}
  const palettes={
   temperate:[0x5d8a4c,0x8a8578,0x7d7264,0x93a184],tropical:[0x3f7d3c,0x7d7a6e,0x6d6254,0x6fa35e],
-  desert:[0xd9b878,0xc9a86a,0xa87f52,0xe6cc96],snow:[0xe8eef2,0xd4dde2,0x9aa4ac,0xf4f8fa],
+  desert:[0xb56545,0xa85a3e,0x8a4a34,0xc97e55],snow:[0xe8eef2,0xd4dde2,0x9aa4ac,0xf4f8fa],
   alpine:[0x557a48,0x7e8378,0x7d7264,0xaebba6]};
  const pal=palettes[BIOME]||palettes.temperate;
  const cGrass=new THREE.Color(pal[0]),cUrban=new THREE.Color(pal[1]),cRock=new THREE.Color(pal[2]),cHigh=new THREE.Color(pal[3]);
@@ -658,6 +702,8 @@ function terrainMesh(buildingCount){buildingCountHint=buildingCount;const T=terr
   const urbanGround=buildingCount>60&&BIOME!=='snow'&&BIOME!=='desert';
   if(urbanGround)col.lerp(cUrban,Math.min(.93,.55+buildingCount/900)); // city ground = pavement, not green
   if(h>T.median+180)col.lerp(cHigh,.5);
+  if(h>2150)col.lerp(new THREE.Color(0xf2f6f9),0.82); // snow peaks (Zermatt)
+  else if(T.median>900&&h>T.median+360)col.lerp(new THREE.Color(0xe8eef2),0.55);
   if(slope>10)col.lerp(cRock,Math.min(.75,(slope-10)/20));
   const patch=(Math.sin(wx*0.11+Math.sin(wz*0.073)*3.1)*0.5+0.5)*
            (Math.sin(wz*0.13+Math.sin(wx*0.061)*2.3)*0.5+0.5);
@@ -691,7 +737,7 @@ async function loadSatellite(mesh){
   const canvas=document.createElement('canvas');
   canvas.width=cols*tilePx;canvas.height=rows*tilePx;
   const g=canvas.getContext('2d');
-  g.fillStyle=buildingCountHint>60?'#8a8578':'#7d8f6a';g.fillRect(0,0,canvas.width,canvas.height);
+  g.fillStyle=BIOME==='desert'?'#a85a3e':BIOME==='snow'?'#dfe7ec':buildingCountHint>60?'#8a8578':'#7d8f6a';g.fillRect(0,0,canvas.width,canvas.height);
   try{g.filter='saturate(1.14) brightness(0.97) contrast(1.09)'}catch(e){}
   let ok=0;const jobs=[];
   for(let tx=x0;tx<=x1;tx++)for(let ty=y0;ty<=y1;ty++){
@@ -709,7 +755,7 @@ async function loadSatellite(mesh){
   g.filter='none';g.globalCompositeOperation='source-over';
   const fade=Math.min(canvas.width,canvas.height)*0.24;
   const grad=(x0,y0,x1,y1)=>{const gr=g.createLinearGradient(x0,y0,x1,y1);
-   const fc=buildingCountHint>60?'138,133,120':'92,122,80';
+   const fc=BIOME==='desert'?'168,90,62':BIOME==='snow'?'223,231,236':buildingCountHint>60?'138,133,120':'92,122,80';
    gr.addColorStop(0,`rgba(${fc},1)`);gr.addColorStop(1,`rgba(${fc},0)`);return gr};
   g.fillStyle=grad(0,0,fade,0);g.fillRect(0,0,fade,canvas.height);
   g.fillStyle=grad(canvas.width,0,canvas.width-fade,0);g.fillRect(canvas.width-fade,0,fade,canvas.height);
@@ -791,7 +837,8 @@ function laneInfo(s){const tags=s.tags||{};
  if(!total){inferred=true;
   total={motorway:4,trunk:4,primary:4,secondary:2,tertiary:2,residential:2,unclassified:2,service:1,living_street:1}[s.cls]||2;
   if(s.w>=14&&!oneway)total=Math.max(total,4);
-  if(oneway&&s.w>=10)total=Math.max(total,3)}
+  if(oneway&&s.w>=10)total=Math.max(total,3);
+  total=Math.max(total,Math.round((s.w-1.5)/3.5))} // wide avenues get their lanes
  if(oneway){fwd=total;bwd=0}else if(!fwd||!bwd){fwd=Math.ceil(total/2);bwd=total-fwd}
  const marked=Math.min(s.w-0.5,total*3.5);
  return{total,fwd,bwd,oneway,inferred,marked,laneW:marked/Math.max(1,total)}}
@@ -835,7 +882,7 @@ function buildMarkings(lines,intersections,urban){
   const yAt=d=>THREE.MathUtils.lerp(s.ha,s.hb,THREE.MathUtils.clamp(d/s.len,0,1))+0.055;
   const solid=(off,width,color)=>{for(const[a,b]of keep)
    ribbonY(lines,s.a.x,s.a.y,dir,n,off,width,color,yAt(a),yAt(b),a,b)};
-  const dashed=(off,width,color,dash=3,gap=6)=>{for(const[a,b]of keep){
+  const dashed=(off,width,color,dash=4,gap=5)=>{for(const[a,b]of keep){
    let d=a+((s.cum+a)%(dash+gap));if(d>a)d-=(dash+gap);
    for(;d<b;d+=dash+gap){const d0=Math.max(a,d),d1=Math.min(b,d+dash);
     if(d1-d0>0.6)ribbonY(lines,s.a.x,s.a.y,dir,n,off,width,color,yAt(d0),yAt(d1),d0,d1)}}};
@@ -853,7 +900,7 @@ function buildMarkings(lines,intersections,urban){
   else{for(let k=1;k<li.fwd;k++){dashed(k*li.laneW,0.14,MARK.white);markingCounts.laneDash++}
        for(let k=1;k<li.bwd;k++){dashed(-k*li.laneW,0.14,MARK.white);markingCounts.laneDash++}}
   // edge lines
-  if(s.w>=6.5){solid(-li.marked/2+0.12,0.15,MARK.white);solid(li.marked/2-0.12,0.15,MARK.white);markingCounts.edge+=2}
+  if(s.w>=5.5){solid(-li.marked/2+0.12,0.15,MARK.white);solid(li.marked/2-0.12,0.15,MARK.white);markingCounts.edge+=2}
   // red / yellow curb (urban, sparse stretches, outside edge line)
   if(urban&&REGION.style==='tw'&&!s.bridge&&s.w>=6.5&&s.len>18){
    for(const side of[-1,1]){const r=rand();
@@ -942,11 +989,11 @@ function buildMarkings(lines,intersections,urban){
      const aD=stopD+6.5,y=yAtD(aD);
      const kind=nL===1?'straight':k===0?'left':k===nL-1?'right':'straight';
      // shaft pointing toward junction (-dir)
-     ribbonY(lines,it.p.x,it.p.y,dir,n,off,0.22,MARK.white,yAtD(aD-1.0),yAtD(aD+1.3),aD-1.0,aD+1.3);
-     const tipD=aD-1.9,headHalf=0.48;
+     ribbonY(lines,it.p.x,it.p.y,dir,n,off,0.17,MARK.white,yAtD(aD-0.8),yAtD(aD+1.0),aD-0.8,aD+1.0);
+     const tipD=aD-1.55,headHalf=0.36;
      const tip=new THREE.Vector3(it.p.x+dir.x*tipD+n.x*off,y,it.p.y+dir.y*tipD+n.y*off);
-     const bl=new THREE.Vector3(it.p.x+dir.x*(aD-1.05)+n.x*(off-headHalf),y,it.p.y+dir.y*(aD-1.05)+n.y*(off-headHalf));
-     const br=new THREE.Vector3(it.p.x+dir.x*(aD-1.05)+n.x*(off+headHalf),y,it.p.y+dir.y*(aD-1.05)+n.y*(off+headHalf));
+     const bl=new THREE.Vector3(it.p.x+dir.x*(aD-0.85)+n.x*(off-headHalf),y,it.p.y+dir.y*(aD-0.85)+n.y*(off-headHalf));
+     const br=new THREE.Vector3(it.p.x+dir.x*(aD-0.85)+n.x*(off+headHalf),y,it.p.y+dir.y*(aD-0.85)+n.y*(off+headHalf));
      lines.tri(bl,br,tip,MARK.white,new THREE.Vector3(0,1,0));
      if(kind!=='straight'){ // side head for turn
       const sgn=kind==='left'?-appSign:appSign; // left = toward centerline side
@@ -1014,13 +1061,13 @@ function generateProps(ctx){
     if(place(T.lamp,item,s.bridge?-2:0.5)&&!s.bridge)addCollider(p.x,p.z,0.32)}}
   if(s.bridge||s.tunnel)continue;
   // trees on sidewalk
-  if(s.w>=6&&T.tree.length<PROP_CAPS.tree&&BIOME!=='desert'){
+  if(s.w>=6&&T.tree.length<PROP_CAPS.tree&&BIOME!=='desert'&&s.tags.junction!=='roundabout'){
    for(let d=8+rand()*14;d<len;d+=23+rand()*9){const side=rand()<0.5?1:-1;
-    const p=at(d,side*(s.w/2+2.7));
-    if(!clear(p.x,p.z,0.7))continue;
+    const p=at(d,side*(s.w/2+3.15));
+    if(!clear(p.x,p.z,1.55))continue; // canopy radius must clear every carriageway
     const item={kind:'tree',x:p.x,z:p.z,y:hAt(d),yaw:rand()*6.28,s:0.72+rand()*0.42,
      c:(BIOME==='snow'||BIOME==='alpine')?[0x2e5d43,0x35684a,0x2a5240][Math.floor(rand()*3)]:[0x3e7d3a,0x4c8a3f,0x5d9a48,0x35704a][Math.floor(rand()*4)]};
-    if(place(T.tree,item,0.7))addCollider(p.x,p.z,0.42)}}
+    if(place(T.tree,item,1.55))addCollider(p.x,p.z,0.42)}}
   // utility poles on smaller local roads (not alpine/snow/desert passes)
   if(s.w<9&&s.w>=4.5&&['residential','tertiary','secondary','unclassified'].includes(s.cls)&&
      BIOME!=='snow'&&BIOME!=='alpine'&&BIOME!=='desert'&&T.utility.length<PROP_CAPS.utility){
@@ -1030,7 +1077,7 @@ function generateProps(ctx){
     const item={kind:'utility',x:p.x,z:p.z,y:hAt(d),yaw:yawRoad,s:0.78+rand()*0.08};
     if(place(T.utility,item,0.5))addCollider(p.x,p.z,0.35)}}
   // scooter rows at sidewalk edge (Taiwan)
-  if(s.w>=6.5&&urban&&['tw','th','id','vn','my'].includes(REGION.code)&&T.scooter.length<PROP_CAPS.scooter&&rand()<0.75){
+  if(s.w>=6.5&&urban&&s.tags.junction!=='roundabout'&&['tw','th','id','vn','my'].includes(REGION.code)&&T.scooter.length<PROP_CAPS.scooter&&rand()<0.75){
    const side=rand()<0.5?1:-1,start=rand()*Math.max(6,len-14),count=4+Math.floor(rand()*6);
    for(let k=0;k<count;k++){const d=start+k*0.85;if(d>len-2)break;
     const p=at(d,side*(s.w/2+0.95));
@@ -1042,15 +1089,22 @@ function generateProps(ctx){
   // parked cars: local streets only -- never roundabouts, arterials/avenues,
   // links, one-way circulators or near intersections (Arc roundabout pile-up)
   const parkCls=['residential','tertiary','unclassified','living_street'].includes(s.cls);
-  if(parkCls&&s.w>=9&&s.w<=17&&!s.bridge&&!s.tunnel&&
+  if(parkCls&&s.w>=10&&s.w<=19&&!s.bridge&&!s.tunnel&&
      s.tags.junction!=='roundabout'&&s.tags.oneway!=='yes'&&
      Math.hypot((s.a.x+s.b.x)/2-px,(s.a.y+s.b.y)/2-pz)<620&&
      T.parked.length<PROP_CAPS.parked){
    for(const side of[-1,1]){if(rand()<0.35)continue; // not every side filled
     for(let d=10+rand()*18;d<len-6;d+=13+rand()*22){
      if(rand()<0.30)continue; // gaps, not a solid wall of cars
-     const p=at(d,side*(s.w/2-1.10)); // parallel, tight to curb, inside edge line
+     const p=at(d,side*(s.w/2-1.28)); // parallel, tight to curb, inside edge line
      if(inBuilding(p.x,p.z,1))continue;
+     // never park across a crossing carriageway (bend/junction chords)
+     {let cross=false;const gx=Math.floor(p.x/grid.cell),gz=Math.floor(p.z/grid.cell);
+      for(let ix=gx-1;ix<=gx+1&&!cross;ix++)for(let iz=gz-1;iz<=gz+1&&!cross;iz++){
+       const arr=grid.grid.get(ix+','+iz);if(!arr)continue;
+       for(const si of arr){const os=roadSegments[si];if(os===s)continue;
+        if(segPointDist(p.x,p.z,os).d<os.w/2+0.7){cross=true;break}}}
+      if(cross)continue}
      if(Math.hypot(p.x-px,p.z-pz)<18)continue; // keep spawn clear
      let bad=false;
      for(const j of intersections){if(j.degree>=3&&Math.hypot(p.x-j.x,p.z-j.z)<26){bad=true;break}}
@@ -1064,9 +1118,9 @@ function generateProps(ctx){
      const item={kind:'parked',x:p.x,z:p.z,y:hAt(d)+0.02,
       yaw:yawRoad+(faceDir?0:Math.PI),s:0.94+rand()*0.10,
       c:carColors[Math.floor(rand()*carColors.length)],skipClear:true};
-     if(place(T.parked,item)){
-      addCollider(p.x+dir.x*1.45,p.z+dir.y*1.45,1.15);
-      addCollider(p.x-dir.x*1.45,p.z-dir.y*1.45,1.15)}}}}
+     if(place(T.parked,item))
+      addOBB(p.x,p.z,n.x,n.y,0.98,2.38); // solid parked car (Tromso: was drive-through)
+    }}}
   // bus stops on major roads
   if(s.w>=9.5&&urban&&T.bus.length<PROP_CAPS.bus&&len>40&&rand()<0.4){
    const side=rand()<0.5?1:-1,bd=len*(0.3+rand()*0.4),p=at(bd,side*(s.w/2+2.1));
@@ -1084,7 +1138,7 @@ function generateProps(ctx){
     if(clear(p.x,p.z,1.4))place(T.hedge,{kind:'hedge',x:p.x,z:p.z,y:hAt(d),
      yaw:yawRoad,sz:2+rand()*1.6,sx:1,sy:0.8+rand()*0.4},0.5)}
    // cones cluster at curb
-   if(T.cone.length<PROP_CAPS.cone&&rand()<0.16){const side=rand()<0.5?1:-1,d0=rand()*len;
+   if(T.cone.length<PROP_CAPS.cone&&rand()<0.16&&s.tags.junction!=='roundabout'&&!['primary','trunk','motorway'].includes(s.cls)){const side=rand()<0.5?1:-1,d0=rand()*len;
     for(let k=0;k<4;k++){const p=at(d0+k*2.2,side*(s.w/2+0.55));
      if(clear(p.x,p.z,0.2))place(T.cone,{kind:'cone',x:p.x,z:p.z,y:hAt(d0+k*2.2)},0.2)}}}
   // guardrails rural / mountain (split into 12m pieces, follow grade, no slab)
@@ -1092,8 +1146,15 @@ function generateProps(ctx){
    for(const side of[-1,1]){
     for(let d=6;d<len;d+=12){const p=at(d,side*(s.w/2+0.75));
      if(inBuilding(p.x,p.z,6))continue;
-     T.guard.push({kind:'guard',x:p.x,z:p.z,y:hAt(d),yaw:yawRoad,sz:Math.min(13.2,len-d+6),sx:1,sy:1,
-      pitch:Math.atan2(s.hb-s.ha,len),skipClear:true})}}}
+     if(!roadClear(grid,p.x,p.z,0.15))continue; // never across a crossing road
+     let nearJ=false;
+     for(const j of intersections)if(j.degree>=3&&Math.hypot(p.x-j.x,p.z-j.z)<15){nearJ=true;break}
+     if(nearJ)continue;
+     const gl=Math.min(13.2,len-d+6);
+     T.guard.push({kind:'guard',x:p.x,z:p.z,y:hAt(d),yaw:yawRoad,sz:gl,sx:1,sy:1,
+      pitch:Math.atan2(s.hb-s.ha,len),skipClear:true});
+     addOBB(p.x,p.z,n.x,n.y,0.22,gl/2); // solid guardrail
+    }}}
  }
  // traffic lights at chosen intersections (from markings pass list ctx.signalized)
  for(const it of(ctx.signalized||[])){
@@ -1114,8 +1175,8 @@ function generateProps(ctx){
   const p=project(np.lat,np.lon),t=np.tags||{};
   const nrN=nearestRoadHeightAt(p.x,p.y,25);
   const y=nrN?nrN.h:heightAt(p.x,p.y);
-  if(t.natural==='tree'&&T.tree.length<PROP_CAPS.tree&&clear(p.x,p.y,0.4)){
-   if(place(T.tree,{kind:'tree',x:p.x,z:p.y,y,yaw:hash('t'+np.id)*6.28,s:0.9+hash('s'+np.id)*0.6,c:0x47853f},0.4))
+  if(t.natural==='tree'&&T.tree.length<PROP_CAPS.tree&&clear(p.x,p.y,1.45)){
+   if(place(T.tree,{kind:'tree',x:p.x,z:p.y,y,yaw:hash('t'+np.id)*6.28,s:0.9+hash('s'+np.id)*0.6,c:0x47853f},1.45))
     addCollider(p.x,p.y,0.42)}
   else if(t.highway==='street_lamp'&&urban&&T.lamp.length<PROP_CAPS.lamp&&clear(p.x,p.y,0.3)){
    const nr=nearestRoad(new THREE.Vector3(p.x,0,p.y));
@@ -1256,6 +1317,7 @@ function generateProps(ctx){
  propGrid=new Map();
  propColliders.forEach((c,i)=>{const k=Math.floor(c.x/10)+','+Math.floor(c.z/10);
   if(!propGrid.has(k))propGrid.set(k,[]);propGrid.get(k).push(i)});
+ buildOBBGrid();
  return group;
 }
 function collideProps(){const gx=Math.floor(P.pos.x/10),gz=Math.floor(P.pos.z/10);
@@ -1278,8 +1340,8 @@ function collideProps(){const gx=Math.floor(P.pos.x/10),gz=Math.floor(P.pos.z/10
 let roadHeightByWay=new Map(),roadGradeStats=null,nearestRoadSegs=[],currentUrban=false;
 function roadWayWidth(tags){let w=roadWidth(tags.highway);
  const lanesN=parseInt(tags.lanes)||0,widthN=parseFloat(tags.width)||0;
- if(widthN>=3&&widthN<=30)w=widthN;
- else if(lanesN>=1)w=THREE.MathUtils.clamp(lanesN*3.4+2.0,4.5,17);
+ if(widthN>=3&&widthN<=34)w=widthN;
+ else if(lanesN>=1)w=THREE.MathUtils.clamp(lanesN*3.4+2.0,4.5,23);
  return w}
 function solveRoadHeights(elements,urban){
  roadHeightByWay=new Map();nearestRoadSegs=[];
@@ -1384,7 +1446,7 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
      o.material!==greenMat&&o.material!==lineMat&&!Object.values(matCache).includes(o.material)){
    if(o.material.map&&o.material.map!==satTexture)o.material.map.dispose();
    o.material.dispose()}});
- roadSegments=[];buildings=[];roadPoints=[];buildingGrid=null;nearCache=null;
+ roadSegments=[];buildings=[];roadPoints=[];buildingGrid=null;nearCache=null;obbColliders=[];obbGrid=new Map();trafficLamps=null;
  const elements=data.elements||[];
  const buildingTotal=elements.filter(e=>e.type==='way'&&e.tags&&e.tags.building).length;
  applyTerrainDensity(buildingTotal);
@@ -1400,7 +1462,7 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
   const pts=el.geometry.map(g=>project(g.lat,g.lon));
   const hs=pts.map(p=>heightAt(p.x,p.y)).sort((a,b)=>a-b);
   const wy=Math.max(0.3,hs[Math.floor(hs.length*0.25)]-0.15);
-  const halfW=isWaterPoly?26:Math.max(4,(parseFloat(tags.width)||(tags.waterway==='river'?26:9))/2);
+  const halfW=isWaterPoly?30:Math.max(5,(parseFloat(tags.width)||(tags.waterway==='river'?36:12))/2);
   for(let i=0;i<pts.length-1;i++)waterSegs.push({a:pts[i],b:pts[i+1],halfW,y:wy})}
  roadCorridorSegs=[];
  for(const el of elements){const tags=el.tags||{};
@@ -1408,10 +1470,7 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
   const layerN=parseInt(tags.layer)||0;
   if(layerN<0||tags.location==='underground'||tags.indoor==='yes'||tags.area==='yes')continue;
   if((tags.bridge&&tags.bridge!=='no')||(tags.tunnel&&tags.tunnel!=='no'))continue;
-  let w=roadWidth(tags.highway);
-  const lanesN=parseInt(tags.lanes)||0,widthN=parseFloat(tags.width)||0;
-  if(widthN>=3&&widthN<=30)w=widthN;
-  else if(lanesN>=1)w=THREE.MathUtils.clamp(lanesN*3.4+2.0,4.5,17);
+  const w=roadWayWidth(tags);
   if(w<4.5)continue;
   const pts=el.geometry.map(g=>project(g.lat,g.lon));
   const shs=roadHeightByWay.get(el.id);
@@ -1424,13 +1483,13 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
  sea.rotation.x=-Math.PI/2;sea.position.set(terrain.cx,terrain.data?0.22:-0.6,terrain.cz);
  sea.visible=!!terrain.data&&terrain.median<14&&terrain.range[0]<2;worldGroup.add(sea);
  ground.position.y=Math.min(terrain.median,terrain.range[0]+2)-0.62;ground.position.x=terrain.cx;ground.position.z=terrain.cz;
- ground.material.color.set({desert:0xd9b878,snow:0xe8eef2,tropical:0x4e9a4e,alpine:0x74945e}[BIOME]||(urban?0x86817a:0x6f9a5b));
+ ground.material.color.set({desert:0xa85a3e,snow:0xe8eef2,tropical:0x4e9a4e,alpine:0x74945e}[BIOME]||(urban?0x86817a:0x6f9a5b));
  const roads=new Builder(),lines=new Builder(),sidewalks=new Builder(),greens=new Builder(),paved=new Builder(),
   waters=new Builder(),concrete=new Builder();
  const buildBuilders=[new Builder(),new Builder(),new Builder(),new Builder(),new Builder()],storeBuilder=new Builder(),plainBuilder=new Builder();
  const asphalt=new THREE.Color(0x565e66),asphalt2=new THREE.Color(0x616871),
   walkCol=new THREE.Color(0xa3a198),curbCol=new THREE.Color(0x8f8d85),
-  parkCol=new THREE.Color(0x4e7d43),waterCol=new THREE.Color(0x2a8fc7),
+  parkCol=new THREE.Color(0x4e7d43),waterCol=new THREE.Color(0x1f7fc1),
   concCol=new THREE.Color(0xa8adb2),concDark=new THREE.Color(0x8b9299),pavedCol=new THREE.Color(0x9b968b),tunnelCol=new THREE.Color(0x4c5157);
  let roadCount=0,buildCount=0,bridgeCount=0,tunnelCount=0,waterCount=0;
  const nodeProps=[],intMap=new Map(),rooftops=[],piers=[],billboardSrc=[];
@@ -1463,10 +1522,7 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
    if(tags.indoor==='yes'||
       ['corridor','elevator','steps','construction','proposed','platform'].includes(tags.highway))continue;
    if((layerN<0||tags.location==='underground')&&(roadWayWidth(tags)<6.5||urban))continue; // urban underground: no surface tube
-   roadCount++;let w=roadWidth(tags.highway);
-   {const lanesN=parseInt(tags.lanes)||0,widthN=parseFloat(tags.width)||0;
-    if(widthN>=3&&widthN<=30)w=widthN;
-    else if(lanesN>=1)w=THREE.MathUtils.clamp(lanesN*3.4+2.0,4.5,17)}
+   roadCount++;const w=roadWayWidth(tags);
    const isBridge=(((tags.bridge&&tags.bridge!=='no')||parseInt(tags.layer)>=1)&&w>=5);
    const isTunnel=(tags.tunnel&&tags.tunnel!=='no')&&w>=6.5;
    if(isBridge)bridgeCount++;if(isTunnel)tunnelCount++;
@@ -1485,7 +1541,7 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
     if(len<0.5)continue;
     const dir=d.clone().divideScalar(len),n=new THREE.Vector2(-dir.y,dir.x);
     const ha=hs[i],hb=hs[i+1];
-    const seg={a,b,w,name:tags.name||tags.ref||'',roadName:tags.name||'',ref:tags.ref||'',cls:tags.highway,tags,ha,hb,len,cum,
+    const seg={a,b,w,name:tags['name:zh-Hant']||tags['name:zh-TW']||tags.name||tags.ref||'',roadName:tags['name:zh-Hant']||tags['name:zh-TW']||tags.name||'',ref:tags.ref||'',cls:tags.highway,tags,ha,hb,len,cum,
      bridge:isBridge,tunnel:isTunnel,layer:parseInt(tags.layer)||0};
     cum+=len;
     if(w>=4.5){roadSegments.push(seg);roadPoints.push(a,b)}
@@ -1526,6 +1582,7 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
       // see-through metal rails above wall: river visible from deck
       quad(concrete,side*(w/2-0.20),side*(w/2-0.10),ha+1.32,hb+1.32,new THREE.Color(0xe2e7ec));
       quad(concrete,side*(w/2-0.18),side*(w/2-0.12),ha+1.08,hb+1.08,new THREE.Color(0x9aa4ad));
+      addOBB((a.x+b.x)/2+n.x*io,(a.y+b.y)/2+n.y*io,n.x,n.y,0.34,len/2);
      }
      // expansion joints across deck every ~24m + barrier reflector dots
      for(let jd=12;jd<seg.cum+len;jd+=24){if(jd<seg.cum)continue;
@@ -1604,9 +1661,15 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
     ['monument','church','cathedral','chapel','temple','mosque','synagogue','castle','palace','stadium','train_station','civic','government','museum','theatre'].includes(tags.building);
    if(ring[0].distanceTo(ring[ring.length-1])<0.1)ring.pop();if(ring.length<3)continue;
    let bbA=0;{let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const q of ring){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);z0=Math.min(z0,q.y);z1=Math.max(z1,q.y)}bbA=(x1-x0)*(z1-z0)}
-   let h=parseFloat(tags.height)||(isMonument?0:parseFloat(tags['building:levels'])*3.2)||
+   const explicitH=parseFloat(tags.height)||0;
+   let h=explicitH||(isMonument?0:parseFloat(tags['building:levels'])*3.2)||
     (isMonument?14+hash(String(el.id))*8
      :6+hash(String(el.id))*(bbA>1200?34:bbA>450?20:bbA>180?12:8));
+   if(!isMonument&&!explicitH){ // small towns / desert / alpine: no invented high-rises
+    let cap=buildingTotal<80?14:buildingTotal<180?20:buildingTotal<400?32:buildingTotal<900?55:95;
+    if(BIOME==='desert')cap=Math.min(cap,18);
+    if(BIOME==='alpine'||BIOME==='snow')cap=Math.min(cap,26);
+    h=Math.min(h,cap)}
    h=Math.min(320,Math.max(4.5,h));
    const center=ring.reduce((s,p)=>s.add(p),new THREE.Vector2()).multiplyScalar(1/ring.length);
    if(!isMonument){const nrB=nearestRoadHeightAt(center.x,center.y,30);
@@ -1628,7 +1691,7 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
    let minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
    for(const p of ring){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);
     minZ=Math.min(minZ,p.y);maxZ=Math.max(maxZ,p.y)}
-   buildings.push({minX,maxX,minZ,maxZ,h,ring,base,top:topY});
+   buildings.push({minX,maxX,minZ,maxZ,h,ring,base,top:topY,name:bName,monument:isMonument,arch:isArch,cx:center.x,cz:center.y});
    const farLOD=Math.hypot(center.x-terrain.cx,center.y-terrain.cz)>620;
    const variant=(tags.building==='apartments'||tags.building==='residential')?(hash('v'+el.id)<0.6?2:3)
     :h>48?(hash('v'+el.id)<0.55?0:4)
@@ -1655,7 +1718,7 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
     hole.absarc(0,springY,archR,Math.PI,0,true);
     hole.lineTo(openW/2,0);hole.closePath();
     shape.holes.push(hole);
-    const stone=new THREE.MeshStandardMaterial({color:0xd9c9a8,roughness:.88});
+    const stone=new THREE.MeshStandardMaterial({color:0xd9c9a8,roughness:.88,side:THREE.DoubleSide});
     const stoneDark=new THREE.MeshStandardMaterial({color:0xc4b08c,roughness:.9});
     const arch=new THREE.Group();
     const body=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,
@@ -1664,11 +1727,15 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
     const band=(y,hh,over,mat)=>{const m=new THREE.Mesh(
       new THREE.BoxGeometry(W+over,hh,D+over),mat||stoneDark);
      m.position.y=y;m.castShadow=true;arch.add(m)};
-    band(H-1.2,2.4,1.6);band(H*0.72,1.6,0.9);band(1.0,2.0,1.2); // cornice/frieze/plinth
+    band(H-1.2,2.4,1.6);band(H*0.72,1.6,0.9); // cornice/frieze (above arch crown)
+    for(const sx of[-1,1]){const pl=new THREE.Mesh(new THREE.BoxGeometry((W-openW)/2+1.2,2.0,D+1.2),stoneDark);
+     pl.position.set(sx*(openW/2+(W-openW)/4),1.0,0);pl.castShadow=true;arch.add(pl)} // pier plinths, opening stays open
     for(const sx of[-1,1])for(const sz of[-1,1]){ // relief panels on piers
      const panel=new THREE.Mesh(new THREE.BoxGeometry(W*0.20,H*0.34,0.5),stoneDark);
      panel.position.set(sx*(openW/2+(W-openW)/4),H*0.30,sz*(D/2+0.1));arch.add(panel)}
     arch.position.set(center.x,centerH-0.3,center.y);
+    for(const sx of[-1,1]){const off=sx*(openW/2+(W-openW)/4);
+     addOBB(center.x+ux*off,center.y+uy*off,ux,uy,(W-openW)/4,D/2)} // piers solid, archway passable
     // local +x (facade width) along u axis; opening faces v (avenue axis)
     arch.rotation.y=Math.atan2(-uy,ux);
     worldGroup.add(arch);
@@ -1704,7 +1771,7 @@ function buildWorld(data){if(params.has('debug'))console.log('[build] entry',dat
      waters.tri(new THREE.Vector3(a.x,wy,a.y),new THREE.Vector3(b.x,wy,b.y),
       new THREE.Vector3(c.x,wy,c.y),waterCol,new THREE.Vector3(0,1,0))}}catch(e){}
   }else if(tags.waterway&&(tags.waterway==='river'||tags.waterway==='stream'||tags.waterway==='canal')){
-   waterCount++;const ww=parseFloat(tags.width)||(tags.waterway==='river'?26:9);
+   waterCount++;const ww=Math.max(parseFloat(tags.width)||0,tags.waterway==='river'?36:12);
    const wh=pts.map(p=>heightAt(p.x,p.y));
    for(let pass=0;pass<3;pass++)for(let i=1;i<wh.length;i++)
     wh[i]=Math.min(wh[i],wh[i-1]+pts[i].distanceTo(pts[i-1])*0.03);
@@ -1790,35 +1857,86 @@ function fallbackWorld(){
    {lat:c.lat-d,lon:c.lon-d},{lat:c.lat-d,lon:c.lon+d},{lat:c.lat+d,lon:c.lon+d},{lat:c.lat+d,lon:c.lon-d},{lat:c.lat-d,lon:c.lon-d}]})}
  return{elements};
 }
-async function fetchOSM(center){
+async function fetchOSM(center,onProgress){
  if(params.get('osmurl')){const r=await fetch(params.get('osmurl'));return r.json()}
  const key=center.lat.toFixed(3)+','+center.lon.toFixed(3);
  if(cache.has(key)){const v=cache.get(key);cache.delete(key);cache.set(key,v);return v}
- const q=`[out:json][timeout:25];(way["highway"](around:950,${center.lat},${center.lon});way["building"](around:950,${center.lat},${center.lon});way["natural"="water"](around:1100,${center.lat},${center.lon});way["waterway"~"^(river|stream|canal|riverbank)$"](around:1100,${center.lat},${center.lon});way["leisure"="park"](around:700,${center.lat},${center.lon});way["landuse"~"^(grass|forest|meadow|commercial|retail)$"](around:700,${center.lat},${center.lon});way["highway"="pedestrian"]["area"="yes"](around:700,${center.lat},${center.lon});way["area:highway"](around:700,${center.lat},${center.lon});way["place"="square"](around:700,${center.lat},${center.lon});node["natural"="tree"](around:650,${center.lat},${center.lon});node["highway"~"^(bus_stop|street_lamp)$"](around:650,${center.lat},${center.lon});node["amenity"~"^(bench|waste_basket)$"](around:650,${center.lat},${center.lon});node["emergency"="fire_hydrant"](around:650,${center.lat},${center.lon}););out geom;`;
+ const query=r=>`[out:json][timeout:20];(way["highway"](around:${r},${center.lat},${center.lon});way["building"](around:${r},${center.lat},${center.lon});way["natural"="water"](around:${r+150},${center.lat},${center.lon});way["waterway"~"^(river|stream|canal|riverbank)$"](around:${r+150},${center.lat},${center.lon});way["leisure"="park"](around:700,${center.lat},${center.lon});way["landuse"~"^(grass|forest|meadow|commercial|retail)$"](around:700,${center.lat},${center.lon});way["highway"="pedestrian"]["area"="yes"](around:700,${center.lat},${center.lon});way["area:highway"](around:700,${center.lat},${center.lon});way["place"="square"](around:700,${center.lat},${center.lon});node["natural"="tree"](around:650,${center.lat},${center.lon});node["highway"~"^(bus_stop|street_lamp)$"](around:650,${center.lat},${center.lon});node["amenity"~"^(bench|waste_basket)$"](around:650,${center.lat},${center.lon});node["emergency"="fire_hydrant"](around:650,${center.lat},${center.lon}););out geom;`;
  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
+ const radii=[950,950,700,500]; // retry, then shrink: a smaller real world beats fallback
  let last;
- for(const ep of endpoints){try{const r=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'}});
-   if(!r.ok)throw new Error(r.status);const data=await r.json();
-   cache.set(key,data);while(cache.size>8)cache.delete(cache.keys().next().value);
-   return data}catch(e){last=e}}
+ for(let attempt=0;attempt<radii.length;attempt++){
+  const r=radii[attempt],ep=endpoints[attempt%endpoints.length];
+  if(onProgress)onProgress(attempt+1,radii.length,r);
+  try{
+   const ctl=new AbortController();
+   const to=setTimeout(()=>ctl.abort(),r>=950?13000:10000);
+   let resp;
+   try{resp=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(query(r)),
+     headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},
+     signal:ctl.signal})}finally{clearTimeout(to)}
+   if(!resp.ok)throw new Error(resp.status);
+   const data=await resp.json();
+   const roads=(data.elements||[]).filter(e=>e.tags&&e.tags.highway).length;
+   if(!roads&&attempt<radii.length-1)throw new Error('empty');
+   if(r>=950){cache.set(key,data);while(cache.size>8)cache.delete(cache.keys().next().value)}
+   data.__radius=r;return data;
+  }catch(e){last=e;
+   if(attempt<radii.length-1)await new Promise(res=>setTimeout(res,700+attempt*900))}}
  throw last;
 }
 let streamToken=0,lastWorldStats=null;
-async function streamAround(center,force=false){if(params.has('debug'))console.log('[stream] start',center.lat,center.lon,force);
+let streamRetryTimer=null,streamRetryCount=0,streamFallback=false;
+async function streamAround(center,force=false,opts={}){
  if(loading&&!force)return lastWorldStats;
- const token=++streamToken;loading=true;$('streamState').textContent='OSM 串流載入中…';
- const[osmR,terrR]=await Promise.allSettled([fetchOSM(center),fetchTerrain(center)]);
- if(token!==streamToken)return lastWorldStats; // superseded by newer pick
- const staged=terrR.status==='fulfilled'?terrR.value:null;
- if(osmR.status==='fulfilled'){
-  commitTerrain(staged); // atomic with buildWorld: no frame sees mismatched terrain/roads
-  lastWorldStats={...buildWorld(osmR.value),fallback:false};streamCenter={...center};
- }else{
-  console.error('streamAround failed',osmR.reason);
-  commitTerrain(staged); // null staged -> previous terrain kept, car does not drop to y=0
-  lastWorldStats={...buildWorld(fallbackWorld()),fallback:true};streamCenter={...center};
-  $('streamState').textContent='OSM 連線失敗 · 備援路網';toast('OSM 載入失敗，先用備援路網')}
- loading=false;return lastWorldStats;
+ const token=++streamToken;loading=true;
+ const t0=performance.now();
+ const setState=t=>{if(token===streamToken)$('streamState').textContent=t};
+ setState('OSM 串流載入中…');
+ const heartbeat=setInterval(()=>{
+  const sec=Math.round((performance.now()-t0)/1000);
+  if(token===streamToken&&loading)
+   $('streamState').textContent=`OSM 串流載入中… ${sec}s`},1000);
+ try{
+  const[osmR,terrR]=await Promise.allSettled([
+   fetchOSM(center,(a,n,r)=>setState(`OSM 串流載入中… 嘗試 ${a}/${n}（${r}m）`)),
+   fetchTerrain(center)]);
+  if(token!==streamToken)return lastWorldStats; // superseded by newer pick
+  const staged=terrR.status==='fulfilled'?terrR.value:null;
+  commitTerrain(staged); // atomic with buildWorld; null keeps previous terrain
+  if(osmR.status==='fulfilled'){
+   lastWorldStats={...buildWorld(osmR.value),fallback:false,radius:osmR.value.__radius||950};
+   streamCenter={...center};streamFallback=false;streamRetryCount=0;
+   if(opts.recover){toast('OSM 已恢復真實道路');
+    if(inBuilding(P.pos.x,P.pos.z,1.2))resetToRoad()}
+  }else{
+   console.error('streamAround failed',osmR.reason);
+   lastWorldStats={...buildWorld(fallbackWorld()),fallback:true};
+   streamCenter={...center};streamFallback=true;
+   setState('OSM 連線失敗 · 備援路網（自動重試中）');
+   toast('OSM 載入失敗，先用備援路網，自動重試');
+   if(playing&&streamRetryCount<5){
+    streamRetryCount++;
+    clearTimeout(streamRetryTimer);
+    streamRetryTimer=setTimeout(()=>{
+     if(playing&&streamFallback)streamAround(center,true,{recover:true})},
+     8000*streamRetryCount)}}
+  return lastWorldStats;
+ }catch(e){ // buildWorld itself threw: never leave loading stuck / counts frozen
+  console.error('streamAround build failed',e);
+  if(token===streamToken){
+   try{lastWorldStats={...buildWorld(fallbackWorld()),fallback:true};streamFallback=true}
+   catch(e2){console.error(e2)}
+   setState('生成失敗 · 備援路網（自動重試中）');
+   if(playing&&streamRetryCount<5){streamRetryCount++;
+    clearTimeout(streamRetryTimer);
+    streamRetryTimer=setTimeout(()=>{
+     if(playing)streamAround(center,true,{recover:true})},8000*streamRetryCount)}}
+  return lastWorldStats;
+ }finally{
+  clearInterval(heartbeat);
+  if(token===streamToken)loading=false;
+ }
 }
 
 // ---------- Car + physics (RM GT feel: smooth steer, grip, drift) ----------
@@ -1881,15 +1999,59 @@ function nearestRoad(p){let best=null,bd=1e18;
  return best?{...best,dist:Math.sqrt(bd)}:null}
 function nearestRoadCached(now){if(!nearCache||now-nearCacheT>120){nearCache=nearestRoad(P.pos);nearCacheT=now}return nearCache}
 function laneOffsetPoint(q,dir,w){
- const side=REGION.left?-1:1,off=Math.min(1.8,Math.max(0,w/4));
+ const side=REGION.left?-1:1;
+ const off=Math.min(THREE.MathUtils.clamp(w*0.25,1.45,2.7),Math.max(0,w/2-1.05));
  // right vector of forward (dir.x,dir.y) in xz plane = (dir.y,-dir.x)
  return{x:q.x+dir.y*off*side,z:q.y-dir.x*off*side}}
-function resetToRoad(){const n=nearestRoad(P.pos);if(!n)return;
- let dir=n.dir;
+function roadDistGrid(grid,x,z){
+ let best=1e9;const gx=Math.floor(x/grid.cell),gz=Math.floor(z/grid.cell);
+ for(let ix=gx-1;ix<=gx+1;ix++)for(let iz=gz-1;iz<=gz+1;iz++){
+  const arr=grid.grid.get(ix+','+iz);if(!arr)continue;
+  for(const i of arr)best=Math.min(best,segPointDist(x,z,roadSegments[i]).d)}
+ return best}
+function resetToRoad(){
+ const grid=buildRoadGrid();
  const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw);
- if(!n.seg||n.seg.tags.oneway!=='yes'){if(dir.x*fx+dir.y*fz<0)dir={x:-dir.x,y:-dir.y}}
- const pt=laneOffsetPoint(n.q,dir,n.w);
- P.pos.set(pt.x,0,pt.z);P.yaw=Math.atan2(dir.x,dir.y);resetPhys();
+ const clsBonus={trunk:26,primary:24,secondary:18,tertiary:12,residential:5,unclassified:3};
+ let best=null,bs=1e18;
+ for(const seg of roadSegments){
+  if(seg.w<5||seg.tunnel)continue;
+  if(!['trunk','primary','secondary','tertiary','residential','unclassified',
+       'trunk_link','primary_link','secondary_link','tertiary_link'].includes(seg.cls))continue;
+  if(seg.tags&&seg.tags.junction==='roundabout')continue;
+  const r0=segPointDist(P.pos.x,P.pos.z,seg);if(r0.d>220)continue;
+  const abx=seg.b.x-seg.a.x,aby=seg.b.y-seg.a.y,L=Math.hypot(abx,aby)||1;
+  const baseDir={x:abx/L,y:aby/L};
+  const oneway=seg.tags&&(seg.tags.oneway==='yes'||seg.cls==='motorway');
+  const dirs=oneway?[baseDir]:[baseDir,{x:-baseDir.x,y:-baseDir.y}];
+  const d0=r0.t*L,samples=new Set();
+  for(const off of[0,-14,14,-30,30])samples.add(THREE.MathUtils.clamp(d0+off,3,Math.max(3,L-3)));
+  for(const sd of samples){
+   const q={x:seg.a.x+baseDir.x*sd,y:seg.a.y+baseDir.y*sd};
+   const distCar=Math.hypot(q.x-P.pos.x,q.y-P.pos.z);if(distCar>230)continue;
+   for(const dir of dirs){
+    const pt=laneOffsetPoint(q,dir,seg.w);
+    if(inBuilding(pt.x,pt.z,2.6))continue;
+    // straightness: road must continue ahead and behind (no bend-chord verge)
+    const aheadD=roadDistGrid(grid,pt.x+dir.x*22,pt.z+dir.y*22);
+    const behindD=roadDistGrid(grid,pt.x-dir.x*14,pt.z-dir.y*14);
+    if(aheadD>seg.w/2+1.2||behindD>seg.w/2+2)continue;
+    const gy=groundHeightAt(pt.x,pt.z,{q,dir,w:seg.w,seg,t:sd/L,dist:0});
+    const bury=Math.abs(gy-heightAt(pt.x,pt.z)); // hillside-buried reset
+    let blocked=false;
+    for(const dd of[-4,-8,-12])for(const lat of[-1.6,0,1.6]){
+     if(buildingBlocks(pt.x+dir.x*dd-dir.y*lat,pt.z+dir.y*dd+dir.x*lat,gy+3.2,0.9)){blocked=true;break}}
+    if(blocked)continue;
+    const headingDot=dir.x*fx+dir.y*fz;
+    const score=distCar*1.15-Math.min(seg.w,16)*2.0-(clsBonus[seg.cls]||0)
+     -(seg.name?6:0)-headingDot*10+bury*9
+     +((sd<16||L-sd<16)?16:0)+(seg.w<7?(7-seg.w)*7:0);
+    if(score<bs){bs=score;best={q,dir,w:seg.w,seg,pt}}}}}
+ if(!best){const n=nearestRoad(P.pos);if(!n)return;
+  let dir=n.dir;
+  if(dir.x*fx+dir.y*fz<0)dir={x:-dir.x,y:-dir.y};
+  best={q:n.q,dir,w:n.w,seg:n.seg,pt:laneOffsetPoint(n.q,dir,n.w)}}
+ P.pos.set(best.pt.x,0,best.pt.z);P.yaw=Math.atan2(best.dir.x,best.dir.y);resetPhys();
  P.pos.y=groundHeightAt(P.pos.x,P.pos.z,nearestRoad(P.pos))+0.02;
  susp.y=null;susp.vy=0;resetGroundGuard();groundGuard.home={x:P.pos.x,y:P.pos.y,z:P.pos.z,yaw:P.yaw};
  car.position.copy(P.pos);car.rotation.y=P.yaw;camSnap=true;toast('已回路面')}
@@ -1909,7 +2071,18 @@ function spawn(){if(params.has('debug'))console.log('[spawn] start',roadSegments
  for(const seg of roadSegments){if(seg.w<5.5||seg.tunnel||!spawnCls.includes(seg.cls))continue;
   if(seg.tags&&seg.tags.junction==='roundabout')continue;
   nearestPick=Math.min(nearestPick,segPointDist(0,0,seg).d)}
- const landmarkPick=nearestPick>25;
+ // landmark = tall/monument building near the pick (Taipei 101, Arc), or a
+ // pick that is not on any carriageway. Approach from a viewing distance,
+ // facing it -- never glued to its wall or facing away.
+ let landmark=null;
+ for(const b of buildings){
+  const d=Math.hypot(b.cx||0,b.cz||0);
+  if(d<170&&(b.arch||b.monument||b.h>=120)&&(!landmark||b.h>landmark.h))
+   landmark={x:b.cx||0,z:b.cz||0,h:b.h,name:b.name||''}}
+ const landmarkPick=nearestPick>25||!!landmark;
+ const targetDist=landmark?THREE.MathUtils.clamp(landmark.h*2.6,135,215):95;
+ const faceTarget=landmark?{x:landmark.x,y:landmark.z}:{x:0,y:0};
+ const spawnGrid=buildRoadGrid();
  for(const seg of roadSegments){
   if(seg.w<5.5||seg.tunnel||!spawnCls.includes(seg.cls))continue;
   if(seg.tags&&seg.tags.junction==='roundabout')continue; // never spawn on a roundabout/plaza ring
@@ -1920,19 +2093,31 @@ function spawn(){if(params.has('debug'))console.log('[spawn] start',roadSegments
   const dirs=oneway?[baseDir]:[baseDir,{x:-baseDir.x,y:-baseDir.y}];
   // sample distances along segment around closest point
   const d0=r0.t*L,samples=new Set();
-  for(const off of[0,-18,18,-36,36,-60,60])samples.add(THREE.MathUtils.clamp(d0+off,2,Math.max(2,L-2)));
+  for(const off of[0,-18,18,-36,36,-60,60,-95,95,-135,135])samples.add(THREE.MathUtils.clamp(d0+off,2,Math.max(2,L-2)));
   for(const sd of samples){
    const q={x:seg.a.x+baseDir.x*sd,y:seg.a.y+baseDir.y*sd};
-   const distPick=Math.hypot(q.x,q.y);if(distPick>300)continue;
+   const distPick=Math.hypot(q.x-faceTarget.x,q.y-faceTarget.y);if(distPick>330)continue;
    for(const dir of dirs){
     const pt=laneOffsetPoint(q,dir,seg.w);
     if(inBuilding(pt.x,pt.z,3.0))continue;
+    // straightness: carriageway must continue ahead/behind (bend chords put
+    // the car half on the verge facing the guardrail -- Beiyi)
+    if(roadDistGrid(spawnGrid,pt.x+dir.x*24,pt.z+dir.y*24)>seg.w/2+1.4)continue;
+    if(roadDistGrid(spawnGrid,pt.x-dir.x*15,pt.z-dir.y*15)>seg.w/2+2.2)continue;
+    if(segPointDist(pt.x+dir.x*24,pt.z+dir.y*24,seg).d>seg.w/2+0.6)continue; // bend chord
+    if(segPointDist(pt.x-dir.x*15,pt.z-dir.y*15,seg).d>seg.w/2+0.6)continue;
+    // landmark approach must actually face the landmark
+    const fdx=faceTarget.x-pt.x,fdz=faceTarget.y-pt.z,fd=Math.hypot(fdx,fdz)||1;
+    const faceDot=(fdx/fd)*dir.x+(fdz/fd)*dir.y;
+    if(landmark&&fd>55&&faceDot<0.90)continue; // landmark inside portrait FOV
+    if(!landmark&&landmarkPick&&fd>55&&faceDot<0.30)continue;
+    if(landmark&&distPick<targetDist*0.72)continue; // never glued to landmark wall / facing away beside it
     const gy=groundHeightAt(pt.x,pt.z,{q,dir,w:seg.w,seg,t:sd/L,dist:0});
     let blocked=false,nearB=1e9;
     // camera corridor: 3..12m behind spawn at chase height (+3.3), width +-1.6
     for(const dd of[-3,-6,-9,-12])for(const lat of[-1.6,0,1.6]){
      const cx=pt.x+dir.x*dd-dir.y*lat,cz=pt.z+dir.y*dd+dir.x*lat;
-     if(buildingBlocks(cx,cz,gy+2.6,0.9)){blocked=true;break}
+     if(buildingBlocks(cx,cz,gy+3.4,1.0)){blocked=true;break}
      nearB=Math.min(nearB,buildingDist(cx,cz))}
     if(blocked)continue;
     // forward view corridor
@@ -1942,12 +2127,15 @@ function spawn(){if(params.has('debug'))console.log('[spawn] start',roadSegments
      nearB=Math.min(nearB,buildingDist(fx,fz))}
     if(blocked)continue;
     nearB=Math.min(nearB,buildingDist(pt.x,pt.z));
-    const facePick=distPick>60?(-q.x/distPick)*dir.x+(-q.y/distPick)*dir.y:0;
-    const score=distPick*0.9-facePick*20+(landmarkPick&&distPick<95?(95-distPick)*1.7:0)
-     -Math.min(seg.w,16)*2.3-(clsBonus[seg.cls]||0)
+    const bury=Math.abs(gy-heightAt(pt.x,pt.z));
+    const score=(landmarkPick?Math.abs(distPick-targetDist)*1.05:distPick*0.85)
+     -faceDot*34
+     -Math.min(seg.w,16)*2.3-(clsBonus[seg.cls]||0)*(landmarkPick?2.4:1)
      -(seg.name?7:0)-Math.min(L,70)*0.12
      -((seg.bridge&&seg.w>=8)?30:0)
      +(seg.w<10?(10-seg.w)*10:0)
+     +((sd<17||L-sd<17)?20:0) // not on a junction / arrow box
+     +bury*8
      +(nearB<8?(8-nearB)*4.5:0);
     if(score<bs){bs=score;best={q,dir,w:seg.w,seg,dist:distPick,pt,score,nearB}}}}
  }
@@ -1967,7 +2155,8 @@ function spawn(){if(params.has('debug'))console.log('[spawn] start',roadSegments
  blobShadow.position.set(P.pos.x,P.pos.y+0.045,P.pos.z);blobShadow.rotation.z=-P.yaw;
  susp.y=null;susp.vy=0;susp.pitch=0;susp.roll=0;resetGroundGuard();groundGuard.home={x:P.pos.x,y:P.pos.y,z:P.pos.z,yaw:P.yaw};
  lastSpawn={name:best.seg.name||'',cls:best.seg.cls,w:best.w,dist:Math.round(best.dist),
-  nearBuilding:Math.round(best.nearB*10)/10,bridge:!!best.seg.bridge};
+  nearBuilding:Math.round(best.nearB*10)/10,bridge:!!best.seg.bridge,
+  landmark:landmark?landmark.name||'landmark':null,targetDist:Math.round(targetDist)};
  resetPhys();return true}
 let buildingGrid=null;
 function buildBuildingGrid(){buildingGrid=new Map();
@@ -2183,7 +2372,7 @@ function stepPhysics(dt){
   const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw);
   P.vel.set(fx*P.vx+(-fz)*P.vy,0,fz*P.vx+fx*P.vy);
   P.pos.addScaledVector(P.vel,h);
-  collideBuildings();collideProps();
+  collideBuildings();collideProps();collideOBB();
  }
  // bridge barrier: keep car on deck
  {const nb=nearestRoadCached(performance.now());
@@ -2196,6 +2385,12 @@ function stepPhysics(dt){
     const f={x:Math.sin(P.yaw),z:Math.cos(P.yaw)};
     P.vx=P.vel.x*f.x+P.vel.z*f.z;P.vy=P.vel.x*(-f.z)+P.vel.z*f.x;
     if(vn>3&&navigator.vibrate)navigator.vibrate(40)}}}
+ if(streamFallback){const rr=Math.hypot(P.pos.x,P.pos.z);
+  if(rr>520){P.pos.x*=520/rr;P.pos.z*=520/rr;P.vel.multiplyScalar(0.6);
+   const f2={x:Math.sin(P.yaw),z:Math.cos(P.yaw)};
+   P.vx=P.vel.x*f2.x+P.vel.z*f2.z;P.vy=P.vel.x*(-f2.z)+P.vel.z*f2.x;
+   if(!stepPhysics._bt||performance.now()-stepPhysics._bt>4000){
+    stepPhysics._bt=performance.now();toast('備援路網邊界，等待 OSM 恢復')}}}
  P.speed=P.vx;
  sanitizeCarState(); // NaN/inf from DEM/solver/collision: restore last good pose
  const nearNow=nearestRoadCached(performance.now());
@@ -2254,8 +2449,10 @@ async function sprintCandidates(){
  const c=unproject(new THREE.Vector2(P.pos.x,P.pos.z));
  const q=`[out:json][timeout:25];way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential)$"](around:1500,${c.lat},${c.lon});out geom;`;
  for(const ep of['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter']){
-  try{const r=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(q),
-    headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'}});
+  try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),7000);
+   const r=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(q),
+    headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},signal:ctl.signal});
+   clearTimeout(to);
    if(!r.ok)continue;const data=await r.json();const pts=[];
    for(const el of data.elements||[]){if(!el.geometry)continue;
     for(const g of el.geometry){const pt=project(g.lat,g.lon);
@@ -2411,9 +2608,16 @@ function updateCamera(dt){
   if(!target){target=P.pos.clone().addScaledVector(f,-2.2);target.y=P.pos.y+7.5}}
  const fovT=camMode===3?68:camMode===4?64:62;
  if(Math.abs(camera.fov-fovT)>0.1){camera.fov+=(fovT-camera.fov)*Math.min(1,dt*8);camera.updateProjectionMatrix()}
- if(camSnap||buildingBlocks(camera.position.x,camera.position.z,camera.position.y-0.4,0.5)){
+ let camBlocked=buildingBlocks(camera.position.x,camera.position.z,camera.position.y-0.4,1.15);
+ if(!camBlocked&&camMode<3){ // path from car to camera must be clear too
+  const from=P.pos.clone();from.y=P.pos.y+1.6;
+  for(let t=0.15;t<=1.001;t+=0.12){const q=from.clone().lerp(camera.position,t);
+   if(buildingBlocks(q.x,q.z,q.y-0.4,0.85)){camBlocked=true;break}}}
+ if(camSnap||camBlocked){
   camera.position.copy(target);camSnap=false}
- else camera.position.lerp(target,Math.min(1,dt*(camMode>=3?30:camMode===2?14:5)));
+ else{camera.position.lerp(target,Math.min(1,dt*(camMode>=3?30:camMode===2?14:5)));
+  if(buildingBlocks(camera.position.x,camera.position.z,camera.position.y-0.4,1.15))
+   camera.position.copy(target)}
  camera.lookAt(look);
  sun.position.copy(P.pos).add(new THREE.Vector3(120,180,70));sun.target.position.copy(P.pos);
  ground.position.x=P.pos.x;ground.position.z=P.pos.z}
@@ -2460,9 +2664,9 @@ function updateStreetPlate(){
  const deg=(Math.atan2(fx,-fz)*180/Math.PI+360)%360;
  const dirs=['北','東北','東','東南','南','西南','西','西北'];
  const comp='往'+dirs[Math.round(deg/45)%8];
- sub=(sub?sub+' · ':'')+comp+(districtLine?' · '+districtLine:'');
+ sub=(sub?sub+' · ':'')+comp+(districtLine?' · '+toTW(districtLine):'');
  const nameEl=$('streetName'),subEl=$('streetSub');
- if(nameEl.textContent!==title){nameEl.textContent=title;
+ title=toTW(title);if(nameEl.textContent!==title){nameEl.textContent=title;
   const plate=$('streetPlate');plate.classList.remove('change');
   void plate.offsetWidth;plate.classList.add('change')}
  if(subEl.textContent!==sub)subEl.textContent=sub;
@@ -2524,25 +2728,42 @@ if(window.visualViewport)visualViewport.addEventListener('resize',onResize);
 
 let starting=false;
 async function startDrive(){if(starting)return;starting=true;
- origin={...pick};streamCenter={...pick};$('placeName').textContent=pick.name;
- globeOpen=false;document.body.classList.remove('picker');$('globeOverlay').style.display='none';$('mapOverlay').style.display='none';
- playing=true;toast('串流真實道路中…');
- P.pos.set(0,0,0);resetPhys();sprint.target=null;paused=false;$('pauseBtn').querySelector('.lbl').textContent='暫停';closeMenu();
- const h=heuristicRegion(pick.lat,pick.lon);if(h.code)applyRegion(h.code,h.country);
- districtLine=pick.name;streetCur=null;
- reverseGeocode(pick.lat,pick.lon).then(r=>{
-  if(r.name)districtLine=r.name+(r.country?' · '+r.country:'')}).catch(()=>{});
- const stats=await streamAround(pick,true);
- if(!carLoaded&&!carFailed){toast('載入車模中…');
-  await Promise.race([carReady,new Promise(r=>setTimeout(r,15000))])}
- const ok=spawn();
- if(!ok||(stats&&!stats.fallback&&stats.roadCount===0)){
-  playing=false;starting=false;
-  toast('這裡沒有道路，換個地點');
-  showGlobe();return}
- starting=false;
- if(mode==='sprint')newSprint();else endSprintUI();
- camSnap=true;updateCamera(0.016)}
+ const myPick={...pick};
+ try{
+  origin={...pick};streamCenter={...pick};
+  // clear every trace of the previous place before loading the new one
+  $('placeName').textContent=toTW(pick.name);
+  $('worldStats').textContent='載入中';
+  $('streamState').textContent='OSM 串流連線中…';
+  $('streetName').textContent='—';$('streetSub').textContent='';
+  districtLine='';streetCur=null;nearCache=null;trafficLamps=null;
+  objectCounts={};markingCounts={};lastWorldStats=null;
+  streamFallback=false;streamRetryCount=0;clearTimeout(streamRetryTimer);
+  for(const k of Object.keys(input))input[k]=0;
+  globeOpen=false;document.body.classList.remove('picker');
+  $('globeOverlay').style.display='none';$('mapOverlay').style.display='none';
+  playing=true;toast('串流真實道路中…');
+  P.pos.set(0,0,0);resetPhys();sprint.target=null;paused=false;
+  $('pauseBtn').querySelector('.lbl').textContent='暫停';closeMenu();
+  const h=heuristicRegion(pick.lat,pick.lon);
+  if(h.code)applyRegion(h.code,h.country);
+  else REGION={code:'',country:'',left:false,style:'white'};
+  reverseGeocode(pick.lat,pick.lon).then(r=>{
+   if(Math.abs(pick.lat-myPick.lat)>1e-6||Math.abs(pick.lon-myPick.lon)>1e-6)return;
+   if(r.code)applyRegion(r.code,r.country);
+   if(r.name)districtLine=r.name+(r.country?' · '+r.country:'');
+   else if(r.country)districtLine=r.country}).catch(()=>{});
+  const stats=await streamAround(pick,true);
+  if(Math.abs(pick.lat-myPick.lat)>1e-6||Math.abs(pick.lon-myPick.lon)>1e-6)return;
+  if(!carLoaded&&!carFailed){toast('載入車模中…');
+   await Promise.race([carReady,new Promise(r=>setTimeout(r,15000))])}
+  const ok=spawn();
+  if(!ok||(stats&&!stats.fallback&&stats.roadCount===0)){
+   playing=false;toast('這裡沒有道路，換個地點');showGlobe();return}
+  if(mode==='sprint')newSprint();else endSprintUI();
+  camSnap=true;updateCamera(0.016);updateStreetPlate();
+ }catch(e){console.error('startDrive failed',e);toast('載入失敗，再按一次開始')}
+ finally{starting=false}}
 $('startBtn').onclick=startDrive;$('globeStartBtn').onclick=startDrive;
 $('satBtn').onclick=()=>setSatellite(!satOn);
 $('satBtnHome').onclick=()=>setSatellite(!satOn);
@@ -2550,9 +2771,9 @@ for(const id of['satBtn','satBtnHome']){const b=$(id),l=b.querySelector('.lbl');
 if(params.get('mode')==='sprint')$('modeSprint').click();
 if(params.has('autostart'))startDrive();else{endSprintUI();updateGlobeInfo();if(globeOpen)showGlobe();else showMap()}
 window.__rmow={P,sprint,input,streamAround,startDrive,newSprint,stepPhysics,physSub,steerShape,steerEffective,
- heightAt,groundHeightAt,nearestRoad,buildWorld,get roads(){return roadSegments.length},get buildings(){return buildings.length},
+ heightAt,groundHeightAt,nearestRoad,buildWorld,get roads(){return roadSegments.length},get buildings(){return buildings.length},get buildingList(){return buildings},
  get objects(){return objectCounts},get markings(){return markingCounts},
  get terrain(){return{source:terrain.source,range:terrain.range,median:terrain.median,factor:terrain.factor}},
  get bridges(){return roadSegments.filter(s=>s.bridge).length},get grades(){return roadGradeStats},get susp(){return susp},
- get colliders(){return propColliders.length},get guard(){return groundGuard},get spawnInfo(){return lastSpawn},get carLoaded(){return carLoaded},carReady,get frontWheels(){return frontWheels.length},get street(){return $('streetName').textContent},closeMenu,orbit,setEye(x,y,z){cockpitEye.x=x;cockpitEye.y=y;cockpitEye.z=z;camSnap=true},setCam(m){camMode=m;camSnap=true},get camMode(){return camMode},get region(){return REGION},get biome(){return BIOME},get globeOpen(){return globeOpen},get globeDist(){return globeDist},get globeDistT(){return globeDistT},showGlobe,showMap,globeGo,updateGlobe,spawn,resetToRoad,setSatellite,get satOn(){return satOn},scene,camera,ground};
+ get colliders(){return propColliders.length},get obb(){return obbColliders.length},get fallback(){return streamFallback},get streamText(){return $('streamState').textContent},get loading(){return loading},get guard(){return groundGuard},get spawnInfo(){return lastSpawn},get carLoaded(){return carLoaded},carReady,get frontWheels(){return frontWheels.length},get street(){return $('streetName').textContent},closeMenu,orbit,setEye(x,y,z){cockpitEye.x=x;cockpitEye.y=y;cockpitEye.z=z;camSnap=true},setCam(m){camMode=m;camSnap=true},get camMode(){return camMode},get region(){return REGION},get biome(){return BIOME},get globeOpen(){return globeOpen},get globeDist(){return globeDist},get globeDistT(){return globeDistT},showGlobe,showMap,globeGo,updateGlobe,spawn,resetToRoad,setSatellite,get satOn(){return satOn},scene,camera,ground};
 </script></body></html>
