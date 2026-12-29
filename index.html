@@ -14,7 +14,7 @@ button svg,button span,.touch svg,.touch span{pointer-events:none}
 #globePresets .chip,#presets .chip{touch-action:pan-x}
 input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:auto}
 #game{position:fixed;inset:0}canvas{display:block}
-.panel{position:fixed;z-index:20;background:rgba(8,14,22,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.panel{position:fixed;z-index:20;background:rgba(8,14,22,.84);border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 #hud{top:calc(10px + env(safe-area-inset-top));left:10px;padding:8px 11px;min-width:0;max-width:min(300px,52vw)}
 #hud b{font-size:16px;letter-spacing:.04em}#hud .sub{font-size:11px;opacity:.82;margin-top:2px;line-height:1.4}
 #fps{color:#7dff9a;font-weight:800}#speed{position:fixed;right:14px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:20;text-align:right;text-shadow:0 2px 12px #000}
@@ -51,21 +51,21 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #toast{position:fixed;z-index:60;left:50%;top:18%;transform:translateX(-50%);background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.2);padding:10px 16px;border-radius:999px;font-weight:800;display:none;max-width:92vw;text-align:center}
 .controls{position:fixed;z-index:30;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:flex-end}
 #steerControls{left:14px}#pedalControls{right:14px}
-.touch{position:relative;overflow:hidden;width:74px;height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,28,.55);color:#fff;font-weight:900;backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}.touch svg{width:36px;height:36px;position:relative;z-index:2}.touch .tlbl{font-size:10px;font-weight:800;position:relative;z-index:2;opacity:.92}.touch .fill{position:absolute;left:0;right:0;bottom:0;height:calc(var(--fill,0)*100%);z-index:1;transition:none}.touch[data-k=gas] .fill{background:rgba(34,197,94,.55)}.touch[data-k=brake] .fill,.touch[data-k=hand] .fill{background:rgba(230,33,44,.55)}
+.touch{position:relative;overflow:hidden;width:74px;height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,28,.62);color:#fff;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}.touch svg{width:36px;height:36px;position:relative;z-index:2}.touch .tlbl{font-size:10px;font-weight:800;position:relative;z-index:2;opacity:.92}.touch .fill{position:absolute;left:0;right:0;bottom:0;height:calc(var(--fill,0)*100%);z-index:1;transition:none}.touch[data-k=gas] .fill{background:rgba(34,197,94,.55)}.touch[data-k=brake] .fill,.touch[data-k=hand] .fill{background:rgba(230,33,44,.55)}
 .touch.small{width:58px;height:58px}.touch.small svg{width:30px;height:30px}.touch.on{border-color:#fff}.touch.on[data-k=gas]{background:rgba(22,163,74,.75)}.touch.on[data-k=brake],.touch.on[data-k=hand]{background:rgba(230,33,44,.8)}.touch.on[data-k=left],.touch.on[data-k=right]{background:rgba(29,78,216,.8)}
 #quickBtns{position:fixed;z-index:31;left:14px;bottom:calc(100px + env(safe-area-inset-bottom));display:flex;gap:8px}
-#quickBtns button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(8,14,22,.66);color:#fff;backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;cursor:pointer;font-size:9px;font-weight:800}
+#quickBtns button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(8,14,22,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;cursor:pointer;font-size:9px;font-weight:800}
 #quickBtns button svg{width:22px;height:22px}
 #quickBtns button:active{background:rgba(29,78,216,.85)}
-#menuBtn{position:fixed;z-index:31;left:186px;bottom:calc(100px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(8,14,22,.66);color:#fff;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s,background .25s}
+#menuBtn{position:fixed;z-index:31;left:186px;bottom:calc(100px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(8,14,22,.72);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s,background .25s}
 #menuBtn svg{width:26px;height:26px}
 #menuBtn.open{background:rgba(29,78,216,.85);transform:rotate(45deg)}
-#menuPanel{position:fixed;z-index:30;left:14px;bottom:calc(158px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,64px);gap:8px;padding:10px;border-radius:20px;background:rgba(8,14,22,.72);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);transform-origin:28px 100%;transform:scale(.6) translateY(14px);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,1.4,.4,1),opacity .2s}
+#menuPanel{position:fixed;z-index:30;left:14px;bottom:calc(158px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,64px);gap:8px;padding:10px;border-radius:20px;background:rgba(8,14,22,.82);border:1px solid rgba(255,255,255,.18);transform-origin:28px 100%;transform:scale(.6) translateY(14px);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,1.4,.4,1),opacity .2s}
 #menuPanel.open{transform:scale(1) translateY(0);opacity:1;pointer-events:auto}
 #menuPanel button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:8px 2px 6px;font-weight:800;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 #menuPanel button svg{width:22px;height:22px}
 #menuPanel button:active{background:rgba(29,78,216,.8)}
-#streetPlate{position:fixed;z-index:19;right:10px;top:252px;width:176px;text-align:center;background:rgba(8,14,22,.72);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:6px 8px;backdrop-filter:blur(10px);pointer-events:none}
+#streetPlate{position:fixed;z-index:19;right:10px;top:252px;width:176px;text-align:center;background:rgba(8,14,22,.80);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:6px 8px;pointer-events:none}
 #streetName{font-size:14px;font-weight:900;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #streetSub{font-size:10.5px;opacity:.78;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #streetPlate.change{animation:plateIn .45s ease}
@@ -97,7 +97,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 #loadTip{font-size:13px;color:#9db8cc;max-width:320px;line-height:1.55}
 </style></head><body class="picker">
 <div id="game"></div>
-<div id="hud" class="panel"><b>RM OPEN WORLD</b> <span style="color:#ffd84d;font-weight:900">v2.4.0</span><div class="sub"><span id="placeName">台灣</span><br><span id="fps">-- FPS</span> · <span id="worldStats">載入中</span><br><span id="streamState">OSM 串流準備中</span></div></div>
+<div id="hud" class="panel"><b>RM OPEN WORLD</b> <span style="color:#ffd84d;font-weight:900">v2.4.2</span><div class="sub"><span id="placeName">台灣</span><br><span id="fps">-- FPS</span> · <span id="worldStats">載入中</span><br><span id="streamState">OSM 串流準備中</span></div></div>
 <div id="sprint" class="panel"><div id="sprintTitle">衝刺賽</div><div id="sprintInfo">到達黃色光柱<br>-- m · 0.0s</div></div>
 <canvas id="minimap" width="264" height="264"></canvas>
 <div id="streetPlate"><div id="streetName">—</div><div id="streetSub"></div></div>
@@ -117,7 +117,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 <div id="toast"></div>
 
 <div id="globeOverlay">
- <div id="globeHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.4.0</span></h1>
+ <div id="globeHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.4.2</span></h1>
   <p>一顆地球，放大到任何城市開車。拖曳旋轉、雙指放大、點地球選出生點。</p>
   <div id="globeSearchRow"><input id="globeSearch" placeholder="搜尋全球地點，例如：東京澀谷" enterkeyhint="search"><button class="btn secondary" id="globeSearchBtn">搜尋</button></div>
   <div id="globeResults"></div>
@@ -135,7 +135,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 </div>
 
 <div id="mapOverlay">
- <div id="mapHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.4.0</span></h1><p>拖曳地球、放大選出生點，手機即時串流周邊 950m 真實道路、建築與街道物件。</p>
+ <div id="mapHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.4.2</span></h1><p>拖曳地球、放大選出生點，手機即時串流周邊 950m 真實道路、建築與街道物件。</p>
   <div id="searchRow"><input id="search" placeholder="搜尋全球地點，例如：巴黎凱旋門" enterkeyhint="search"><button class="btn secondary" id="searchBtn">搜尋</button></div>
   <div id="results"></div>
   <div id="presets"></div>
@@ -266,8 +266,10 @@ setPick(pick.name,pick.lat,pick.lon);
 
 // ---------- Three scene ----------
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);
+const PR_STEPS=[1.75,1.5,1.3,1.15];let prIdx=0;
+renderer.setPixelRatio(Math.min(devicePixelRatio,PR_STEPS[0]));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true; // sun snapped to 1.5m grid; re-render only on cell change / world swap
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.13;
 $('game').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xc3d9ea);scene.fog=new THREE.Fog(0xc3d9ea,520,2350);
@@ -287,16 +289,51 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0xc3d9ea);scene.f
  const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sc),
   transparent:true,opacity:.5,depthWrite:false,depthTest:false,fog:false}));
  spr.scale.set(620,620,1);spr.renderOrder=-1;scene.add(spr);window.__sunSprite=spr}
+const SUN_DIR=new THREE.Vector3(120,180,70).normalize().multiplyScalar(1900);
 const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,3200);
 scene.add(new THREE.HemisphereLight(0xdcefff,0x8a9478,2.05));
 const sun=new THREE.DirectionalLight(0xfff2d8,2.45);sun.position.set(120,180,70);sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;sun.shadow.bias=-0.0004;sun.shadow.normalBias=1.2;sun.shadow.radius=4;scene.add(sun,sun.target);
-const ground=new THREE.Mesh(new THREE.CircleGeometry(2600,64),new THREE.MeshStandardMaterial({color:0x5c7a50,roughness:1}));
+sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-75;sun.shadow.camera.right=75;sun.shadow.camera.top=75;sun.shadow.camera.bottom=-75;sun.shadow.bias=-0.0004;sun.shadow.normalBias=1.2;sun.shadow.radius=4;scene.add(sun,sun.target);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(2600,64),new THREE.MeshLambertMaterial({color:0x5c7a50}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
 let worldGroup=new THREE.Group();scene.add(worldGroup);
 let roadSegments=[],buildings=[],roadPoints=[];
 let propColliders=[],propGrid=new Map(),objectCounts={},trafficLamps=null,smallPropsGroup=null,markingCounts={};
 let obbColliders=[],obbGrid=new Map();
+/* Restream staging: while a new world builds incrementally, physics/camera/
+   minimap must keep using the OLD world (the one still on screen). The build
+   rewrites roadSegments/colliders/terrain globals as it goes; sampling those
+   half-built values mid-build made ground pop in and launched the car when
+   the new terrain height landed in one step. Snapshot before commit, swap
+   globals in only around physics, atomic-swap at build end. */
+let physStage=null,swapBlend=null,worldFade=null;
+function snapshotPhysStage(){
+ if(worldFade){scene.remove(worldFade.old);worldFade.old.geometry.dispose();
+  const m=worldFade.mesh.material;
+  if(m){m.opacity=1;m.transparent=false;m.depthWrite=true}worldFade=null}
+ if(physStage||!playing||!worldReady||!roadSegments.length)return;
+ physStage={roadSegments,buildings,buildingGrid,obbColliders,obbGrid,
+  propColliders,propGrid,waterSegs,currentUrban,trafficLamps,smallPropsGroup,
+  nearCache,oldGroup:worldGroup,prevTerrainMesh:currentTerrainMesh,
+  terrain:{...terrain,phys:terrain.phys?Float32Array.from(terrain.phys):null,
+   data:terrain.data?Float32Array.from(terrain.data):null},_depth:0}}
+function withPhysStage(fn){
+ if(!physStage||physStage._depth)return fn();
+ const st=physStage,cur={roadSegments,buildings,buildingGrid,obbColliders,
+  obbGrid,propColliders,propGrid,waterSegs,currentUrban,trafficLamps,
+  smallPropsGroup,nearCache,terrain:{...terrain}};
+ roadSegments=st.roadSegments;buildings=st.buildings;buildingGrid=st.buildingGrid;
+ obbColliders=st.obbColliders;obbGrid=st.obbGrid;propColliders=st.propColliders;
+ propGrid=st.propGrid;waterSegs=st.waterSegs;currentUrban=st.currentUrban;
+ trafficLamps=st.trafficLamps;smallPropsGroup=st.smallPropsGroup;
+ nearCache=st.nearCache;Object.assign(terrain,st.terrain);st._depth++;
+ try{return fn()}finally{st._depth--;st.nearCache=nearCache;
+  roadSegments=cur.roadSegments;buildings=cur.buildings;
+  buildingGrid=cur.buildingGrid;obbColliders=cur.obbColliders;
+  obbGrid=cur.obbGrid;propColliders=cur.propColliders;propGrid=cur.propGrid;
+  waterSegs=cur.waterSegs;currentUrban=cur.currentUrban;
+  trafficLamps=cur.trafficLamps;smallPropsGroup=cur.smallPropsGroup;
+  nearCache=cur.nearCache;Object.assign(terrain,cur.terrain)}}
 function addOBB(cx,cz,ux,uz,hw,hd,y0=-1e9,y1=1e9){const l=Math.hypot(ux,uz)||1;
  obbColliders.push({cx,cz,ux:ux/l,uz:uz/l,hw,hd,y0,y1})}
 function buildOBBGrid(){obbGrid=new Map();
@@ -621,10 +658,10 @@ function storefrontTexture(){ // 一樓店面:玻璃門面+招牌色帶(無假�
  g.fillStyle='#8a8f94';g.fillRect(0,61,128,3);
  const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;
  t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
-const roadMat=new THREE.MeshStandardMaterial({vertexColors:true,map:asphaltTexture(),roughness:.94,metalness:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
+const roadMat=new THREE.MeshLambertMaterial({vertexColors:true,map:asphaltTexture(),side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
 const buildMats=[0,1,2,3,4,5,6,7].map(v=>new THREE.MeshStandardMaterial({vertexColors:true,map:facadeTexture(v),roughness:[0.32,0.85,0.8,0.9,0.45,0.88,0.5,0.9][v],metalness:[0.28,0.02,0.02,0,0.2,0,0.18,0.05][v],side:THREE.DoubleSide}));
 const storeMat=new THREE.MeshStandardMaterial({vertexColors:true,map:storefrontTexture(),roughness:.6,metalness:.08,side:THREE.DoubleSide});
-const greenMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,transparent:true,opacity:0.42,depthWrite:false});
+const greenMat=new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,opacity:0.42,depthWrite:false});
 const lineMat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});
 function roadWidth(t){return{ motorway:13,motorway_link:7,trunk:12,trunk_link:7.5,primary:10.5,primary_link:7,secondary:9,secondary_link:6.5,tertiary:7.5,tertiary_link:6,residential:6,unclassified:5.5,service:4,living_street:4.6,pedestrian:4,footway:2.2,path:2,cycleway:2.5,busway:7}[t]||6}
 /* ================= v2: terrain (Mapterhorn Terrarium tiles, CORS *) ================= */
@@ -650,7 +687,10 @@ function loadElevTile(tx,ty){const key=tx+'/'+ty;
   img.onerror=()=>{clearTimeout(to);rej(new Error('elev tile'))};
   img.src=`${params.get('elevbase')||'https://tiles.mapterhorn.com'}/12/${tx}/${ty}.webp`});
  elevTileCache.set(key,p);p.catch(()=>{if(elevTileCache.get(key)===p)elevTileCache.delete(key)});return p}
+const terrainCache=new Map();
 async function fetchTerrain(center){ // returns staged terrain or null; live terrain untouched
+ const ck=center.lat.toFixed(3)+','+center.lon.toFixed(3);
+ if(terrainCache.has(ck))return terrainCache.get(ck);
  const c=project(center.lat,center.lon),T=terrain;
  try{
   const z=12,nT=4096,pts=[];
@@ -680,8 +720,11 @@ async function fetchTerrain(center){ // returns staged terrain or null; live ter
     hs3.sort((a,b)=>a-b);h=hs3[4]}
    h=THREE.MathUtils.clamp(h,-5,3950);raw[iz*T.n+ix]=h;mn=Math.min(mn,h);mx=Math.max(mx,h)}
   const sorted=[...raw].sort((a,b)=>a-b);
-  return{cx:c.x,cz:c.y,raw,median:sorted[Math.floor(sorted.length/2)],
+  const staged={cx:c.x,cz:c.y,raw,median:sorted[Math.floor(sorted.length/2)],
    range:[Math.round(mn),Math.round(mx)],source:'Mapterhorn z12'};
+  terrainCache.set(ck,staged);
+  while(terrainCache.size>6)terrainCache.delete(terrainCache.keys().next().value);
+  return staged;
  }catch(e){return null} // caller keeps previous terrain; flat only if none yet
 }
 function commitTerrain(st){if(!st)return;const T=terrain;
@@ -732,56 +775,65 @@ function* terrainMeshGen(buildingCount){buildingCountHint=buildingCount;const T=
   desert:[0xb56545,0xa85a3e,0x8a4a34,0xc97e55],snow:[0xe8eef2,0xd4dde2,0x9aa4ac,0xf4f8fa],
   alpine:[0x557a48,0x7e8378,0x7d7264,0xaebba6]};
  const pal=palettes[BIOME]||palettes.temperate;
- const cGrass=new THREE.Color(pal[0]),cUrban=new THREE.Color(pal[1]),cRock=new THREE.Color(pal[2]),cHigh=new THREE.Color(pal[3]);
+ const cGrass=new THREE.Color(pal[0]),cUrban=new THREE.Color(pal[1]),cRock=new THREE.Color(pal[2]),cHigh=new THREE.Color(pal[3]),cSnowHi=new THREE.Color(0xf2f6f9),cSnowLo=new THREE.Color(0xe8eef2);
  const mercY=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
  const rGrid=new Map();
  for(const r of roadCorridorSegs){const cell=60;
+  r._x0=Math.min(r.a.x,r.b.x)-r.halfW-17;r._x1=Math.max(r.a.x,r.b.x)+r.halfW+17;
+  r._z0=Math.min(r.a.y,r.b.y)-r.halfW-17;r._z1=Math.max(r.a.y,r.b.y)+r.halfW+17;
+  r._dx=r.b.x-r.a.x;r._dy=r.b.y-r.a.y;r._l2=Math.max(1e-6,r._dx*r._dx+r._dy*r._dy);
   const x0=Math.floor((Math.min(r.a.x,r.b.x)-r.halfW-24)/cell),x1=Math.floor((Math.max(r.a.x,r.b.x)+r.halfW+24)/cell);
   const z0=Math.floor((Math.min(r.a.y,r.b.y)-r.halfW-24)/cell),z1=Math.floor((Math.max(r.a.y,r.b.y)+r.halfW+24)/cell);
   for(let gx=x0;gx<=x1;gx++)for(let gz=z0;gz<=z1;gz++){const k=gx+','+gz;
    if(!rGrid.has(k))rGrid.set(k,[]);rGrid.get(k).push(r)}}
- for(let i=0;i<pos.count;i++){if(i%600===599)yield 'terrain';const x=pos.getX(i),z=pos.getZ(i);
+ const mercCache=new Map();
+ for(let i=0;i<pos.count;i++){if(i%1500===1499)yield 'terrain';const x=pos.getX(i),z=pos.getZ(i);
   const wx=T.cx+x,wz=T.cz+z;let h=heightAt(wx,wz,true);
   // carve river channel so water surface is visible below bridges
   const cell=60,gx=Math.floor(wx/cell),gz=Math.floor(wz/cell);
-  for(let ix=gx-1;ix<=gx+1;ix++)for(let iz=gz-1;iz<=gz+1;iz++){
-   const arr=wGrid.get(ix+','+iz);if(!arr)continue;
-   for(const w of arr){const r=segPointDist(wx,wz,w);
+  {const arr=wGrid.get(gx+','+gz); // insertion expands by halfW+30: own cell suffices
+   if(arr)for(const w of arr){
+    const r=segPointDist(wx,wz,w);
     if(r.d<w.halfW+16){const k=THREE.MathUtils.clamp(1-Math.max(0,r.d-w.halfW)/16,0,1);
      h=Math.min(h,w.y-0.85+(h-(w.y-0.85))*(1-k*k))}}}
   // road corridor bench: flatten shoulder so slope does not cut road edge
-  {const gx2=Math.floor(wx/60),gz2=Math.floor(wz/60);
-   for(let ix=gx2-1;ix<=gx2+1;ix++)for(let iz=gz2-1;iz<=gz2+1;iz++){
-    const arr=rGrid.get(ix+','+iz);if(!arr)continue;
-    for(const r of arr){const q=segPointDist(wx,wz,r);
+  {const arr=rGrid.get(gx+','+gz); // insertion expands by halfW+24 > reach: own cell suffices
+   if(arr)for(const r of arr){ // inline dist: segPointDist allocated per check (millions)
+     if(wx<r._x0||wx>r._x1||wz<r._z0||wz>r._z1)continue;
+     let qt=((wx-r.a.x)*r._dx+(wz-r.a.y)*r._dy)/r._l2;qt=qt<0?0:qt>1?1:qt;
+     const qdx=wx-(r.a.x+r._dx*qt),qdz=wz-(r.a.y+r._dy*qt);
      const urbanB=buildingCount>60,reach=r.halfW+(urbanB?15:17),inner=3.2;
-     if(q.d<reach){const ry=THREE.MathUtils.lerp(r.yA,r.yB,q.t);
-      if(q.d<r.halfW+inner){const k=THREE.MathUtils.clamp(1-Math.max(0,q.d-r.halfW)/inner,0,1);
+     const qd2=qdx*qdx+qdz*qdz;
+     if(qd2<reach*reach){const qd=Math.sqrt(qd2),ry=r.yA+(r.yB-r.yA)*qt;
+      if(qd<r.halfW+inner){const k=THREE.MathUtils.clamp(1-Math.max(0,qd-r.halfW)/inner,0,1);
        h=h*(1-k*k)+(ry-0.25)*(k*k)}
-      else{const k=THREE.MathUtils.clamp(1-(q.d-r.halfW-inner)/(reach-r.halfW-inner),0,1);
+      else{const k=THREE.MathUtils.clamp(1-(qd-r.halfW-inner)/(reach-r.halfW-inner),0,1);
        const clamped=urbanB?THREE.MathUtils.clamp(h,ry-1.7,ry+1.15)
-                           :THREE.MathUtils.clamp(h,ry-1.6,ry-0.30+Math.max(0,q.d-r.halfW-2.5)*0.85); // slope rises behind shoulder, never over carriageway
-       h=h+(clamped-h)*Math.min(1,k*k*1.6)}}}}}
+                           :THREE.MathUtils.clamp(h,ry-1.6,ry-0.30+Math.max(0,qd-r.halfW-2.5)*0.85); // slope rises behind shoulder, never over carriageway
+       h=h+(clamped-h)*Math.min(1,k*k*1.6)}}}}
   pos.setY(i,h-0.18);
-  const ll=unproject(new THREE.Vector2(wx,wz));
-  uvs.push((ll.lon+180)/360,(1-mercY(ll.lat)/Math.PI)/2); // global mercator uv, remapped by texture matrix
+  const lon=origin.lon+wx/(111320*Math.cos(origin.lat*Math.PI/180));
+  let mv=mercCache.get(wz);
+  if(mv===undefined){mv=(1-mercY(origin.lat-wz/110540)/Math.PI)/2;mercCache.set(wz,mv)}
+  uvs.push((lon+180)/360,mv); // global mercator uv, remapped by texture matrix
   const slope=Math.abs(heightAt(wx+18,wz)-h)+Math.abs(heightAt(wx,wz+18)-h);
-  let col=cGrass.clone();
+  let cr=cGrass.r,cg=cGrass.g,cb=cGrass.b;
+  const lerpC=(c,k)=>{cr+=(c.r-cr)*k;cg+=(c.g-cg)*k;cb+=(c.b-cb)*k};
   const urbanGround=buildingCount>60&&BIOME!=='snow'&&BIOME!=='desert';
-  if(urbanGround)col.lerp(cUrban,Math.min(.93,.55+buildingCount/900)); // city ground = pavement, not green
-  if(h>T.median+180)col.lerp(cHigh,.5);
-  if(h>2150)col.lerp(new THREE.Color(0xf2f6f9),0.82); // snow peaks (Zermatt)
-  else if(T.median>900&&h>T.median+360)col.lerp(new THREE.Color(0xe8eef2),0.55);
-  if(slope>10)col.lerp(cRock,Math.min(.75,(slope-10)/20));
+  if(urbanGround)lerpC(cUrban,Math.min(.93,.55+buildingCount/900)); // city ground = pavement, not green
+  if(h>T.median+180)lerpC(cHigh,.5);
+  if(h>2150)lerpC(cSnowHi,0.82); // snow peaks (Zermatt)
+  else if(T.median>900&&h>T.median+360)lerpC(cSnowLo,0.55);
+  if(slope>10)lerpC(cRock,Math.min(.75,(slope-10)/20));
   const patch=(Math.sin(wx*0.11+Math.sin(wz*0.073)*3.1)*0.5+0.5)*
            (Math.sin(wz*0.13+Math.sin(wx*0.061)*2.3)*0.5+0.5);
   const vn=urbanGround?0.95+0.09*patch:0.86+0.28*patch; // subtle in cities (no checker), patchy in nature
-  cols.push(col.r*vn,col.g*vn,col.b*vn)}
+  cols.push(cr*vn,cg*vn,cb*vn)}
  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
  geo.userData.baseUV=new Float32Array(uvs); // global mercator, remapped per satellite load
  geo.computeVertexNormals();
- const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));
+ const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true}));
  m.position.set(T.cx,0,T.cz);m.receiveShadow=true;
  m.userData.biomeMat=m.material;currentTerrainMesh=m;
  if(satOn)loadSatellite(m);
@@ -806,7 +858,6 @@ async function loadSatellite(mesh){
   canvas.width=cols*tilePx;canvas.height=rows*tilePx;
   const g=canvas.getContext('2d');
   g.fillStyle=BIOME==='desert'?'#a85a3e':BIOME==='snow'?'#dfe7ec':buildingCountHint>60?'#8a8578':'#7d8f6a';g.fillRect(0,0,canvas.width,canvas.height);
-  try{g.filter='saturate(1.14) brightness(0.97) contrast(1.09)'}catch(e){}
   let ok=0;const jobs=[];
   for(let tx=x0;tx<=x1;tx++)for(let ty=y0;ty<=y1;ty++){
    jobs.push(new Promise(res=>{const img=new Image();img.crossOrigin='anonymous';
@@ -830,7 +881,7 @@ async function loadSatellite(mesh){
   g.fillStyle=grad(0,0,0,fade);g.fillRect(0,0,canvas.width,fade);
   g.fillStyle=grad(0,canvas.height,0,canvas.height-fade);g.fillRect(0,canvas.height-fade,canvas.width,fade);
   const tex=new THREE.CanvasTexture(canvas);
-  tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+  tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
   // remap geometry UVs (global mercator) into the stitched tile bbox 0..1.
   // Do NOT use tex.repeat/offset here: repeat ~nT/cols with offset ~-x0/cols is a
   // huge-number cancellation that iPhone GPUs (mediump interpolators) quantise
@@ -841,7 +892,7 @@ async function loadSatellite(mesh){
    uvAttr.needsUpdate=true}
   tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;
   if(satTexture)satTexture.dispose();satTexture=tex;
-  mesh.material=new THREE.MeshStandardMaterial({map:tex,color:0xffffff,roughness:1,
+  mesh.material=new THREE.MeshLambertMaterial({map:tex,color:0xffffff,
    polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
   mesh.userData.satMat=mesh.material;
  }catch(e){if(token===satToken)
@@ -886,17 +937,29 @@ function cylGeo(r1,r2,h,x=0,y=0,z=0,seg=10,rz=0){const g=new THREE.CylinderGeome
  if(rz)g.rotateZ(rz);g.translate(x,y,z);return g}
 const matCache={};
 function pMat(color,rough=.8,metal=0,flat=false){const k=color+'/'+rough+'/'+metal+'/'+flat;
- if(!matCache[k])matCache[k]=new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,flatShading:flat});
+ if(!matCache[k])matCache[k]=metal>0.05?new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,flatShading:flat})
+  :new THREE.MeshLambertMaterial({color,flatShading:flat}); // matte props: Lambert fragment is far cheaper on phone GPUs
  return matCache[k]}
 function addInstanced(group,geo,mat,list,opts={}){if(!list.length)return null;
- const m=new THREE.InstancedMesh(geo,mat,list.length),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),
-  E=new THREE.Euler(),V=new THREE.Vector3(),S=new THREE.Vector3();
- list.forEach((t,i)=>{E.set(t.rx||0,t.yaw||0,t.rz||0);Q.setFromEuler(E);
-  V.set(t.x,t.y||0,t.z);const sc=t.s||1;S.set(t.sx!==undefined?t.sx*(t.relScale?sc:1):sc,t.sy!==undefined?t.sy*(t.relScale?sc:1):sc,t.sz!==undefined?t.sz*(t.relScale?sc:1):sc);
-  M.compose(V,Q,S);m.setMatrixAt(i,M);
-  if(t.c!==undefined)m.setColorAt(i,new THREE.Color(t.c))});
- m.castShadow=opts.cast!==false;m.receiveShadow=!!opts.receive;m.frustumCulled=false;m.renderOrder=opts.renderOrder||0;
- (opts.parent||group).add(m);return m}
+ // spatial buckets (220m): frustum + shadow-camera culling per bucket instead
+ // of vertex-processing every instance in both passes every frame
+ let buckets=[list];
+ if(list.length>70&&!opts.noBucket){const bm=new Map();
+  for(const t of list){const k=Math.floor(t.x/220)+','+Math.floor(t.z/220);
+   if(!bm.has(k))bm.set(k,[]);bm.get(k).push(t)}
+  buckets=[...bm.values()]}
+ let first=null;
+ for(const bl of buckets){
+  const m=new THREE.InstancedMesh(geo,mat,bl.length),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),
+   E=new THREE.Euler(),V=new THREE.Vector3(),S=new THREE.Vector3();
+  bl.forEach((t,i)=>{E.set(t.rx||0,t.yaw||0,t.rz||0);Q.setFromEuler(E);
+   V.set(t.x,t.y||0,t.z);const sc=t.s||1;S.set(t.sx!==undefined?t.sx*(t.relScale?sc:1):sc,t.sy!==undefined?t.sy*(t.relScale?sc:1):sc,t.sz!==undefined?t.sz*(t.relScale?sc:1):sc);
+   M.compose(V,Q,S);m.setMatrixAt(i,M);
+   if(t.c!==undefined)m.setColorAt(i,new THREE.Color(t.c))});
+  m.castShadow=opts.cast!==false;m.receiveShadow=!!opts.receive;m.renderOrder=opts.renderOrder||0;
+  m.computeBoundingSphere(); // instance-aware bounds -> frustumCulled stays on
+  (opts.parent||group).add(m);if(!first)first=m}
+ return first}
 function laneInfo(s){const tags=s.tags||{};
  let total=parseInt(tags.lanes)||0,fwd=parseInt(tags['lanes:forward'])||0,bwd=parseInt(tags['lanes:backward'])||0;
  const oneway=tags.oneway==='yes'||tags.oneway==='-1'||s.cls==='motorway';
@@ -1301,7 +1364,7 @@ function* generatePropsGen(ctx){
  addInstanced(group,cylGeo(0.30,0.42,0.5,0,0.22,0,8),pMat(0x4e3a28,.95),T.tree,{cast:false});
  for(const[bx,bz,rz]of[[0.55,0.15,-0.75],[-0.5,-0.2,0.8],[0.1,-0.55,0.15],[-0.15,0.5,-0.1]])
   addInstanced(group,cylGeo(0.035,0.075,1.7,bx,3.35,bz,6,rz),pMat(0x5d4630,.95),T.tree,{cast:false,parent:smallPropsGroup});
- const canopyMat=new THREE.MeshStandardMaterial({roughness:.95,flatShading:true});
+ const canopyMat=new THREE.MeshLambertMaterial({flatShading:true});
  const pine=(BIOME==='snow'||BIOME==='alpine');
  const shade=(list,dl)=>list.map(t=>({...t,c:t.c!==undefined?
    new THREE.Color(t.c).offsetHSL(0.01,0.02,dl).getHex():undefined}));
@@ -1344,7 +1407,7 @@ function* generatePropsGen(ctx){
  for(const t of T.traffic){const f={x:Math.sin(t.yaw),z:Math.cos(t.yaw)};
   [4.98,4.62,4.26].forEach((h,i)=>lampList.push({x:t.x+f.x*2.48,z:t.z+f.z*2.48,y:t.y+h,phase:t.phase,idx:i,c:0x222222}))}
  trafficLamps=addInstanced(group,new THREE.SphereGeometry(0.115,10,8),
-  new THREE.MeshBasicMaterial({color:0xffffff}),lampList,{cast:false});
+  new THREE.MeshBasicMaterial({color:0xffffff}),lampList,{cast:false,noBucket:true}); // setColorAt indices must stay global
  if(trafficLamps)trafficLamps.userData.list=lampList;
  // scooters (body colored, rest dark)
  const bodyMat=new THREE.MeshStandardMaterial({roughness:.45,metalness:.25});
@@ -1363,6 +1426,7 @@ function* generatePropsGen(ctx){
   T.scooter,{cast:false,parent:smallPropsGroup});
  addInstanced(group,cylGeo(0.26,0.26,0.11,0,0.26,0.58,12,Math.PI/2),dark,T.scooter,{cast:false});
  addInstanced(group,cylGeo(0.26,0.26,0.11,0,0.26,-0.58,12,Math.PI/2),dark,T.scooter,{cast:false});
+ yield 'instanced-parked';
  // parked cars
  const parkedBody=new THREE.MeshStandardMaterial({roughness:.35,metalness:.3});
  addInstanced(group,boxGeo(1.78,0.52,4.4,0,0.54,0),parkedBody,T.parked);
@@ -1396,10 +1460,11 @@ function* generatePropsGen(ctx){
  addInstanced(group,cylGeo(0.17,0.2,0.62,0,0.31,0),pMat(0xc22e2e,.55),T.hydrant,{parent:smallPropsGroup,cast:false});
  addInstanced(group,new THREE.SphereGeometry(0.16,10,8).translate(0,0.68,0),pMat(0xa82424,.55),T.hydrant,{parent:smallPropsGroup,cast:false});
  addInstanced(group,boxGeo(0.9,1.25,0.55,0,0.63,0),pMat(0x5f7a68,.7,.2),T.box,{parent:smallPropsGroup,cast:false});
- addInstanced(group,new THREE.SphereGeometry(0.58,12,9).scale(1,0.82,1).translate(0,0.42,0),new THREE.MeshStandardMaterial({color:0x3c7038,roughness:.95,flatShading:true}),T.hedge,{parent:smallPropsGroup});
+ addInstanced(group,new THREE.SphereGeometry(0.58,12,9).scale(1,0.82,1).translate(0,0.42,0),new THREE.MeshLambertMaterial({color:0x3c7038,flatShading:true}),T.hedge,{parent:smallPropsGroup});
  addInstanced(group,new THREE.ConeGeometry(0.26,0.72,12).translate(0,0.36,0),pMat(0xe8641c,.6),T.cone,{parent:smallPropsGroup,cast:false});
  addInstanced(group,boxGeo(1.5,0.95,1.5,0,0.48,0),pMat(0xb9bcbe,.7,.25),T.rooftop.filter(r=>!r.tank),{cast:false});
  addInstanced(group,cylGeo(0.85,0.85,1.5,0,0.75,0,14),pMat(0xcac2b2,.65,.15),T.rooftop.filter(r=>r.tank),{cast:false});
+ yield 'instanced-guard';
  // guardrails (rural): rail ribbon boxes pitched along segment
  const guardList=T.guard.map(g=>({...g,rx:-g.pitch}));
  addInstanced(group,boxGeo(0.045,0.17,1,0,0.62,0),pMat(0xc7ced4,.35,.75),guardList,{cast:false});
@@ -1465,11 +1530,20 @@ function* solveRoadHeightsGen(elements,urban){
   if(isBridge||isTunnel)continue; // deck/tube profile separately, ends snap later
   const pts=el.geometry.map(g=>project(g.lat,g.lon));
   const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+pts[i].distanceTo(pts[i-1]));
-  const raw=pts.map(p=>heightAt(p.x,p.y)),win=urban?100:115,smo=[];
-  for(let i=0;i<pts.length;i++){if(i%24===23)yield 'solver-smooth';let sum=0,wsum=0;
-   for(let j=0;j<pts.length;j++){const dd=Math.abs(cum[j]-cum[i]);
-    if(dd<win){const ww=1-dd/win;sum+=raw[j]*ww;wsum+=ww}}
-   smo.push(sum/wsum)}
+  const raw=pts.map(p=>heightAt(p.x,p.y)),win=urban?100:115,smo=new Array(pts.length);
+  { // triangular window via prefix sums, O(n) (was O(n^2): long mountain ways)
+   const nP=pts.length,preR=new Float64Array(nP+1),preRC=new Float64Array(nP+1),preC=new Float64Array(nP+1);
+   for(let i=0;i<nP;i++){preR[i+1]=preR[i]+raw[i];preRC[i+1]=preRC[i]+raw[i]*cum[i];preC[i+1]=preC[i]+cum[i]}
+   let lo=0,hi=0;
+   for(let i=0;i<nP;i++){const c=cum[i];
+    while(lo<nP&&cum[lo]<=c-win)lo++;
+    while(hi<nP&&cum[hi]<c+win)hi++;
+    // left [lo,i]: w=1-(c-cum)/win ; right [i,hi): w=1-(cum-c)/win
+    const cntL=i-lo+1,sumL=preR[i+1]-preR[lo],sumLC=preRC[i+1]-preRC[lo];
+    const cntR=hi-i,sumR=preR[hi]-preR[i],sumRC=preRC[hi]-preRC[i];
+    const wsum=(cntL-(c*cntL-(preC[i+1]-preC[lo]))/win)+(cntR-((preC[hi]-preC[i])-c*cntR)/win)-1; // centre counted twice, w=1
+    const vsum=(sumL-(c*sumL-sumLC)/win)+(sumR-(sumRC-c*sumR)/win)-raw[i];
+    smo[i]=vsum/Math.max(wsum,1e-6)}}
   const nds=pts.map((p,i)=>{const nd=nodeOf(p);
    const wgt=w>=6.5?2:1;nd.tSum+=smo[i]*wgt;nd.tW+=wgt;return nd});
   ways.push({id:el.id,pts,nds,w,cls:tags.highway});
@@ -1481,14 +1555,14 @@ function* solveRoadHeightsGen(elements,urban){
  const nodeArr=[...nodes.values()];
  for(const nd of nodeArr){nd.target=nd.tW?nd.tSum/nd.tW:nd.h;nd.h=nd.target}
  // relax: pull to smoothed DEM target + project grade constraints (both ends move)
- for(let iter=0;iter<1800;iter++){if(iter%8===7)yield 'solver';
-  const pull=iter<1100?0.03:0;
+ for(let iter=0;iter<1200;iter++){if(iter%16===15)yield 'solver';
+  const pull=iter<650?0.045:0; // stronger pull, fewer iters; grade projection dominates after
   if(pull)for(const nd of nodeArr)nd.h+=(nd.target-nd.h)*pull;
   let maxViol=0;
   for(const e of edges){const dh=e.b.h-e.a.h,lim=e.len*e.maxG+0.02;
-   if(Math.abs(dh)>lim){const excess=(Math.abs(dh)-lim)*0.8*Math.sign(dh);
+   if(Math.abs(dh)>lim){const excess=(Math.abs(dh)-lim)*0.5*Math.sign(dh); // exact projection: 0.8 overshoots and diverges on dense networks
     e.a.h+=excess;e.b.h-=excess;maxViol=Math.max(maxViol,Math.abs(dh)-lim)}}
-  if(iter>=1100&&maxViol<0.001)break}
+  if(iter>=650&&maxViol<0.002)break}
  // stats: drivable segment grades + sustained (>=30m window) grade
  const grades=[];let sustained=0;
  for(const e of edges)if(e.w>=4.5&&e.len>=6&&!['footway','path','pedestrian','cycleway'].includes(e.cls))
@@ -1737,7 +1811,7 @@ function* buildWorldGen(data){yield 'preamble';if(params.has('debug'))console.lo
      res.push({x:A.x+(B.x-A.x)*t,y:A.y+(B.y-A.y)*t,h:A.h+(B.h-A.h)*t,keep:false})}}
    if(Math.hypot(B.x-res[res.length-1].x,B.y-res[res.length-1].y)>=1.2||B.keep||i===out.length-1)res.push(B)}
   return{pts:res.map(q=>new THREE.Vector2(q.x,q.y)),hs:res.map(q=>q.h)}};
- let elIdx=0;for(const el of elements){if(++elIdx%25===0)yield 'elements';
+ let elIdx=0;for(const el of elements){if(++elIdx%8===0)yield 'elements';
   const tags=el.tags||{};
   if(el.type==='node'){if(tags.natural==='tree'||tags.highway==='bus_stop'||tags.highway==='street_lamp'||
     tags.amenity==='bench'||tags.amenity==='waste_basket'||tags.emergency==='fire_hydrant')nodeProps.push(el);
@@ -2213,16 +2287,16 @@ function* buildWorldGen(data){yield 'preamble';if(params.has('debug'))console.lo
   .filter(it=>it.maxW>=10).map(it=>({...it}));
  const addMesh=(builder,mat,cast=false)=>{if(!builder.idx.length)return;
   const m=builder.mesh(mat);m.castShadow=cast;m.receiveShadow=true;worldGroup.add(m)};
- yield 'mesh-greens';addMesh(greens,greenMat);yield 'mesh-paved';addMesh(paved,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));addMesh(waters,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.14,metalness:.28,emissive:0x07304d,emissiveIntensity:.55,transparent:true,opacity:.94,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+ yield 'mesh-greens';addMesh(greens,greenMat);yield 'mesh-paved';addMesh(paved,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));addMesh(waters,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.14,metalness:.28,emissive:0x07304d,emissiveIntensity:.55,transparent:true,opacity:.94,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
  yield 'mesh-sidewalks';addMesh(sidewalks,roadMat);yield 'mesh-roads';
  const rm=roads.mesh(roadMat);rm.castShadow=false;rm.receiveShadow=true;worldGroup.add(rm);
  const lm=lines.mesh(new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,
   polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));
  lm.castShadow=false;lm.receiveShadow=false;worldGroup.add(lm);yield 'mesh-concrete';
- addMesh(concrete,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,side:THREE.DoubleSide}),true);
+ addMesh(concrete,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),true);
  for(let bi=0;bi<8;bi++){yield 'mesh-build'+bi;addMesh(buildBuilders[bi],buildMats[bi],true)}
  yield 'mesh-store';addMesh(storeBuilder,storeMat,true);yield 'mesh-plain';
- addMesh(plainBuilder,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,side:THREE.DoubleSide}),true);
+ addMesh(plainBuilder,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),true);
  // billboards sparse on tall buildings (color panels, one RM STUDIO)
  const bbRand=rng32(4242);let bbCount=0;
  billboardSrc.sort((a,b)=>a.center.lengthSq()-b.center.lengthSq());
@@ -2410,9 +2484,24 @@ function* buildWorldGen(data){yield 'preamble';if(params.has('debug'))console.lo
    bridges:bridgeCount,tunnels:tunnelCount,water:waterCount,colliders:propColliders.length,grades:roadGradeStats,
    roads:roadCount,buildings:buildCount,photo:photoStats,photoCand:photoCandidates.length})}
  $('streamState').textContent=`OSM ${worldRadius||950}m 已串流 · 高程 ${terrain.range[0]}–${terrain.range[1]}m`;
- scene.add(worldGroup);scene.remove(old);
+ scene.add(worldGroup);scene.remove(old);renderer.shadowMap.needsUpdate=true;
  if(photoOn)schedulePhotoFacades(worldGroup);
- old.traverse(o=>{if(o.geometry)o.geometry.dispose();
+ let fadeKeep=null;
+ if(physStage&&old===physStage.oldGroup){
+  // atomic swap only now that the new world is complete: blend the car's
+  // ground height from old to new over ~1s (no jump / no launch), and
+  // crossfade the terrain mesh so the ground does not pop in one frame.
+  const nr=nearestRoad(P.pos);
+  const newGy=groundHeightAt(P.pos.x,P.pos.z,nr,P.pos.y);
+  const off=THREE.MathUtils.clamp(P.pos.y-newGy,-8,8);
+  if(Math.abs(off)>0.03)swapBlend={offset:off,t:0};
+  groundGuard.prevTarget=P.pos.y;nearCache=null; // keep rate-limit anchored
+  if(physStage.prevTerrainMesh&&currentTerrainMesh&&
+     physStage.prevTerrainMesh!==currentTerrainMesh){
+   fadeKeep=physStage.prevTerrainMesh;scene.add(fadeKeep);
+   worldFade={mesh:currentTerrainMesh,old:fadeKeep,t:0}}
+  physStage=null}
+ old.traverse(o=>{if(o===fadeKeep)return;if(o.geometry)o.geometry.dispose();
   if(o.isInstancedMesh)o.dispose();
   if(o.material&&o.material!==roadMat&&!buildMats.includes(o.material)&&o.material!==storeMat&&
      o.material!==greenMat&&o.material!==lineMat&&o.material!==taipei101Mat&&!Object.values(matCache).includes(o.material)){
@@ -2423,7 +2512,7 @@ function* buildWorldGen(data){yield 'preamble';if(params.has('debug'))console.lo
 let lastBuildStats={maxSliceMs:0,slices:0,totalMs:0};
 function buildWorld(data){const g=buildWorldGen(data);let r=g.next();
  while(!r.done)r=g.next();return r.value}
-async function buildWorldAsync(data,budgetMs=8){
+async function buildWorldAsync(data,budgetMs=6){ // 6ms: restream must not eat the frame
  // frame-budgeted incremental build: never block a frame longer than budget
  const g=buildWorldGen(data),t0=performance.now();
  let maxSlice=0,slices=0,r={done:false},phase='start',worstPhase='',maxChunk=0,worstChunk='';
@@ -2466,12 +2555,20 @@ function flattenOSM(data){ // relations (Opera House, Arc, terminals) -> member 
  data.elements=out;return data}
 async function fetchOSM(center,onProgress,opts={}){
  if(params.get('osmurl')){const r=await fetch(params.get('osmurl'));return flattenOSM(await r.json())}
- const radii=opts.prefetch?[550]:opts.initial?[400,550]:opts.expand?[700,950]:[950,700,550];
+ const radii=opts.prefetch?[950]:opts.initial?[400,550]:opts.expand?[700,950]:[950,700,550];
  const query=r=>`[out:json][timeout:18];(way["highway"](around:${r},${center.lat},${center.lon});way["building"](around:${r},${center.lat},${center.lon});relation["building"](around:${r},${center.lat},${center.lon});way["natural"~"^(water|beach|sand|wood|coastline)$"](around:${r+120},${center.lat},${center.lon});way["waterway"~"^(river|stream|canal|riverbank)$"](around:${r+120},${center.lat},${center.lon});way["leisure"~"^(park|pitch|marina)$"](around:600,${center.lat},${center.lon});way["landuse"~"^(grass|forest|meadow|commercial|retail|industrial|port|harbour)$"](around:650,${center.lat},${center.lon});way["aeroway"~"^(runway|taxiway|apron|terminal|aerodrome)$"](around:${r},${center.lat},${center.lon});way["man_made"~"^(pier|breakwater|crane)$"](around:${r},${center.lat},${center.lon});way["highway"="pedestrian"]["area"="yes"](around:600,${center.lat},${center.lon});way["area:highway"](around:600,${center.lat},${center.lon});way["place"="square"](around:600,${center.lat},${center.lon});node["natural"="tree"](around:${Math.min(r,450)},${center.lat},${center.lon});node["highway"~"^(bus_stop|street_lamp)$"](around:${Math.min(r,450)},${center.lat},${center.lon});node["amenity"~"^(bench|waste_basket)$"](around:${Math.min(r,450)},${center.lat},${center.lon});node["emergency"="fire_hydrant"](around:${Math.min(r,450)},${center.lat},${center.lon}););out geom;`;
  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
- if(!opts.initial&&!opts.expand&&!opts.prefetch) // prefetched cell: instant cache hit
+ if(!opts.initial&&!opts.expand&&!opts.prefetch){ // prefetched cell: instant hit,
+  // incl. a nearby prefetched centre (stream centre rarely equals prefetch centre)
   for(const r of[950,700,550]){const key=center.lat.toFixed(3)+','+center.lon.toFixed(3)+'/'+r;
    if(cache.has(key)){const v=cache.get(key);cache.delete(key);cache.set(key,v);return v}}
+  let bestK=null,bestD=280; // metres: cached 950m disc still covers the car
+  for(const k of cache.keys()){const[ll,rr]=k.split('/');if(+rr<700)continue;
+   const[la,lo]=ll.split(',').map(Number);
+   const d=Math.hypot((la-center.lat)*110540,
+    (lo-center.lon)*111320*Math.cos(center.lat*Math.PI/180));
+   if(d<bestD){bestD=d;bestK=k}}
+  if(bestK){const v=cache.get(bestK);cache.delete(bestK);cache.set(bestK,v);return v}}
  let last;
  for(let attempt=0;attempt<radii.length;attempt++){
   const r=radii[attempt],key=center.lat.toFixed(3)+','+center.lon.toFixed(3)+'/'+r;
@@ -2539,14 +2636,15 @@ async function streamAround(center,force=false,opts={}){
    ?[{status:'rejected',reason:new Error('deadline '+deadlineMs+'ms')},{status:'rejected',reason:new Error('deadline')}]
    :timed;
   setState('生成世界');if(opts.initial)loadProgress(90,'生成道路與建築');
-  if(token!==streamToken)return lastWorldStats; // superseded by newer pick
+  if(token!==streamToken){physStage=null;return lastWorldStats} // superseded by newer pick
   const staged=terrR.status==='fulfilled'?terrR.value:null;
+  snapshotPhysStage(); // freeze old-world physics before new terrain lands
   commitTerrain(staged); // atomic with buildWorld; null keeps previous terrain
   if(osmR.status==='fulfilled'){
    worldRadius=osmR.value.__radius||950;lastWorldStats={...(await buildWorldAsync(osmR.value)),fallback:false,radius:worldRadius};
    streamCenter={...center};streamFallback=false;streamRetryCount=0;
     if(opts.recover)toast('OSM 已恢復真實道路');
-    if(playing&&worldReady){const v=validateCar();if(!v.ok&&!/^offroad/.test(v.why||'')){if(!resetToRoad())spawn()}}
+    if(playing&&worldReady){const v=validateCar();if(!v.ok&&!/^(offroad|height)/.test(v.why||'')){if(!resetToRoad())spawn()}}
     if(worldRadius<950)setTimeout(()=>{if(playing&&!loading)streamAround(center,true,{expand:true})},9000)
   }else{
    console.error('streamAround failed',osmR.reason);
@@ -2664,7 +2762,8 @@ function validateCamera(){camera.up.set(0,1,0);
  const gy=heightAt(camera.position.x,camera.position.z);
  if(camera.position.y<gy+0.8)camera.position.y=gy+0.8;
  return camera.up.y>0.99&&camera.position.y>=gy+0.8}
-function resetToRoad(){
+function resetToRoad(){return withPhysStage(resetToRoadInner)}
+function resetToRoadInner(){
  const grid=buildRoadGrid();
  const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw);
  const clsBonus={trunk:26,primary:24,secondary:18,tertiary:12,residential:5,unclassified:3};
@@ -2709,7 +2808,7 @@ function resetToRoad(){
   best={q:n.q,dir,w:n.w,seg:n.seg,pt:laneOffsetPoint(n.q,dir,n.w)}}
  P.pos.set(best.pt.x,0,best.pt.z);P.yaw=Math.atan2(best.dir.x,best.dir.y);resetPhys();
  P.pos.y=groundHeightAt(P.pos.x,P.pos.z,nearestRoad(P.pos))+0.02;
- susp.y=null;susp.vy=0;susp.pitch=0;susp.roll=0;resetGroundGuard();groundGuard.home={x:P.pos.x,y:P.pos.y,z:P.pos.z,yaw:P.yaw};
+ susp.y=null;susp.vy=0;susp.pitch=0;susp.roll=0;swapBlend=null;resetGroundGuard();groundGuard.home={x:P.pos.x,y:P.pos.y,z:P.pos.z,yaw:P.yaw};
  car.position.copy(P.pos);car.rotation.set(0,P.yaw,0);camSnap=true;toast('已回路面');return validateCar().ok}
 function spawn(){if(params.has('debug'))console.log('[spawn] start',roadSegments.length,buildings.length);
  // Sample candidate points along segments (not just closest point), both
@@ -2838,7 +2937,7 @@ function spawn(){if(params.has('debug'))console.log('[spawn] start',roadSegments
  P.pos.y=groundHeightAt(P.pos.x,P.pos.z,nearestRoad(P.pos))+0.02;
  car.position.copy(P.pos);car.rotation.set(0,P.yaw,0);
  blobShadow.position.set(P.pos.x,P.pos.y+0.045,P.pos.z);blobShadow.rotation.z=-P.yaw;
- susp.y=null;susp.vy=0;susp.pitch=0;susp.roll=0;resetGroundGuard();groundGuard.home={x:P.pos.x,y:P.pos.y,z:P.pos.z,yaw:P.yaw};
+ susp.y=null;susp.vy=0;susp.pitch=0;susp.roll=0;swapBlend=null;resetGroundGuard();groundGuard.home={x:P.pos.x,y:P.pos.y,z:P.pos.z,yaw:P.yaw};
  lastSpawn={name:best.seg.name||'',cls:best.seg.cls,w:best.w,dist:Math.round(best.dist),
   nearBuilding:Math.round(best.nearB*10)/10,bridge:!!best.seg.bridge,
   landmark:landmark?landmark.name||'landmark':null,targetDist:Math.round(targetDist)};
@@ -3098,19 +3197,25 @@ function stepPhysics(dt){
  let targetY=(front+rear)/2+0.015; // GLB tyre bottom sits at local y~0
  const rawTargetY=targetY;
  const distMoved=Math.hypot(P.pos.x-startX,P.pos.z-startZ);
+ if(swapBlend){ // restream height blend: decay old->new ground offset smoothly
+  swapBlend.t+=dt;targetY+=swapBlend.offset*Math.exp(-swapBlend.t/0.55);
+  if(swapBlend.t>2.2)swapBlend=null}
  if(groundGuard.prevTarget!==null){
-  const maxStep=Math.max(3.0,distMoved*0.85+0.6);
-  const allowed=Math.max(0.55,distMoved*0.38); // max ~38% grade vertical rate
-  if(targetY<groundGuard.prevTarget-maxStep){
-   targetY=groundGuard.prevTarget-allowed;groundGuard.hits++}
-  else if(targetY>groundGuard.prevTarget+maxStep){
-   targetY=groundGuard.prevTarget+allowed;groundGuard.hits++}}
+  // ALWAYS rate-limit vertical target (legit road grade <=~12% => vertical
+  // rate <= speed*0.13). A restream/DEM step must never become a launch ramp:
+  // old code allowed 0.55m/frame = 33m/s upward at 60fps.
+  const maxRate=1.2+Math.abs(P.vx)*0.20; // m/s, generous vs 12% grade
+  const allowed=maxRate*dt+distMoved*0.02;
+  const dy=targetY-groundGuard.prevTarget;
+  if(Math.abs(dy)>allowed){targetY=groundGuard.prevTarget+Math.sign(dy)*allowed;
+   groundGuard.hits++}}
  groundGuard.prevTarget=targetY;
- if(susp.y===null||Math.abs(targetY-susp.y)>1.4){susp.y=targetY;susp.vy=0}
+ if(susp.y===null){susp.y=targetY;susp.vy=0} // snap only on spawn/reset
  // critically-damped-ish spring: follows grade changes without lag-float or snap
  const acc=(targetY-susp.y)*110-susp.vy*19;
- susp.vy=clampN(susp.vy+acc*dt,-14,14);susp.y+=susp.vy*dt;
- susp.y=clampN(susp.y,targetY-0.30,targetY+0.30);
+ const vyCap=Math.min(7,1.5+Math.abs(P.vx)*0.18); // clamp vertical velocity
+ susp.vy=clampN(susp.vy+acc*dt,-vyCap,vyCap);susp.y+=susp.vy*dt;
+ susp.y=clampN(susp.y,targetY-0.45,targetY+0.45);
  // hard floor: never below sampled ground - 0.5
  const centreGround=groundHeightAt(P.pos.x,P.pos.z,nearNow,P.pos.y);
  const floorY=Math.min(targetY+0.20,Math.max(targetY-0.5,centreGround-0.5));
@@ -3314,7 +3419,10 @@ function updateCamera(dt){camera.up.set(0,1,0);
   if(buildingBlocks(camera.position.x,camera.position.z,camera.position.y-0.4,1.7))
    camera.position.copy(target)}
  validateCamera();camera.lookAt(look);
- sun.position.copy(P.pos).add(new THREE.Vector3(120,180,70));sun.target.position.copy(P.pos);
+ {const sx=Math.round(P.pos.x/1.5)*1.5,sz=Math.round(P.pos.z/1.5)*1.5;
+  if(sx!==updateCamera._sx||sz!==updateCamera._sz){updateCamera._sx=sx;updateCamera._sz=sz;
+   sun.position.set(sx+120,P.pos.y+180,sz+70);sun.target.position.set(sx,P.pos.y,sz);
+   sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=true}}
  ground.position.x=P.pos.x;ground.position.z=P.pos.z}
 function drawMinimap(){const c=$('minimap'),g=c.getContext('2d'),W=c.width;g.clearRect(0,0,W,W);
  g.save();g.beginPath();g.arc(W/2,W/2,W/2-2,0,7);g.clip();g.fillStyle='rgba(20,34,28,.9)';g.fillRect(0,0,W,W);
@@ -3376,51 +3484,74 @@ function updateTrafficLamps(now){if(!trafficLamps)return;
  if(trafficLamps.instanceColor)trafficLamps.instanceColor.needsUpdate=true}
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
  fpsN++;fpsT+=dt;if(fpsT>=.5){const fps=fpsN/fpsT;lastFps=fps;$('fps').textContent=Math.round(fps)+' FPS';fpsN=0;fpsT=0;
+  // dynamic resolution: fill-rate is the phone bottleneck (satellite+shadow+
+  // standard materials at 1.75x). Step down under load, recover when headroom.
+  if(playing&&fps<42&&prIdx<PR_STEPS.length-1){prIdx++;
+   renderer.setPixelRatio(Math.min(devicePixelRatio,PR_STEPS[prIdx]));renderer.setSize(innerWidth,innerHeight);
+   renderer.shadowMap.needsUpdate=true;loop._prUp=0}
+  else if(playing&&fps>57&&prIdx>0){if(++loop._prUp>=8){loop._prUp=0;prIdx--;
+   renderer.setPixelRatio(Math.min(devicePixelRatio,PR_STEPS[prIdx]));renderer.setSize(innerWidth,innerHeight);
+   renderer.shadowMap.needsUpdate=true}}
+  else loop._prUp=0;
   // auto LOD: hide small props if FPS sustained low
-  if(fps<24){lowFpsT+=0.5;if(lowFpsT>=2&&smallPropsGroup)smallPropsGroup.visible=false}
-  else{lowFpsT=0;if(fps>40&&smallPropsGroup)smallPropsGroup.visible=true}}
+  if(fps<30){lowFpsT+=0.5;if(lowFpsT>=2&&smallPropsGroup)smallPropsGroup.visible=false}
+  else{lowFpsT=0;if(fps>42&&smallPropsGroup)smallPropsGroup.visible=true}}
  lampT+=dt;if(lampT>0.25){lampT=0;updateTrafficLamps(now)}
- if(playing&&worldReady&&!paused){if(!(sprint.countdown>0))stepPhysics(dt);updateSprint(dt);
+ if(playing&&worldReady&&!paused){withPhysStage(()=>{if(!(sprint.countdown>0))stepPhysics(dt);updateSprint(dt)});
   streamCheck+=dt;if(streamCheck>0.25){streamCheck=0;
    const spd=Math.abs(P.vx);
    // lookahead: centre the next chunk where the car will be in ~14s
    // (200km/h -> ~780m ahead, inside the 950m radius), trigger far earlier
    // at speed so fetch+build finish before the car reaches the old edge.
-   const look=THREE.MathUtils.clamp(spd*14,0,780);
+   const look=THREE.MathUtils.clamp(spd*18,0,950);
    const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw);
    const ahead=new THREE.Vector2(P.pos.x+fx*look*Math.sign(P.vx||1),
                                  P.pos.z+fz*look*Math.sign(P.vx||1));
    const c=snapToCell(unproject(ahead)); // GTA cells: centre snaps to 300m grid
    const d=Math.hypot((c.lat-streamCenter.lat)*110540,(c.lon-streamCenter.lon)*111320*Math.cos(origin.lat*Math.PI/180));
-   const thresh=THREE.MathUtils.clamp(430-spd*5.5,150,430);
+   const thresh=THREE.MathUtils.clamp(360-spd*7,110,360);
    if(d>thresh)streamAround(c);
-   else if(spd>8&&!loading&&!cellPrefetchBusy){ // prefetch next cell ahead into cache
-    const ahead2=new THREE.Vector2(P.pos.x+fx*(look+450)*Math.sign(P.vx||1),
-                                   P.pos.z+fz*(look+450)*Math.sign(P.vx||1));
+   else if(spd>5&&!loading&&!cellPrefetchBusy){ // prefetch far ahead into cache
+    const pfDist=Math.min(1700,spd*26+550);
+    const ahead2=new THREE.Vector2(P.pos.x+fx*pfDist*Math.sign(P.vx||1),
+                                   P.pos.z+fz*pfDist*Math.sign(P.vx||1));
     const pc=snapToCell(unproject(ahead2)),pk=cellKeyOf(pc);
     if(pk!==cellPrefetchKey&&pk!==cellKeyOf(streamCenter)){
      cellPrefetchKey=pk;cellPrefetchBusy=true;
      Promise.allSettled([fetchOSM(pc,null,{prefetch:true}),fetchTerrain(pc)])
       .finally(()=>{cellPrefetchBusy=false})}}}}
  if(globeOpen){updateGlobe(dt);renderer.render(globeScene,globeCam);return}
- updateCamera(dt);
- minimapT+=dt;if(minimapT>0.1){minimapT=0;drawMinimap()}
+ withPhysStage(()=>updateCamera(dt));
+ if(worldFade){worldFade.t+=dt;const k=Math.min(1,worldFade.t/0.9);
+  const m=worldFade.mesh.material;
+  if(m){m.transparent=true;m.opacity=k;m.depthWrite=k>=1}
+  if(k>=1){scene.remove(worldFade.old);
+   worldFade.old.geometry.dispose();
+   if(worldFade.old.material&&worldFade.old.material.map&&
+      worldFade.old.material.map!==satTexture)worldFade.old.material.map.dispose();
+   if(worldFade.old.material)worldFade.old.material.dispose();
+   if(m){m.opacity=1;m.transparent=false;m.depthWrite=true}
+   worldFade=null}}
+ minimapT+=dt;if(minimapT>0.1){minimapT=0;withPhysStage(drawMinimap)}
  ring.rotation.z+=dt;
  if(window.__skyDome)__skyDome.position.copy(camera.position);
  if(window.__sunSprite)__sunSprite.position.copy(camera.position)
-  .add(new THREE.Vector3(120,180,70).normalize().multiplyScalar(1900));
+  .add(SUN_DIR);
  pedalFill.gas+=((input.gas?1:0)-pedalFill.gas)*Math.min(1,dt*9);
  pedalFill.brake+=((input.brake?1:0)-pedalFill.brake)*Math.min(1,dt*11);
  pedalFill.hand+=((input.hand?1:0)-pedalFill.hand)*Math.min(1,dt*11);
- for(const k of['gas','brake','hand'])
-  document.querySelector(`.touch[data-k=${k}]`).style.setProperty('--fill',pedalFill[k].toFixed(3));
- streetT+=dt;if(streetT>0.25){streetT=0;updateStreetPlate()}
+ for(const k of['gas','brake','hand']){const v=pedalFill[k].toFixed(2);
+  if(loop['_pf'+k]!==v){loop['_pf'+k]=v;
+   document.querySelector(`.touch[data-k=${k}]`).style.setProperty('--fill',v)}}
+ streetT+=dt;if(streetT>0.25){streetT=0;withPhysStage(updateStreetPlate)}
  brakeMat.emissiveIntensity=input.brake?2.6:0.25;
  brakeGlow.intensity=input.brake?14:0;
  for(const w of frontWheels)w.rotation.y=-P.steer*0.42;
  if(playing&&!paused)for(const w of spinWheels)w.rotation.x+=P.vx*dt/0.35;
- $('speedNum').textContent=Math.round(Math.abs(P.speed)*3.6);
- $('gear').textContent=P.diag?P.diag.gear:'N';
+ loop._hudT=(loop._hudT||0)+dt;
+ if(loop._hudT>0.1){loop._hudT=0;
+  $('speedNum').textContent=Math.round(Math.abs(P.speed)*3.6);
+  $('gear').textContent=P.diag?P.diag.gear:'N'}
  renderer.render(scene,camera)}
 requestAnimationFrame(loop);
 function onResize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
@@ -3478,7 +3609,7 @@ if(params.has('autostart'))startDrive();else{endSprintUI();updateGlobeInfo();if(
 window.__rmow={P,sprint,input,streamAround,startDrive,newSprint,stepPhysics,physSub,steerShape,steerEffective,
  heightAt,groundHeightAt,nearestRoad,buildWorld,buildWorldAsync,fallbackWorld,get buildStats(){return lastBuildStats},get roads(){return roadSegments.length},get segments(){return roadSegments},get buildings(){return buildings.length},get buildingList(){return buildings},
  get objects(){return objectCounts},get markings(){return markingCounts},
- get terrain(){return{source:terrain.source,range:terrain.range,median:terrain.median,factor:terrain.factor}},
+ get terrain(){return{source:terrain.source,range:terrain.range,median:terrain.median,factor:terrain.factor}},get pixelRatio(){return renderer.getPixelRatio()},renderer,
  get bridges(){return roadSegments.filter(s=>s.bridge).length},get grades(){return roadGradeStats},get susp(){return susp},
- get colliders(){return propColliders.length},get obb(){return obbColliders.length},get fallback(){return streamFallback},get streamText(){return $('streamState').textContent},get loading(){return loading},get guard(){return groundGuard},get spawnInfo(){return lastSpawn},validateCar,validateCamera,get worldReady(){return worldReady},get worldRadius(){return worldRadius},get carLoaded(){return carLoaded},carReady,get frontWheels(){return frontWheels.length},get street(){return $('streetName').textContent},closeMenu,orbit,setEye(x,y,z){cockpitEye.x=x;cockpitEye.y=y;cockpitEye.z=z;camSnap=true},setCam(m){camMode=m;camSnap=true},get camMode(){return camMode},get region(){return REGION},get biome(){return BIOME},get globeOpen(){return globeOpen},get globeDist(){return globeDist},get globeDistT(){return globeDistT},showGlobe,showMap,globeGo,updateGlobe,spawn,resetToRoad,setSatellite,get satOn(){return satOn},setPhoto,get photoOn(){return photoOn},get photoStats(){return photoStats},get photoCandidates(){return photoCandidates.length},scene,camera,ground};
+ get colliders(){return propColliders.length},get obb(){return obbColliders.length},get fallback(){return streamFallback},get streamText(){return $('streamState').textContent},get loading(){return loading},get guard(){return groundGuard},get physStage(){return !!physStage},get swapBlend(){return swapBlend},get worldFade(){return !!worldFade},get suspY(){return susp.y},get suspVy(){return susp.vy},get spawnInfo(){return lastSpawn},validateCar,validateCamera,get worldReady(){return worldReady},get worldRadius(){return worldRadius},get carLoaded(){return carLoaded},carReady,get frontWheels(){return frontWheels.length},get street(){return $('streetName').textContent},closeMenu,orbit,setEye(x,y,z){cockpitEye.x=x;cockpitEye.y=y;cockpitEye.z=z;camSnap=true},setCam(m){camMode=m;camSnap=true},get camMode(){return camMode},get region(){return REGION},get biome(){return BIOME},get globeOpen(){return globeOpen},get globeDist(){return globeDist},get globeDistT(){return globeDistT},showGlobe,showMap,globeGo,updateGlobe,spawn,resetToRoad,setSatellite,get satOn(){return satOn},setPhoto,get photoOn(){return photoOn},get photoStats(){return photoStats},get photoCandidates(){return photoCandidates.length},scene,camera,ground};
 </script></body></html>
