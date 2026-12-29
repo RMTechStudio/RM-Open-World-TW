@@ -4,7 +4,15 @@
 <title>RM OPEN WORLD — 全球真實道路</title>
 <link rel="stylesheet" href="assets/leaflet.css">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#0b1118;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:none;user-select:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1118;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* iOS: long-press on game UI must never select text / show 拷貝·查詢·翻譯 callout.
+   -webkit- prefixes are required on Safari; plain user-select on body is not enough. */
+button,.touch,.controls,.panel,#hud,#sprint,#speed,#minimap,#streetPlate,#quickBtns,#menuBtn,#menuPanel,#credits,#count,#toast,#globeOverlay,#mapHead,#mapFoot,.chip,canvas,svg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.controls,.touch,#quickBtns,#menuBtn,#menuPanel,#game canvas,#minimap{touch-action:none}
+button svg,button span,.touch svg,.touch span{pointer-events:none}
+#globePresets .chip,#presets .chip{touch-action:pan-x}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:auto}
 #game{position:fixed;inset:0}canvas{display:block}
 .panel{position:fixed;z-index:20;background:rgba(8,14,22,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 #hud{top:calc(10px + env(safe-area-inset-top));left:10px;padding:8px 11px;min-width:0;max-width:min(300px,52vw)}
@@ -74,7 +82,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 @media(max-width:700px){#hud{padding:8px 10px}#hud b{font-size:15px}#sprint{min-width:132px;padding:8px 10px}#minimap{width:96px;height:96px;top:104px}#streetPlate{width:138px;top:208px;padding:5px 6px}#streetName{font-size:12px}#speedNum{font-size:42px}.touch{width:68px;height:68px}.touch svg{width:32px;height:32px}}
 </style></head><body class="picker">
 <div id="game"></div>
-<div id="hud" class="panel"><b>RM OPEN WORLD</b> <span style="color:#ffd84d;font-weight:900">v2.3.2</span><div class="sub"><span id="placeName">台灣</span><br><span id="fps">-- FPS</span> · <span id="worldStats">載入中</span><br><span id="streamState">OSM 串流準備中</span></div></div>
+<div id="hud" class="panel"><b>RM OPEN WORLD</b> <span style="color:#ffd84d;font-weight:900">v2.3.3</span><div class="sub"><span id="placeName">台灣</span><br><span id="fps">-- FPS</span> · <span id="worldStats">載入中</span><br><span id="streamState">OSM 串流準備中</span></div></div>
 <div id="sprint" class="panel"><div id="sprintTitle">衝刺賽</div><div id="sprintInfo">到達黃色光柱<br>-- m · 0.0s</div></div>
 <canvas id="minimap" width="264" height="264"></canvas>
 <div id="streetPlate"><div id="streetName">—</div><div id="streetSub"></div></div>
@@ -89,7 +97,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 <div id="toast"></div>
 
 <div id="globeOverlay">
- <div id="globeHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.2</span></h1>
+ <div id="globeHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.3</span></h1>
   <p>一顆地球，放大到任何城市開車。拖曳旋轉、雙指放大、點地球選出生點。</p>
   <div id="globeSearchRow"><input id="globeSearch" placeholder="搜尋全球地點，例如：東京澀谷" enterkeyhint="search"><button class="btn secondary" id="globeSearchBtn">搜尋</button></div>
   <div id="globeResults"></div>
@@ -107,7 +115,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 </div>
 
 <div id="mapOverlay">
- <div id="mapHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.2</span></h1><p>拖曳地球、放大選出生點，手機即時串流周邊 500m 真實道路、建築與街道物件。</p>
+ <div id="mapHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.3</span></h1><p>拖曳地球、放大選出生點，手機即時串流周邊 500m 真實道路、建築與街道物件。</p>
   <div id="searchRow"><input id="search" placeholder="搜尋全球地點，例如：巴黎凱旋門" enterkeyhint="search"><button class="btn secondary" id="searchBtn">搜尋</button></div>
   <div id="results"></div>
   <div id="presets"></div>
@@ -253,7 +261,7 @@ const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,3200);
 scene.add(new THREE.HemisphereLight(0xdcefff,0x8a9478,2.05));
 const sun=new THREE.DirectionalLight(0xfff2d8,2.45);sun.position.set(120,180,70);sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;sun.shadow.bias=-0.0004;sun.shadow.normalBias=1.2;sun.shadow.radius=4;scene.add(sun,sun.target);
-const ground=new THREE.Mesh(new THREE.CircleGeometry(1750,64),new THREE.MeshStandardMaterial({color:0x7d9a68,roughness:1}));
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1750,64),new THREE.MeshStandardMaterial({color:0x5c7a50,roughness:1}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
 let worldGroup=new THREE.Group();scene.add(worldGroup);
 let roadSegments=[],buildings=[],roadPoints=[];
@@ -590,9 +598,9 @@ function terrainMesh(buildingCount){const T=terrain;
   for(let gx=x0;gx<=x1;gx++)for(let gz=z0;gz<=z1;gz++){const k=gx+','+gz;
    if(!wGrid.has(k))wGrid.set(k,[]);wGrid.get(k).push(w)}}
  const palettes={
-  temperate:[0x82b266,0x8b8f83,0x8a7f72,0xa8b39a],tropical:[0x4e9a4e,0x7d8f74,0x7a6f5e,0x8fbf7a],
+  temperate:[0x5d8a4c,0x7e8378,0x7d7264,0x93a184],tropical:[0x3f7d3c,0x6d7f66,0x6d6254,0x6fa35e],
   desert:[0xd9b878,0xc9a86a,0xa87f52,0xe6cc96],snow:[0xe8eef2,0xd4dde2,0x9aa4ac,0xf4f8fa],
-  alpine:[0x74945e,0x8b8f83,0x8a7f72,0xc4cfc0]};
+  alpine:[0x557a48,0x7e8378,0x7d7264,0xaebba6]};
  const pal=palettes[BIOME]||palettes.temperate;
  const cGrass=new THREE.Color(pal[0]),cUrban=new THREE.Color(pal[1]),cRock=new THREE.Color(pal[2]),cHigh=new THREE.Color(pal[3]);
  const mercY=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
@@ -632,9 +640,12 @@ function terrainMesh(buildingCount){const T=terrain;
   if(buildingCount>60&&BIOME!=='snow'&&BIOME!=='desert')col.lerp(cUrban,Math.min(.7,buildingCount/280));
   if(h>T.median+180)col.lerp(cHigh,.5);
   if(slope>10)col.lerp(cRock,Math.min(.75,(slope-10)/20));
-  cols.push(col.r,col.g,col.b)}
+  const vn=0.86+0.28*(Math.sin(wx*0.11+Math.sin(wz*0.073)*3.1)*0.5+0.5)*
+           (Math.sin(wz*0.13+Math.sin(wx*0.061)*2.3)*0.5+0.5); // patchy variation, not one flat colour
+  cols.push(col.r*vn,col.g*vn,col.b*vn)}
  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+ geo.userData.baseUV=new Float32Array(uvs); // global mercator, remapped per satellite load
  geo.computeVertexNormals();
  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));
  m.position.set(T.cx,0,T.cz);m.receiveShadow=true;
@@ -672,24 +683,29 @@ async function loadSatellite(mesh){
   await Promise.all(jobs);
   if(token!==satToken||mesh!==currentTerrainMesh)return;
   if(ok<cols*rows*0.5)throw new Error('sat tiles '+ok);
-  // fade edges into biome/fog color (no hard square)
-  g.filter='none';g.globalCompositeOperation='destination-out';
+  // fade edges into far-ground color (no hard square); opaque material so the
+  // faded rim blends to ground colour instead of showing the pale disc through it
+  g.filter='none';g.globalCompositeOperation='source-over';
   const fade=Math.min(canvas.width,canvas.height)*0.24;
   const grad=(x0,y0,x1,y1)=>{const gr=g.createLinearGradient(x0,y0,x1,y1);
-   gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');return gr};
+   gr.addColorStop(0,'rgba(92,122,80,1)');gr.addColorStop(1,'rgba(92,122,80,0)');return gr};
   g.fillStyle=grad(0,0,fade,0);g.fillRect(0,0,fade,canvas.height);
   g.fillStyle=grad(canvas.width,0,canvas.width-fade,0);g.fillRect(canvas.width-fade,0,fade,canvas.height);
   g.fillStyle=grad(0,0,0,fade);g.fillRect(0,0,canvas.width,fade);
   g.fillStyle=grad(0,canvas.height,0,canvas.height-fade);g.fillRect(0,canvas.height-fade,canvas.width,fade);
-  g.globalCompositeOperation='source-over';
   const tex=new THREE.CanvasTexture(canvas);
   tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-  // terrain uv is global mercator; remap to stitched tile bbox
-  tex.repeat.set(nT/cols,nT/rows);
-  tex.offset.set(-x0/cols,-y0/rows);
+  // remap geometry UVs (global mercator) into the stitched tile bbox 0..1.
+  // Do NOT use tex.repeat/offset here: repeat ~nT/cols with offset ~-x0/cols is a
+  // huge-number cancellation that iPhone GPUs (mediump interpolators) quantise
+  // into one flat texel colour.
+  const base=mesh.geometry.userData.baseUV,uvAttr=mesh.geometry.attributes.uv;
+  if(base&&uvAttr){for(let i=0;i<uvAttr.count;i++){
+   uvAttr.setXY(i,(base[i*2]*nT-x0)/cols,1-(base[i*2+1]*nT-y0)/rows)}
+   uvAttr.needsUpdate=true}
   tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;
   if(satTexture)satTexture.dispose();satTexture=tex;
-  mesh.material=new THREE.MeshStandardMaterial({map:tex,color:0xe4e4e4,transparent:true,roughness:1,
+  mesh.material=new THREE.MeshStandardMaterial({map:tex,color:0xffffff,roughness:1,
    polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
   mesh.userData.satMat=mesh.material;
  }catch(e){if(token===satToken)
@@ -2141,6 +2157,11 @@ $('sprintBtn').onclick=()=>{mode='sprint';newSprint()};
 $('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').querySelector('.lbl').textContent=paused?'繼續':'暫停';if(paused)toast('已暫停')};
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='p')$('pauseBtn').click()});
 document.addEventListener('gesturestart',e=>{if(playing)e.preventDefault()});
+/* iOS long-press callout guard (CSS -webkit-touch-callout is the main fix; this is belt-and-braces) */
+for(const ev of['contextmenu','selectstart','dragstart'])
+ document.addEventListener(ev,e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('input,textarea')&&window.getSelection)window.getSelection().removeAllRanges()});
 document.addEventListener('dblclick',e=>e.preventDefault());
 $('mapBtn').onclick=()=>{showGlobe()};
 function closeMenu(){$('menuPanel').classList.remove('open');$('menuBtn').classList.remove('open')}
