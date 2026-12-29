@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>RM Open World — 台灣真實道路</title>
+<link rel="stylesheet" href="assets/leaflet.css">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#0b1118;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:none;user-select:none}
+#game{position:fixed;inset:0}canvas{display:block}
+.panel{position:fixed;z-index:20;background:rgba(8,14,22,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#hud{top:calc(10px + env(safe-area-inset-top));left:10px;padding:10px 12px;min-width:190px}
+#hud b{font-size:18px;letter-spacing:.04em}#hud .sub{font-size:12px;opacity:.82;margin-top:2px;line-height:1.45}
+#fps{color:#7dff9a;font-weight:800}#speed{position:fixed;right:14px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:20;text-align:right;text-shadow:0 2px 12px #000}
+#speedNum{font-size:52px;font-weight:900;line-height:.9}#speed small{font-size:14px;opacity:.85}
+#sprint{top:calc(10px + env(safe-area-inset-top));right:10px;padding:10px 12px;text-align:right;min-width:170px}
+#sprintTitle{font-weight:900;color:#ffd84d}#sprintInfo{font-size:13px;opacity:.9;margin-top:3px;line-height:1.45}
+#minimap{position:fixed;z-index:19;right:10px;top:112px;width:132px;height:132px;border-radius:50%;background:rgba(5,10,16,.62);border:1px solid rgba(255,255,255,.22)}
+.btn{border:0;border-radius:999px;padding:11px 16px;background:#e6212c;color:white;font-weight:900;font-size:15px;cursor:pointer}.btn.secondary{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
+#mapOverlay{position:fixed;inset:0;z-index:50;background:#0b1118;display:flex;flex-direction:column}
+#mapHead{padding:calc(12px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(180deg,#101b28,#0b1118)}
+#mapHead h1{margin:0;font-size:28px;letter-spacing:.02em}#mapHead p{margin:4px 0 10px;opacity:.78;font-size:13px}
+#searchRow{display:flex;gap:8px}#search{flex:1;min-width:0;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;padding:12px 16px;font-size:16px;outline:none}
+#presets{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;padding:8px 12px;font-weight:700}
+#map{flex:1;min-height:0;background:#dbe7dc}.leaflet-container{font-family:inherit}
+#mapFoot{padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;background:#0b1118;flex-wrap:wrap}
+#pickInfo{flex:1;min-width:130px;font-size:13px;line-height:1.4;opacity:.92}#startBtn{font-size:17px;padding:14px 22px}
+#toast{position:fixed;z-index:60;left:50%;top:18%;transform:translateX(-50%);background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.2);padding:10px 16px;border-radius:999px;font-weight:800;display:none;max-width:92vw;text-align:center}
+.controls{position:fixed;z-index:30;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:flex-end}
+#steerControls{left:14px}#pedalControls{right:14px}
+.touch{width:74px;height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,28,.55);color:#fff;font-size:30px;font-weight:900;backdrop-filter:blur(8px)}
+.touch.small{width:58px;height:58px;font-size:12px}.touch.on{background:rgba(230,33,44,.82)}
+#topButtons{position:fixed;z-index:30;left:10px;bottom:calc(104px + env(safe-area-inset-bottom));display:flex;gap:8px}
+#topButtons button{border:1px solid rgba(255,255,255,.25);background:rgba(8,14,22,.68);color:#fff;border-radius:999px;padding:9px 12px;font-weight:800}
+#count{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;pointer-events:none;font-size:110px;font-weight:900;color:#ffd84d;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.modeBtn{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;padding:10px 14px;font-weight:800;white-space:nowrap}
+.modeBtn.on{background:#1d4ed8;border-color:#3b82f6}
+#results{display:none;margin-top:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden}
+#results div{padding:11px 14px;font-size:14px;border-top:1px solid rgba(255,255,255,.1);cursor:pointer}
+#results div:first-child{border-top:0}
+#gear{color:#ffd84d;font-weight:900;font-size:18px}
+#credits{position:fixed;z-index:15;left:10px;bottom:calc(2px + env(safe-area-inset-bottom));font-size:10px;opacity:.65;text-shadow:0 1px 4px #000}
+@media(max-height:500px){#mapHead h1{font-size:20px}#mapHead p{display:none}#presets{padding:6px 0 0}.chip{padding:6px 10px}#search{padding:9px 14px}}
+@media(max-width:700px){#hud{min-width:150px;padding:8px 10px}#hud b{font-size:15px}#sprint{min-width:132px;padding:8px 10px}#minimap{width:96px;height:96px;top:104px}#speedNum{font-size:42px}.touch{width:68px;height:68px}}
+</style></head><body>
+<div id="game"></div>
+<div id="hud" class="panel"><b>RM OPEN WORLD</b><div class="sub"><span id="placeName">台灣</span><br><span id="fps">-- FPS</span> · <span id="worldStats">載入中</span><br><span id="streamState">OSM 串流準備中</span></div></div>
+<div id="sprint" class="panel"><div id="sprintTitle">衝刺賽</div><div id="sprintInfo">到達黃色光柱<br>-- m · 0.0s</div></div>
+<canvas id="minimap" width="264" height="264"></canvas>
+<div id="speed"><div id="speedNum">0</div><small>km/h</small> <span id="gear">N</span></div>
+<div id="topButtons"><button id="pauseBtn">暫停</button><button id="mapBtn">地圖</button><button id="camBtn">視角</button><button id="resetBtn">回路面</button><button id="sprintBtn">新衝刺</button></div>
+<div class="controls" id="steerControls"><button class="touch" data-k="left">‹</button><button class="touch" data-k="right">›</button></div>
+<div class="controls" id="pedalControls"><button class="touch small" data-k="hand">手煞</button><button class="touch" data-k="brake">煞</button><button class="touch" data-k="gas">油</button></div>
+<div id="credits">道路/建築 © OpenStreetMap contributors (ODbL) · 車模 DisneyCars (CC-BY) · 物理 RM GT v2</div>
+<div id="count"></div>
+<div id="toast"></div>
+
+<div id="mapOverlay">
+ <div id="mapHead"><h1>RM OPEN WORLD</h1><p>搜尋或點地圖選出生點，手機即時串流周邊 500m 真實道路與建築。</p>
+  <div id="searchRow"><input id="search" placeholder="搜尋台灣地點，例如：板橋車站" enterkeyhint="search"><button class="btn secondary" id="searchBtn">搜尋</button></div>
+  <div id="results"></div>
+  <div id="presets"></div>
+ </div>
+ <div id="map"></div>
+ <div id="mapFoot"><button class="modeBtn on" id="modeFree">自由跑</button><button class="modeBtn" id="modeSprint">衝刺賽</button><div id="pickInfo"></div><button class="btn" id="startBtn">開始駕駛</button></div>
+</div>
+
+<script src="assets/leaflet.js"></script>
+<script type="importmap">{"imports":{"three":"./assets/three.module.js","three/addons/":"./assets/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/GLTFLoader.js';
+
+const $=id=>document.getElementById(id), params=new URLSearchParams(location.search);
+const PRESETS=[
+ ['台北101',25.033964,121.564468],['板橋車站',25.014306,121.463761],['西門町',25.04214,121.50798],
+ ['台中車站',24.1368,120.6850],['高雄車站',22.6396,120.3021],['花蓮車站',23.9935,121.6011],['北宜石牌',24.86528,121.77511]
+];
+let pick={name:params.get('name')||'台北101',lat:parseFloat(params.get('lat'))||25.033964,lon:parseFloat(params.get('lon'))||121.564468};
+let origin={...pick}, streamCenter={...pick}, playing=false, loading=false, mode='free', paused=false;
+$('modeFree').onclick=()=>{mode='free';$('modeFree').classList.add('on');$('modeSprint').classList.remove('on')};
+$('modeSprint').onclick=()=>{mode='sprint';$('modeSprint').classList.add('on');$('modeFree').classList.remove('on')};
+const cache=new Map();
+
+// ---------- Leaflet map ----------
+const map=L.map('map',{zoomControl:false}).setView([pick.lat,pick.lon],16);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+let marker=L.marker([pick.lat,pick.lon],{draggable:true,icon:L.divIcon({className:'',html:'<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:#e6212c;border:3px solid #fff;transform:rotate(-45deg);box-shadow:0 3px 10px rgba(0,0,0,.4)"></div>',iconSize:[26,26],iconAnchor:[13,24]})}).addTo(map);
+function setPick(name,lat,lon,move=true){pick={name,lat,lon};marker.setLatLng([lat,lon]);if(move)map.setView([lat,lon],Math.max(map.getZoom(),16));
+ $('pickInfo').innerHTML=`<b>${name}</b><br>${lat.toFixed(5)}, ${lon.toFixed(5)} · 周邊 500m 串流`;}
+marker.on('dragend',()=>{const p=marker.getLatLng();setPick('自選地點',p.lat,p.lng,false)});
+map.on('click',e=>setPick('自選地點',e.latlng.lat,e.latlng.lng,false));
+for(const [name,lat,lon] of PRESETS){const b=document.createElement('button');b.className='chip';b.textContent=name;b.onclick=()=>setPick(name,lat,lon);$('presets').appendChild(b)}
+async function searchPlace(){const q=$('search').value.trim();if(!q)return;toast('搜尋中…');
+ try{const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=tw&accept-language=zh-TW&q='+encodeURIComponent(q);
+  const r=await fetch(u,{headers:{'Accept':'application/json'}});const a=await r.json();
+  const box=$('results');box.innerHTML='';
+  if(!a.length){box.style.display='none';toast('找不到地點');return}
+  for(const it of a){const d=document.createElement('div');d.textContent=it.display_name;
+   d.onclick=()=>{box.style.display='none';setPick(it.display_name.split(',').slice(0,2).join(','),+it.lat,+it.lon)};box.appendChild(d)}
+  box.style.display='block';
+ }catch(e){toast('搜尋失敗，點地圖選點')}}
+$('searchBtn').onclick=searchPlace;$('search').addEventListener('keydown',e=>{if(e.key==='Enter')searchPlace()});
+setPick(pick.name,pick.lat,pick.lon);
+
+// ---------- Three scene ----------
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+$('game').appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc7e8);scene.fog=new THREE.Fog(0x9fc7e8,260,950);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1800);
+scene.add(new THREE.HemisphereLight(0xd8ecff,0x53604c,1.65));
+const sun=new THREE.DirectionalLight(0xfff2d8,2.6);sun.position.set(120,180,70);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;sun.shadow.bias=-0.0004;sun.shadow.normalBias=1.2;scene.add(sun,sun.target);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1100,64),new THREE.MeshStandardMaterial({color:0x6f9a5b,roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
+let worldGroup=new THREE.Group();scene.add(worldGroup);
+let roadSegments=[],buildings=[],roadPoints=[];
+
+function project(lat,lon){return new THREE.Vector2((lon-origin.lon)*111320*Math.cos(origin.lat*Math.PI/180),-(lat-origin.lat)*110540)}
+function unproject(p){return{lat:origin.lat-p.y/110540,lon:origin.lon+p.x/(111320*Math.cos(origin.lat*Math.PI/180))}}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)/4294967295}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
+
+class Builder{
+ constructor(){this.pos=[];this.nor=[];this.col=[];this.uv=[];this.idx=[]}
+ tri(a,b,c,color,normal=null,uvs=null){const base=this.pos.length/3;let n=normal;
+  if(!n){const u=new THREE.Vector3().subVectors(b,a),v=new THREE.Vector3().subVectors(c,a);n=new THREE.Vector3().crossVectors(u,v).normalize();if(n.lengthSq()<.1)n.set(0,1,0)}
+  [a,b,c].forEach((pt,i)=>{this.pos.push(pt.x,pt.y,pt.z);this.nor.push(n.x,n.y,n.z);this.col.push(color.r,color.g,color.b);
+   const uv=uvs?uvs[i]:[0,0];this.uv.push(uv[0],uv[1])});
+  this.idx.push(base,base+1,base+2)}
+ quad(a,b,c,d,color,normal=null,uvs=null){
+  this.tri(a,b,c,color,normal,uvs?[uvs[0],uvs[1],uvs[2]]:null);
+  this.tri(a,c,d,color,normal,uvs?[uvs[0],uvs[2],uvs[3]]:null)}
+ mesh(mat){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.pos,3));
+  g.setAttribute('normal',new THREE.Float32BufferAttribute(this.nor,3));g.setAttribute('color',new THREE.Float32BufferAttribute(this.col,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(this.uv,2));
+  g.setIndex(this.idx);const m=new THREE.Mesh(g,mat);m.receiveShadow=true;m.castShadow=true;return m}
+}
+function facadeTexture(){ // 程序窗面:一格=一層樓高,UV 以公尺計
+ const c=document.createElement('canvas');c.width=128;c.height=128;const g=c.getContext('2d');
+ g.fillStyle='#e8e4dc';g.fillRect(0,0,128,128);
+ for(let y=0;y<4;y++)for(let x=0;x<4;x++){
+  const lit=((x*7+y*13)%5===0);
+  g.fillStyle=lit?'#9db8c8':'#3d4c5c';g.fillRect(8+x*32,10+y*32,18,20);
+  g.fillStyle='rgba(255,255,255,.35)';g.fillRect(8+x*32,10+y*32,18,5);}
+ g.fillStyle='rgba(0,0,0,.18)';for(let y=0;y<=4;y++)g.fillRect(0,y*32-1,128,2);
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+const roadMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,metalness:0,side:THREE.DoubleSide});
+const buildMat=new THREE.MeshStandardMaterial({vertexColors:true,map:facadeTexture(),roughness:.86,metalness:.02,side:THREE.DoubleSide});
+const lineMat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});
+function roadWidth(t){return{ motorway:15,trunk:14,primary:12,secondary:10,tertiary:8.5,residential:6.5,unclassified:6,service:4.5,living_street:5,pedestrian:4,footway:2.2,path:2,cycleway:2.5}[t]||6}
+function buildWorld(data){
+ const old=worldGroup;worldGroup=new THREE.Group();scene.add(worldGroup);scene.remove(old);
+ old.traverse(o=>{if(o.geometry)o.geometry.dispose()});
+ roadSegments=[];buildings=[];roadPoints=[];
+ const roads=new Builder(),lines=new Builder(),builds=new Builder();
+ const asphalt=new THREE.Color(0x565d66),asphalt2=new THREE.Color(0x646b73),white=new THREE.Color(0xf4f4ee),yellow=new THREE.Color(0xf2c230);
+ let roadCount=0,buildCount=0;
+ for(const el of data.elements||[]){
+  if(el.type!=='way'||!el.geometry||el.geometry.length<2)continue;
+  const tags=el.tags||{},pts=el.geometry.map(g=>project(g.lat,g.lon));
+  if(tags.highway){
+   roadCount++;const w=roadWidth(tags.highway),col=(tags.highway==='residential'||tags.highway==='service')?asphalt2:asphalt;
+   for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],d=new THREE.Vector2().subVectors(b,a),len=d.length();if(len<.5)continue;
+    const n=new THREE.Vector2(-d.y/len,d.x/len).multiplyScalar(w/2);
+    const A=new THREE.Vector3(a.x+n.x,.02,a.y+n.y),B=new THREE.Vector3(a.x-n.x,.02,a.y-n.y),
+          C=new THREE.Vector3(b.x-n.x,.02,b.y-n.y),D=new THREE.Vector3(b.x+n.x,.02,b.y+n.y);
+    roads.quad(B,A,D,C,col,new THREE.Vector3(0,1,0));
+    if(w>=4.5){roadSegments.push({a,b,w,name:tags.name||tags.ref||''});roadPoints.push(a,b)}
+    if(w>=6){ // center dashes
+      const steps=Math.max(1,Math.floor(len/7));
+      for(let s=0;s<steps;s++){const t0=s/steps,t1=Math.min(1,t0+2.6/len),p0=a.clone().lerp(b,t0),p1=a.clone().lerp(b,t1);
+       const nn=new THREE.Vector2(-d.y/len,d.x/len).multiplyScalar(.09);
+       lines.quad(new THREE.Vector3(p0.x-nn.x,.045,p0.y-nn.y),new THREE.Vector3(p0.x+nn.x,.045,p0.y+nn.y),
+                  new THREE.Vector3(p1.x+nn.x,.045,p1.y+nn.y),new THREE.Vector3(p1.x-nn.x,.045,p1.y-nn.y),
+                  w>=10?yellow:white,new THREE.Vector3(0,1,0));}
+    }
+   }
+  }else if(tags.building&&pts.length>=3){
+   buildCount++;let ring=pts.slice();if(ring[0].distanceTo(ring[ring.length-1])<.1)ring.pop();if(ring.length<3)continue;
+   let h=parseFloat(tags.height)||(parseFloat(tags['building:levels'])*3.2)||(9+hash(String(el.id))*28);h=Math.min(320,Math.max(5,h));
+   const hue=.06+hash('c'+el.id)*.08,light=.48+hash('l'+el.id)*.22;
+   const wall=new THREE.Color().setHSL(hue,.22,light),roof=new THREE.Color().setHSL(hue,.18,Math.max(.25,light-.18));
+   const center=ring.reduce((s,p)=>s.add(p),new THREE.Vector2()).multiplyScalar(1/ring.length);
+   let minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
+   for(const p of ring){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minZ=Math.min(minZ,p.y);maxZ=Math.max(maxZ,p.y)}
+   buildings.push({minX,maxX,minZ,maxZ,h,ring});
+   for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length];
+    const eu=a.distanceTo(b)/12.8,ev=h/12.8;
+    builds.quad(new THREE.Vector3(a.x,0,a.y),new THREE.Vector3(b.x,0,b.y),new THREE.Vector3(b.x,h,b.y),new THREE.Vector3(a.x,h,a.y),wall,null,
+     [[0,0],[eu,0],[eu,ev],[0,ev]]);
+    builds.tri(new THREE.Vector3(center.x,h,center.y),new THREE.Vector3(b.x,h,b.y),new THREE.Vector3(a.x,h,a.y),roof,new THREE.Vector3(0,1,0));}
+  }
+ }
+ const rm=roads.mesh(roadMat);rm.castShadow=false;rm.receiveShadow=false;worldGroup.add(rm);
+ const lm=lines.mesh(lineMat);lm.castShadow=false;lm.receiveShadow=false;worldGroup.add(lm);
+ worldGroup.add(builds.mesh(buildMat));
+ $('worldStats').textContent=`${roadCount} 道路 · ${buildCount} 建築`;
+ return{roadCount,buildCount};
+}
+function fallbackWorld(){
+ const elements=[];let id=1;
+ for(let x=-400;x<=400;x+=100){elements.push({type:'way',id:id++,tags:{highway:x===0?'primary':'residential'},geometry:[{lat:origin.lat-0.004,lon:origin.lon+x/(111320*Math.cos(origin.lat*Math.PI/180))},{lat:origin.lat+0.004,lon:origin.lon+x/(111320*Math.cos(origin.lat*Math.PI/180))}]})}
+ for(let z=-400;z<=400;z+=100){elements.push({type:'way',id:id++,tags:{highway:z===0?'primary':'residential'},geometry:[{lat:origin.lat+z/110540,lon:origin.lon-0.004},{lat:origin.lat+z/110540,lon:origin.lon+0.004}]})}
+ for(let x=-350;x<=350;x+=100)for(let z=-350;z<=350;z+=100){if(Math.abs(x)<60&&Math.abs(z)<60)continue;
+  const c=unproject(new THREE.Vector2(x+28,z+28)),d=.00016;
+  elements.push({type:'way',id:id++,tags:{building:'yes','building:levels':String(3+((x+z)/100%7+7)%7)},geometry:[
+   {lat:c.lat-d,lon:c.lon-d},{lat:c.lat-d,lon:c.lon+d},{lat:c.lat+d,lon:c.lon+d},{lat:c.lat+d,lon:c.lon-d},{lat:c.lat-d,lon:c.lon-d}]})}
+ return{elements};
+}
+async function fetchOSM(center){
+ if(params.get('osmurl')){const r=await fetch(params.get('osmurl'));return r.json()}
+ const key=center.lat.toFixed(3)+','+center.lon.toFixed(3);
+ if(cache.has(key))return cache.get(key);
+ const q=`[out:json][timeout:25];(way["highway"](around:550,${center.lat},${center.lon});way["building"](around:550,${center.lat},${center.lon}););out geom;`;
+ const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+ let last;
+ for(const ep of endpoints){try{const r=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'}});
+   if(!r.ok)throw new Error(r.status);const data=await r.json();cache.set(key,data);return data}catch(e){last=e}}
+ throw last;
+}
+async function streamAround(center,force=false){
+ if(loading&&!force)return;loading=true;$('streamState').textContent='OSM 串流載入中…';
+ try{const data=await fetchOSM(center);buildWorld(data);streamCenter={...center};
+  $('streamState').textContent='OSM 500m 已串流';
+ }catch(e){buildWorld(fallbackWorld());streamCenter={...center};$('streamState').textContent='OSM 連線失敗 · 備援路網';toast('OSM 載入失敗，先用備援路網')}
+ loading=false;
+}
+
+// ---------- Car + physics (RM GT feel: smooth steer, grip, drift) ----------
+const car=new THREE.Group();scene.add(car);
+function proceduralCar(){const g=new THREE.Group();
+ const paint=new THREE.MeshStandardMaterial({color:0xd71920,roughness:.28,metalness:.35});
+ const dark=new THREE.MeshStandardMaterial({color:0x11151a,roughness:.55,metalness:.2});
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1.9,.48,4.55),paint);body.position.y=.48;body.castShadow=true;g.add(body);
+ const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.55,.46,2.1),dark);cabin.position.set(0,.88,-.15);cabin.castShadow=true;g.add(cabin);
+ const wing=new THREE.Mesh(new THREE.BoxGeometry(1.9,.08,.42),dark);wing.position.set(0,1.02,-2.15);g.add(wing);
+ for(const[x,z]of[[-.86,1.45],[.86,1.45],[-.86,-1.45],[.86,-1.45]]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.28,24),dark);
+  w.rotation.z=Math.PI/2;w.position.set(x,.36,z);w.castShadow=true;g.add(w)}
+ return g}
+let carVisual=proceduralCar();car.add(carVisual);
+new GLTFLoader().load('assets/car.glb',gltf=>{const m=gltf.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});
+ car.remove(carVisual);carVisual=m;car.add(m)},undefined,()=>{});
+const P={pos:new THREE.Vector3(0,0,0),vel:new THREE.Vector3(),yaw:0,steer:0,speed:0,
+ vx:0,vy:0,om:0,aLongF:0,aLatF:0,alphaFf:0,alphaRf:0,prevGasAmt:0,liftT:0,rollLatF:0,diag:null};
+function resetPhys(){P.vx=0;P.vy=0;P.om=0;P.steer=0;P.aLongF=0;P.aLatF=0;P.alphaFf=0;P.alphaRf=0;P.vel.set(0,0,0);P.speed=0}
+const input={left:0,right:0,gas:0,brake:0,hand:0};
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')input.left=1;if(k==='d'||k==='arrowright')input.right=1;
+ if(k==='w'||k==='arrowup')input.gas=1;if(k==='s'||k==='arrowdown')input.brake=1;if(k===' ')input.hand=1;if(k==='c')cycleCam();if(k==='r')resetToRoad()});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')input.left=0;if(k==='d'||k==='arrowright')input.right=0;
+ if(k==='w'||k==='arrowup')input.gas=0;if(k==='s'||k==='arrowdown')input.brake=0;if(k===' ')input.hand=0});
+document.querySelectorAll('.touch').forEach(b=>{const k=b.dataset.k;
+ const on=e=>{e.preventDefault();input[k]=1;b.classList.add('on')},off=e=>{e.preventDefault();input[k]=0;b.classList.remove('on')};
+ b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off)});
+let nearCache=null,nearCacheT=0;
+function nearestRoad(p){let best=null,bd=1e18;
+ for(const s of roadSegments){
+  if(Math.min(s.a.x,s.b.x)>p.x+80||Math.max(s.a.x,s.b.x)<p.x-80||Math.min(s.a.y,s.b.y)>p.z+80||Math.max(s.a.y,s.b.y)<p.z-80)continue;
+  const ab=new THREE.Vector2().subVectors(s.b,s.a),t=Math.max(0,Math.min(1,new THREE.Vector2(p.x-s.a.x,p.z-s.a.y).dot(ab)/Math.max(1,ab.lengthSq())));
+  const q=s.a.clone().addScaledVector(ab,t),d=(p.x-q.x)**2+(p.z-q.y)**2;if(d<bd){bd=d;best={q,dir:ab.normalize(),w:s.w,name:s.name}}}
+ if(!best){ // fallback full scan (spawn far from loaded roads)
+  for(const s of roadSegments){const ab=new THREE.Vector2().subVectors(s.b,s.a),t=Math.max(0,Math.min(1,new THREE.Vector2(p.x-s.a.x,p.z-s.a.y).dot(ab)/Math.max(1,ab.lengthSq())));
+   const q=s.a.clone().addScaledVector(ab,t),d=(p.x-q.x)**2+(p.z-q.y)**2;if(d<bd){bd=d;best={q,dir:ab.normalize(),w:s.w,name:s.name}}}}
+ return best?{...best,dist:Math.sqrt(bd)}:null}
+function nearestRoadCached(now){if(!nearCache||now-nearCacheT>120){nearCache=nearestRoad(P.pos);nearCacheT=now}return nearCache}
+function resetToRoad(){const n=nearestRoad(P.pos);if(!n)return;P.pos.set(n.q.x,0,n.q.y);P.yaw=Math.atan2(n.dir.x,n.dir.y);resetPhys();toast('已回路面')}
+function spawn(){let best=null,bd=1e18;
+ for(const seg of roadSegments){if(seg.w<6.5)continue;const mid=seg.a.clone().add(seg.b).multiplyScalar(.5);
+  const dir0=seg.b.clone().sub(seg.a).normalize();
+  if([0,15,30,45].some(t=>{const q=mid.clone().addScaledVector(dir0,t);return buildings.some(b=>q.x>b.minX-1&&q.x<b.maxX+1&&q.y>b.minZ-1&&q.y<b.maxZ+1)}))continue;
+  const d=mid.lengthSq();if(d<bd){bd=d;best={q:mid,dir:seg.b.clone().sub(seg.a).normalize()}}}
+ const n=best||nearestRoad(new THREE.Vector3(0,0,0));if(n){P.pos.set(n.q.x,0,n.q.y);P.yaw=Math.atan2(n.dir.x,n.dir.y)}else{P.pos.set(0,0,0);P.yaw=0}
+ resetPhys()}
+function collideBuildings(){const r=1.0;
+ for(const b of buildings){
+  if(P.pos.x<b.minX-r||P.pos.x>b.maxX+r||P.pos.z<b.minZ-r||P.pos.z>b.maxZ+r)continue;
+  const ring=b.ring;if(!ring)continue;
+  let inside=false,bd=1e18,bq=null;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+   const a=ring[i],c=ring[j];
+   if((a.y>P.pos.z)!==(c.y>P.pos.z)&&P.pos.x<(c.x-a.x)*(P.pos.z-a.y)/(c.y-a.y)+a.x)inside=!inside;
+   const abx=c.x-a.x,aby=c.y-a.y,t=Math.max(0,Math.min(1,((P.pos.x-a.x)*abx+(P.pos.z-a.y)*aby)/Math.max(1e-6,abx*abx+aby*aby)));
+   const qx=a.x+abx*t,qy=a.y+aby*t,d=(P.pos.x-qx)**2+(P.pos.z-qy)**2;
+   if(d<bd){bd=d;bq={x:qx,y:qy}}}
+  const dist=Math.sqrt(bd);
+  if(inside||dist<r){
+   let nx=P.pos.x-bq.x,nz=P.pos.z-bq.y;const nl=Math.hypot(nx,nz)||1;nx/=nl;nz/=nl;
+   if(inside){nx=-nx;nz=-nz}
+   const push=inside?dist+r:r-dist;
+   P.pos.x+=nx*push;P.pos.z+=nz*push;
+   const vn=P.vel.x*nx+P.vel.z*nz;
+   if(vn<0){P.vel.x-=vn*nx*1.15;P.vel.z-=vn*nz*1.15;P.vel.multiplyScalar(.72);
+    if(vn<-3&&navigator.vibrate)navigator.vibrate(40)}
+   const f={x:Math.sin(P.yaw),z:Math.cos(P.yaw)};
+   P.vx=P.vel.x*f.x+P.vel.z*f.z;P.vy=P.vel.x*(-f.z)+P.vel.z*f.x;
+  }}}
+/* ===== RM GT physics baseline v2/v2.1 (params unchanged from rm-gt-racing) =====
+   CAR 1350kg, mu asphalt 1.10 / grass 0.45, bicycle model + friction circle +
+   weight transfer + Pacejka-like magicLat, steerShape ramp 4.2->3.4, steerEff ^1.35,
+   TCS/ABS/EBD/ESC on (RM GT defaults), semi tire at working temp = factor 1.0,
+   setup defaults rollBias .53 / brakeBias .65 / aeroBal .40. 240Hz substeps. */
+const CAR={m:1350,g:9.81,L:2.84,a:1.335,b:1.505,h:0.52,track:1.58,Iz:2600,
+ CdA:0.62,ClA:1.4,muAsphalt:1.10,muGrass:0.45,gearTops:[0,58,92,128,168,212,262]};
+const clampN=THREE.MathUtils.clamp;
+function tireCap(Nt,mu){Nt=Math.max(0,Nt);return mu*Nt*Math.pow(Math.max(Nt,1)/(CAR.m*CAR.g/4),-0.12)}
+function axleCap(N,mu,dLat){const half=Math.max(0,N/2),d=Math.min(Math.abs(dLat),half*0.95);
+ return tireCap(half+d,mu)+tireCap(half-d,mu)}
+function magicLat(alpha,cap,B=9){const C=1.9,E=0.9,x=B*alpha;
+ return -cap*Math.sin(C*Math.atan(x-E*(x-Math.atan(x))))}
+function gearRpm(kmh,gas){const tops=CAR.gearTops;
+ if(kmh<-1)return{gear:'R',rpm:2600+Math.min(3000,-kmh*90)};
+ if(kmh<1)return{gear:'N',rpm:1100+(gas?2600:0)};
+ let g=1;while(g<6&&kmh>tops[g])g++;
+ const lo=g===1?0:tops[g-1]*0.62;
+ return{gear:String(g),rpm:3200+clampN((kmh-lo)/(tops[g]-lo),0,1)*5000}}
+function physSub(S,inp,dt,env){
+ const m=CAR.m,g=CAR.g,vx=S.vx,vy=S.vy,om=S.om,speed=Math.abs(vx);
+ let lock=THREE.MathUtils.lerp(0.58,0.10,clampN(speed/42,0,1));
+ if(vx<-0.5)lock=Math.min(lock,0.34);
+ const delta=inp.steer*lock,gasAmt=inp.gasAmt||0;
+ if(S.prevGasAmt>0.7&&gasAmt<0.25&&Math.abs(S.aLatF)>3&&speed>12)S.liftT=0.45;
+ S.liftT=Math.max(0,(S.liftT||0)-dt);S.prevGasAmt=gasAmt;
+ const down=0.5*1.225*CAR.ClA*vx*vx;
+ const aeroF=clampN(0.40+0.012*clampN((speed-32)/38,-1,1),0.2,0.65);
+ const aTr=clampN(S.aLongF,-12,8);
+ const Nf=Math.max(400,(m*g*CAR.b-m*aTr*CAR.h)/CAR.L+down*aeroF);
+ const Nr=Math.max(400,(m*g*CAR.a+m*aTr*CAR.h)/CAR.L+down*(1-aeroF));
+ S.rollLatF+=(S.aLatF-S.rollLatF)*Math.min(1,dt/0.06);
+ const dLatTot=m*S.rollLatF*CAR.h/CAR.track;
+ const capF=axleCap(Nf,env.mu,dLatTot*0.53);
+ let capR=axleCap(Nr,env.mu,dLatTot*0.47);
+ if(gasAmt>0.05)capR*=1+0.08*gasAmt*Math.min(1,Math.abs(S.aLatF)/8);
+ if(S.liftT>0)capR*=1-0.03*(S.liftT/0.45);
+ const vxE=Math.sign(vx||1)*Math.max(speed,3.0);
+ const alphaF=(vy+CAR.a*om)/vxE-delta,alphaR=(vy-CAR.b*om)/vxE;
+ const relaxV=vx<-0.5?Math.max(speed,7):speed;
+ S.alphaFf+=(alphaF-S.alphaFf)*Math.min(1,relaxV*dt/0.22);
+ S.alphaRf+=(alphaR-S.alphaRf)*Math.min(1,relaxV*dt/0.20);
+ let FyF=magicLat(S.alphaFf,capF,9.5),FyR=magicLat(S.alphaRf,capR,12.5);
+ if(vx>0&&gasAmt>0.55&&Math.abs(S.aLatF)>4)
+  FyR*=1-0.12*gasAmt*Math.min(1,(Math.abs(S.aLatF)-3.5)/5);
+ const gr=gearRpm(vx*3.6,gasAmt>0.05);
+ let FxF=0,FxR=0;
+ if(gasAmt>0.02&&vx>-0.5){
+  const gearForce=[0,9800,7400,5750,4550,3600,2900][parseInt(gr.gear)||1];
+  const tq=0.72+0.38*Math.exp(-Math.pow((gr.rpm-5600)/2600,2));
+  FxR+=Math.min(gearForce*tq*gasAmt*(env.offroad?0.8:1),capR*0.95); // TCS
+ }else if(vx>2&&gasAmt<0.4){
+  FxR-=(420+(parseInt(gr.gear)<=3?520:260))*(1-gasAmt)*(S.liftT>0?1.5:1);
+ }
+ if(gasAmt>0.02&&vx<=-0.5){const dem=m*5.2*gasAmt;FxF+=dem*0.62;FxR+=dem*0.38}
+ const brakeDem=inp.brakeAmt||0;
+ if(brakeDem>0){
+  if(vx>0.6){const dem=m*13.4*brakeDem;
+   const biasF=0.65+0.23*Math.min(1,Math.abs(S.aLatF)/9);
+   FxF-=Math.min(dem*biasF,capF*0.96);FxR-=Math.min(dem*(1-biasF),capR*0.96);
+  }else{const taper=clampN((8.3+vx)/3.0,0,1);
+   FxR-=5200*brakeDem*taper;FxF-=1800*brakeDem*taper}
+ }
+ if(inp.hand&&speed>0.5){FxR-=Math.sign(vx)*Math.min(capR*0.86,m*6.5);FyR*=0.24;FxR*=1-0.45*gasAmt}
+ const circle=(Fx,Fy,cap,preserveLat)=>{const t=Math.hypot(Fx,Fy);
+  if(t<=cap||t===0)return[Fx,Fy];
+  if(preserveLat){const fy2=clampN(Fy,-0.94*cap,0.94*cap);
+   return[Math.sign(Fx)*Math.sqrt(Math.max(0,cap*cap-fy2*fy2)),fy2]}
+  return[Fx*cap/t,Fy*cap/t]};
+ [FxF,FyF]=circle(FxF,FyF,capF,true);
+ [FxR,FyR]=circle(FxR,FyR,capR,!inp.hand);
+ let Fx=FxF+FxR;
+ Fx-=0.5*1.225*CAR.CdA*vx*Math.abs(vx);
+ Fx-=Math.sign(vx)*(130+(env.offroad?850:0))*Math.min(1,speed/2);
+ const Fy=FyF+FyR,ax=Fx/m+om*vy,ay=Fy/m-om*vx;
+ const kinOm=vx/CAR.L*Math.tan(delta),rev=vx<-0.5;
+ const blend=rev?clampN((speed-2)/6,0,0.35):clampN(speed/4,0,1);
+ let dOm=(CAR.a*FyF-CAR.b*FyR)/CAR.Iz-S.om*(0.95+(rev?1.3:0));
+ if(vx>8&&brakeDem>0.12&&Math.abs(delta)>0.015)
+  dOm+=Math.sign(delta)*brakeDem*Math.min(1,speed/34)*0.10;
+ if(vx>6){const omGrip=env.mu*g*0.88/speed,omT=clampN(kinOm,-omGrip,omGrip);
+  if(Math.abs(S.om)>Math.abs(omT)&&S.om*omT>0)dOm-=3.6*(S.om-omT);
+  const drift=Math.atan2(vy,Math.max(speed,3));
+  if(!inp.hand&&Math.abs(drift)>0.13)dOm-=2.2*(drift-Math.sign(drift)*0.13)*Math.sign(vx||1)}
+ S.om+=dOm*dt*blend+(kinOm-S.om)*Math.min(1,dt*(rev?14:10))*(1-blend);
+ S.vx+=ax*dt;
+ S.vy+=ay*dt*blend+((CAR.b*kinOm)-S.vy)*Math.min(1,dt*(rev?14:8))*(1-blend);
+ if(rev&&Math.abs(inp.steer)<0.05){const dk=Math.exp(-dt*7);S.vy*=dk;S.om*=dk}
+ if(gasAmt<0.02&&brakeDem<0.02&&Math.abs(S.vx)<0.3&&speed<0.6)S.vx=0;
+ S.vx=clampN(S.vx,-8.3,64);S.vy=clampN(S.vy,rev?-6:-18,rev?6:18);S.om=clampN(S.om,-2.2,2.2);
+ S.aLongF+=((Fx/m)-S.aLongF)*Math.min(1,dt*7);
+ S.aLatF+=((Fy/m)-S.aLatF)*Math.min(1,dt*7);
+ S.diag={gear:gr.gear,rpm:gr.rpm,delta};
+}
+function steerShape(cur,target,dt,speed){
+ const rampIn=THREE.MathUtils.lerp(4.2,3.4,clampN(speed/25,0,1));
+ const rate=target===0?7.0:((cur!==0&&Math.sign(target)!==Math.sign(cur))?5.0:rampIn);
+ return cur+clampN(target-cur,-rate*dt,rate*dt)}
+function steerEffective(s){return Math.sign(s)*Math.pow(Math.abs(s),1.35)}
+function stepPhysics(dt){
+ const steerIn=(input.right?1:0)-(input.left?1:0);
+ P.steer=steerShape(P.steer,steerIn,dt,Math.abs(P.vx));
+ const steerEff=clampN(steerEffective(P.steer),-1,1);
+ const near=nearestRoadCached(performance.now());
+ const offroad=!!near&&near.dist>near.w/2+0.5;
+ const env={mu:offroad?CAR.muGrass:CAR.muAsphalt,offroad};
+ const inp={steer:steerEff,gasAmt:input.gas?1:0,brakeAmt:input.brake?1:0,hand:!!input.hand};
+ const n=Math.max(1,Math.ceil(dt/(1/240))),h=dt/n;
+ for(let i=0;i<n;i++){
+  physSub(P,inp,h,env);
+  P.yaw-=P.om*h; // om>0 = right turn (RM GT convention)
+  const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw);
+  P.vel.set(fx*P.vx+(-fz)*P.vy,0,fz*P.vx+fx*P.vy);
+  P.pos.addScaledVector(P.vel,h);
+  collideBuildings();
+ }
+ P.speed=P.vx;
+ car.position.copy(P.pos);car.rotation.y=P.yaw;
+ car.rotation.z=clampN(-P.aLatF*0.006,-0.05,0.05);
+ if(near&&near.name&&near.dist<near.w/2+6)$('placeName').textContent=near.name;
+}
+
+// ---------- Sprint ----------
+const sprint={target:null,time:0,active:false,countdown:0,best:+(localStorage.getItem('rmow_best')||0)};
+const beacon=new THREE.Mesh(new THREE.CylinderGeometry(5,5,55,32,1,true),
+ new THREE.MeshBasicMaterial({color:0xffd84d,transparent:true,opacity:.32,side:THREE.DoubleSide,depthWrite:false}));
+beacon.position.y=27;scene.add(beacon);
+const ring=new THREE.Mesh(new THREE.RingGeometry(4.4,5.2,40),new THREE.MeshBasicMaterial({color:0xffd84d,side:THREE.DoubleSide}));
+ring.rotation.x=-Math.PI/2;ring.position.y=.07;scene.add(ring);
+async function sprintCandidates(){
+ // 700-1400m destination: roads-only Overpass around 1500m from current position
+ const c=unproject(new THREE.Vector2(P.pos.x,P.pos.z));
+ const q=`[out:json][timeout:25];way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential)$"](around:1500,${c.lat},${c.lon});out geom;`;
+ for(const ep of['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter']){
+  try{const r=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(q),
+    headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'}});
+   if(!r.ok)continue;const data=await r.json();const pts=[];
+   for(const el of data.elements||[]){if(!el.geometry)continue;
+    for(const g of el.geometry){const pt=project(g.lat,g.lon);
+     const d=Math.hypot(pt.x-P.pos.x,pt.y-P.pos.z);
+     if(d>700&&d<1400)pts.push(pt)}}
+   if(pts.length)return pts;
+  }catch(e){}}
+ return null;
+}
+async function newSprint(){
+ $('sprint').style.display='block';beacon.visible=true;ring.visible=true;
+ toast('生成衝刺終點…');
+ let pts=await sprintCandidates(),best=null;
+ if(pts&&pts.length)best=pts[Math.floor(Math.random()*pts.length)];
+ else if(roadPoints.length){ // fallback: farthest loaded road point
+  let bs=-1;for(let i=0;i<800;i++){const pt=roadPoints[Math.floor(Math.random()*roadPoints.length)];
+   const d=Math.hypot(pt.x-P.pos.x,pt.y-P.pos.z);if(d>250&&d>bs){bs=d;best=pt}}
+  if(!best)best=roadPoints[0];}
+ if(!best)return;
+ sprint.target=new THREE.Vector3(best.x,0,best.y);sprint.time=0;sprint.active=false;sprint.countdown=3.2;
+ beacon.position.set(best.x,27,best.y);ring.position.set(best.x,.07,best.y);
+ toast(`衝刺賽：${Math.round(P.pos.distanceTo(sprint.target))}m 外黃色光柱`)}
+function endSprintUI(){$('sprint').style.display='none';beacon.visible=false;ring.visible=false;sprint.target=null;sprint.active=false}
+function updateSprint(dt){if(!sprint.target)return;const d=P.pos.distanceTo(sprint.target);
+ if(sprint.countdown>0){sprint.countdown-=dt;
+  const c=$('count');c.style.display='flex';
+  c.textContent=sprint.countdown>0.2?String(Math.ceil(sprint.countdown-0.2)):'GO';
+  if(sprint.countdown<=0){c.style.display='none';sprint.active=true;sprint.time=0}
+ }else if(sprint.active){sprint.time+=dt;
+  if(d<11){sprint.active=false;const t=sprint.time;
+   if(!sprint.best||t<sprint.best){sprint.best=t;localStorage.setItem('rmow_best',t)}
+   toast(`衝刺完成 ${t.toFixed(1)}s`);setTimeout(()=>{if(mode==='sprint')newSprint()},1800)}}
+ $('sprintInfo').innerHTML=`距離 ${Math.round(d)} m · ${sprint.time.toFixed(1)}s`+(sprint.best?`<br>最佳 ${sprint.best.toFixed(1)}s`:'')}
+
+// ---------- Camera / minimap / loop ----------
+let camMode=0;function cycleCam(){camMode=(camMode+1)%3;toast(['近追尾','遠追尾','座艙'][camMode])}
+$('camBtn').onclick=cycleCam;$('resetBtn').onclick=resetToRoad;
+$('sprintBtn').onclick=()=>{mode='sprint';newSprint()};
+$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'繼續':'暫停';if(paused)toast('已暫停')};
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='p')$('pauseBtn').click()});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('dblclick',e=>e.preventDefault());
+$('mapBtn').onclick=()=>{$('mapOverlay').style.display='flex';setTimeout(()=>map.invalidateSize(),50);playing=false};
+function updateCamera(dt){const f=new THREE.Vector3(Math.sin(P.yaw),0,Math.cos(P.yaw));
+ let target,look;
+ if(camMode===2){target=P.pos.clone().addScaledVector(f,-.15);target.y=1.12;look=P.pos.clone().addScaledVector(f,35);look.y=.75}
+ else{const dist=camMode?12:8.6,h=camMode?4.6:3.3;target=P.pos.clone().addScaledVector(f,-dist);target.y=h;
+  look=P.pos.clone().addScaledVector(f,9);look.y=1}
+ camera.position.lerp(target,Math.min(1,dt*(camMode===2?30:5)));camera.lookAt(look);
+ sun.position.copy(P.pos).add(new THREE.Vector3(120,180,70));sun.target.position.copy(P.pos);
+ ground.position.x=P.pos.x;ground.position.z=P.pos.z}
+function drawMinimap(){const c=$('minimap'),g=c.getContext('2d'),W=c.width;g.clearRect(0,0,W,W);
+ g.save();g.beginPath();g.arc(W/2,W/2,W/2-2,0,7);g.clip();g.fillStyle='rgba(20,34,28,.9)';g.fillRect(0,0,W,W);
+ const scale=.42;g.strokeStyle='rgba(255,255,255,.72)';g.lineWidth=2;
+ for(const s of roadSegments){const ax=W/2+(s.a.x-P.pos.x)*scale,ay=W/2+(s.a.y-P.pos.z)*scale,bx=W/2+(s.b.x-P.pos.x)*scale,by=W/2+(s.b.y-P.pos.z)*scale;
+  if(ax<-20&&bx<-20||ax>W+20&&bx>W+20||ay<-20&&by<-20||ay>W+20&&by>W+20)continue;
+  g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke()}
+ if(sprint.target){g.fillStyle='#ffd84d';g.beginPath();g.arc(W/2+(sprint.target.x-P.pos.x)*scale,W/2+(sprint.target.z-P.pos.z)*scale,7,0,7);g.fill()}
+ g.translate(W/2,W/2);g.rotate(Math.atan2(Math.sin(P.yaw),-Math.cos(P.yaw))+Math.PI);
+ g.fillStyle='#ff2630';g.beginPath();g.moveTo(0,-10);g.lineTo(6,8);g.lineTo(-6,8);g.closePath();g.fill();g.restore()}
+let last=performance.now(),fpsN=0,fpsT=0,streamCheck=0;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
+ fpsN++;fpsT+=dt;if(fpsT>=.5){$('fps').textContent=Math.round(fpsN/fpsT)+' FPS';fpsN=0;fpsT=0}
+ if(playing&&!paused){if(!(sprint.countdown>0))stepPhysics(dt);updateSprint(dt);
+  streamCheck+=dt;if(streamCheck>1){streamCheck=0;const c=unproject(new THREE.Vector2(P.pos.x,P.pos.z));
+   const d=Math.hypot((c.lat-streamCenter.lat)*110540,(c.lon-streamCenter.lon)*111320*Math.cos(origin.lat*Math.PI/180));
+   if(d>220)streamAround(c)}}
+ updateCamera(dt);drawMinimap();ring.rotation.z+=dt;
+ $('speedNum').textContent=Math.round(Math.abs(P.speed)*3.6);
+ $('gear').textContent=P.diag?P.diag.gear:'N';
+ renderer.render(scene,camera)}
+requestAnimationFrame(loop);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+
+async function startDrive(){origin={...pick};streamCenter={...pick};$('placeName').textContent=pick.name;
+ $('mapOverlay').style.display='none';playing=true;toast('串流真實道路中…');
+ // rebuild coordinate origin: clear cache world, spawn after load
+ P.pos.set(0,0,0);resetPhys();sprint.target=null;paused=false;$('pauseBtn').textContent='暫停';
+ await streamAround(pick,true);spawn();
+ if(mode==='sprint')newSprint();else endSprintUI();
+ camera.position.copy(P.pos).add(new THREE.Vector3(-7,3,-7))}
+$('startBtn').onclick=startDrive;
+if(params.get('mode')==='sprint')$('modeSprint').click();
+if(params.has('autostart'))startDrive();else{endSprintUI();streamAround(pick,true).then(spawn)}
+window.__rmow={P,sprint,input,streamAround,startDrive,newSprint,stepPhysics,physSub,steerShape,steerEffective,get roads(){return roadSegments.length},get buildings(){return buildings.length}};
+</script></body></html>
