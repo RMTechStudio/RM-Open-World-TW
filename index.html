@@ -24,16 +24,18 @@
 #globeResults{display:none;margin-top:8px;background:rgba(8,14,22,.88);border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden;pointer-events:auto;max-width:640px}
 #globeResults div{padding:11px 14px;font-size:14px;border-top:1px solid rgba(255,255,255,.1);cursor:pointer}
 #globeResults div:first-child{border-top:0}
-#globePresets{display:flex;gap:7px;overflow-x:auto;padding:10px 24px 2px 0;scrollbar-width:none;pointer-events:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 92%,transparent)}#globePresets .chip{scroll-snap-align:start}#globePinLabel{position:fixed;z-index:52;transform:translate(-50%,-150%);background:rgba(8,14,22,.82);border:1px solid rgba(255,216,77,.55);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;pointer-events:none;white-space:nowrap;text-shadow:0 1px 4px #000}
+#globePresets{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:10px 4px 4px 0;scrollbar-width:none;pointer-events:auto;-webkit-overflow-scrolling:touch;position:relative;z-index:3;background:transparent}#globePresets .chip{flex:0 0 auto;background:rgba(8,14,22,.78);color:#fff}#globePinLabel{position:fixed;z-index:52;transform:translate(-50%,-150%);background:rgba(8,14,22,.82);border:1px solid rgba(255,216,77,.55);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;pointer-events:none;white-space:nowrap;text-shadow:0 1px 4px #000}
 #globeSpacer{flex:1;min-height:0}
 #globeFoot{padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:auto}
 #globeInfo{flex:1;min-width:150px;background:rgba(8,14,22,.78);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:8px 12px;font-size:12.5px;line-height:1.45;backdrop-filter:blur(12px)}
-#globeHint{position:fixed;z-index:51;left:50%;transform:translateX(-50%);bottom:calc(118px + env(safe-area-inset-bottom));font-size:12px;opacity:.75;text-shadow:0 1px 8px #000;pointer-events:none;white-space:nowrap}
+#globeHint{position:fixed;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(158px + env(safe-area-inset-bottom));font-size:12px;opacity:.75;text-shadow:0 1px 8px #000;pointer-events:none;white-space:nowrap}
+#globeFoot{position:relative;z-index:2}
+@media(max-height:620px){#globeHint{display:none}}
 #mapOverlay{position:fixed;inset:0;z-index:50;display:none;background:#0b1118;flex-direction:column}
 #mapHead{padding:calc(12px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(180deg,#101b28,#0b1118)}
 #mapHead h1{margin:0;font-size:28px;letter-spacing:.02em}#mapHead p{margin:4px 0 10px;opacity:.78;font-size:13px}
 #searchRow{display:flex;gap:8px}#search{flex:1;min-width:0;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;padding:12px 16px;font-size:16px;outline:none}
-#presets{display:flex;gap:7px;overflow-x:auto;padding:10px 24px 2px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 92%,transparent)}.chip{white-space:nowrap;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;padding:8px 12px;font-weight:700}
+#presets{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:10px 4px 4px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:transparent}#presets .chip{flex:0 0 auto}.chip{white-space:nowrap;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;padding:8px 12px;font-weight:700}
 #map{flex:1;min-height:0;background:#dbe7dc}.leaflet-container{font-family:inherit}
 #mapFoot{padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;background:#0b1118;flex-wrap:wrap}
 #pickInfo{flex:1;min-width:130px;font-size:13px;line-height:1.4;opacity:.92}#startBtn{font-size:17px;padding:14px 22px}
@@ -42,10 +44,14 @@
 #steerControls{left:14px}#pedalControls{right:14px}
 .touch{position:relative;overflow:hidden;width:74px;height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,28,.55);color:#fff;font-weight:900;backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}.touch svg{width:36px;height:36px;position:relative;z-index:2}.touch .tlbl{font-size:10px;font-weight:800;position:relative;z-index:2;opacity:.92}.touch .fill{position:absolute;left:0;right:0;bottom:0;height:calc(var(--fill,0)*100%);z-index:1;transition:none}.touch[data-k=gas] .fill{background:rgba(34,197,94,.55)}.touch[data-k=brake] .fill,.touch[data-k=hand] .fill{background:rgba(230,33,44,.55)}
 .touch.small{width:58px;height:58px}.touch.small svg{width:30px;height:30px}.touch.on{border-color:#fff}.touch.on[data-k=gas]{background:rgba(22,163,74,.75)}.touch.on[data-k=brake],.touch.on[data-k=hand]{background:rgba(230,33,44,.8)}.touch.on[data-k=left],.touch.on[data-k=right]{background:rgba(29,78,216,.8)}
-#menuBtn{position:fixed;z-index:31;left:14px;bottom:calc(104px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(8,14,22,.66);color:#fff;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s,background .25s}
+#quickBtns{position:fixed;z-index:31;left:14px;bottom:calc(100px + env(safe-area-inset-bottom));display:flex;gap:8px}
+#quickBtns button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(8,14,22,.66);color:#fff;backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;cursor:pointer;font-size:9px;font-weight:800}
+#quickBtns button svg{width:22px;height:22px}
+#quickBtns button:active{background:rgba(29,78,216,.85)}
+#menuBtn{position:fixed;z-index:31;left:186px;bottom:calc(100px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(8,14,22,.66);color:#fff;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s,background .25s}
 #menuBtn svg{width:26px;height:26px}
 #menuBtn.open{background:rgba(29,78,216,.85);transform:rotate(45deg)}
-#menuPanel{position:fixed;z-index:30;left:14px;bottom:calc(166px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,64px);gap:8px;padding:10px;border-radius:20px;background:rgba(8,14,22,.72);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);transform-origin:28px 100%;transform:scale(.6) translateY(14px);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,1.4,.4,1),opacity .2s}
+#menuPanel{position:fixed;z-index:30;left:14px;bottom:calc(158px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,64px);gap:8px;padding:10px;border-radius:20px;background:rgba(8,14,22,.72);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);transform-origin:28px 100%;transform:scale(.6) translateY(14px);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,1.4,.4,1),opacity .2s}
 #menuPanel.open{transform:scale(1) translateY(0);opacity:1;pointer-events:auto}
 #menuPanel button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:8px 2px 6px;font-weight:800;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 #menuPanel button svg{width:22px;height:22px}
@@ -63,18 +69,19 @@
 #results div:first-child{border-top:0}
 #gear{color:#ffd84d;font-weight:900;font-size:18px}
 #credits{position:fixed;z-index:15;left:10px;bottom:calc(2px + env(safe-area-inset-bottom));font-size:10px;opacity:.65;text-shadow:0 1px 4px #000}
-body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,body.picker #menuBtn,body.picker #menuPanel,body.picker #streetPlate,body.picker .controls{display:none!important}
+body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,body.picker #menuBtn,body.picker #menuPanel,body.picker #quickBtns,body.picker #streetPlate,body.picker .controls{display:none!important}
 @media(max-height:500px){#mapHead h1{font-size:20px}#mapHead p{display:none}#presets{padding:6px 0 0}.chip{padding:6px 10px}#search{padding:9px 14px}}
 @media(max-width:700px){#hud{padding:8px 10px}#hud b{font-size:15px}#sprint{min-width:132px;padding:8px 10px}#minimap{width:96px;height:96px;top:104px}#streetPlate{width:138px;top:208px;padding:5px 6px}#streetName{font-size:12px}#speedNum{font-size:42px}.touch{width:68px;height:68px}.touch svg{width:32px;height:32px}}
 </style></head><body class="picker">
 <div id="game"></div>
-<div id="hud" class="panel"><b>RM OPEN WORLD</b> <span style="color:#ffd84d;font-weight:900">v2.3.1</span><div class="sub"><span id="placeName">台灣</span><br><span id="fps">-- FPS</span> · <span id="worldStats">載入中</span><br><span id="streamState">OSM 串流準備中</span></div></div>
+<div id="hud" class="panel"><b>RM OPEN WORLD</b> <span style="color:#ffd84d;font-weight:900">v2.3.2</span><div class="sub"><span id="placeName">台灣</span><br><span id="fps">-- FPS</span> · <span id="worldStats">載入中</span><br><span id="streamState">OSM 串流準備中</span></div></div>
 <div id="sprint" class="panel"><div id="sprintTitle">衝刺賽</div><div id="sprintInfo">到達黃色光柱<br>-- m · 0.0s</div></div>
 <canvas id="minimap" width="264" height="264"></canvas>
 <div id="streetPlate"><div id="streetName">—</div><div id="streetSub"></div></div>
 <div id="speed"><div id="speedNum">0</div><small>km/h</small> <span id="gear">N</span></div>
 <button id="menuBtn" aria-label="選單"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 10v28M10 24h28" stroke-width="4.5"/></svg></button>
-<div id="menuPanel"><button id="pauseBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13v22M31 13v22" stroke-width="5"/></svg><span class="lbl">暫停</span></button><button id="mapBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 5 29 0 34M24 7c-5 5-5 29 0 34"/></svg><span class="lbl">地圖</span></button><button id="camBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17h6l3-5h14l3 5h6v20H8z"/><circle cx="24" cy="27" r="6.5"/></svg><span class="lbl">視角</span></button><button id="resetBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 42c2-9 18-11 20-20"/><path d="M14 42c-3-7 3-12 10-14" stroke-dasharray="1 6"/><circle cx="36" cy="14" r="5"/><path d="M36 11v3l2 2"/></svg><span class="lbl">回路面</span></button><button id="sprintBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 42V8"/><path d="M13 9h22l-5 7 5 7H13"/></svg><span class="lbl">新衝刺</span></button><button id="recenterBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/></svg><span class="lbl">回正關</span></button><button id="satBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="27" r="6"/><path d="M10 38a20 20 0 0 1 28-24"/><path d="M15 42a26 26 0 0 1 30-30"/><circle cx="36" cy="12" r="3" fill="currentColor"/></svg><span class="lbl">衛星開</span></button></div>
+<div id="quickBtns"><button id="pauseBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13v22M31 13v22" stroke-width="5"/></svg><span class="lbl">暫停</span></button><button id="camBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17h6l3-5h14l3 5h6v20H8z"/><circle cx="24" cy="27" r="6.5"/></svg><span class="lbl">視角</span></button><button id="resetBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 42c2-9 18-11 20-20"/><path d="M14 42c-3-7 3-12 10-14" stroke-dasharray="1 6"/><circle cx="36" cy="14" r="5"/><path d="M36 11v3l2 2"/></svg><span class="lbl">回路面</span></button></div>
+<div id="menuPanel"><button id="mapBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 5 29 0 34M24 7c-5 5-5 29 0 34"/></svg><span class="lbl">地圖</span></button><button id="sprintBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 42V8"/><path d="M13 9h22l-5 7 5 7H13"/></svg><span class="lbl">新衝刺</span></button><button id="recenterBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/></svg><span class="lbl">回正關</span></button><button id="satBtn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="27" r="6"/><path d="M10 38a20 20 0 0 1 28-24"/><path d="M15 42a26 26 0 0 1 30-30"/><circle cx="36" cy="12" r="3" fill="currentColor"/></svg><span class="lbl">衛星開</span></button></div>
 <div class="controls" id="steerControls"><button class="touch" data-k="left" aria-label="左轉"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4.5"/><path d="M8.5 20h11M28.5 20h11M24 28.5V40"/><path d="M17 31l-6 5 6 5" stroke="#ffd84d" stroke-width="4"/></svg><span class="tlbl">左轉</span></button><button class="touch" data-k="right" aria-label="右轉"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4.5"/><path d="M8.5 20h11M28.5 20h11M24 28.5V40"/><path d="M31 31l6 5-6 5" stroke="#ffd84d" stroke-width="4"/></svg><span class="tlbl">右轉</span></button></div>
 <div class="controls" id="pedalControls"><button class="touch small" data-k="hand" aria-label="手煞車"><span class="fill"></span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40h28"/><circle cx="14" cy="38" r="4"/><path d="M16 35L34 14"/><rect x="29" y="7" width="13" height="9" rx="4" transform="rotate(-38 35 11)"/></svg><span class="tlbl">手煞</span></button><button class="touch" data-k="brake" aria-label="煞車"><span class="fill"></span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5v8"/><rect x="8" y="14" width="32" height="21" rx="4"/><path d="M13 20h22M13 26h22M13 32h22"/></svg><span class="tlbl">煞車</span></button><button class="touch" data-k="gas" aria-label="油門"><span class="fill"></span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 6l-4 10"/><rect x="17" y="15" width="15" height="27" rx="4" transform="rotate(8 24 28)"/><path d="M20 22h11M19.5 28h11M19 34h11" transform="rotate(8 24 28)"/></svg><span class="tlbl">油門</span></button></div>
 <div id="credits">道路/建築 © OpenStreetMap (ODbL) · 地球 NASA Blue Marble · 衛星 Esri/Maxar/Earthstar · 車模 DisneyCars (CC-BY) · 物理 RM GT v2</div>
@@ -82,7 +89,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 <div id="toast"></div>
 
 <div id="globeOverlay">
- <div id="globeHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.1</span></h1>
+ <div id="globeHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.2</span></h1>
   <p>一顆地球，放大到任何城市開車。拖曳旋轉、雙指放大、點地球選出生點。</p>
   <div id="globeSearchRow"><input id="globeSearch" placeholder="搜尋全球地點，例如：東京澀谷" enterkeyhint="search"><button class="btn secondary" id="globeSearchBtn">搜尋</button></div>
   <div id="globeResults"></div>
@@ -100,7 +107,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 </div>
 
 <div id="mapOverlay">
- <div id="mapHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.1</span></h1><p>拖曳地球、放大選出生點，手機即時串流周邊 500m 真實道路、建築與街道物件。</p>
+ <div id="mapHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.3.2</span></h1><p>拖曳地球、放大選出生點，手機即時串流周邊 500m 真實道路、建築與街道物件。</p>
   <div id="searchRow"><input id="search" placeholder="搜尋全球地點，例如：巴黎凱旋門" enterkeyhint="search"><button class="btn secondary" id="searchBtn">搜尋</button></div>
   <div id="results"></div>
   <div id="presets"></div>
@@ -536,23 +543,34 @@ async function fetchTerrain(center){
    const tx=Math.floor(gx),ty=Math.floor(gy),tile=tiles.get(tx+'/'+ty);
    let h=0;
    if(tile){const px=Math.min(tile.w-1,Math.floor((gx-tx)*tile.w)),py=Math.min(tile.h-1,Math.floor((gy-ty)*tile.h));
-    const i=(py*tile.w+px)*4;h=tile.data[i]*256+tile.data[i+1]+tile.data[i+2]/256-32768}
+    const hs3=[]; // 3x3 median: kill building/cliff DEM spikes
+    for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){
+     const qx=Math.max(0,Math.min(tile.w-1,px+ox)),qy=Math.max(0,Math.min(tile.h-1,py+oy));
+     const i=(qy*tile.w+qx)*4;hs3.push(tile.data[i]*256+tile.data[i+1]+tile.data[i+2]/256-32768)}
+    hs3.sort((a,b)=>a-b);h=hs3[4]}
    h=THREE.MathUtils.clamp(h,-5,3950);raw[iz*T.n+ix]=h;mn=Math.min(mn,h);mx=Math.max(mx,h)}
   const sorted=[...raw].sort((a,b)=>a-b);T.median=sorted[Math.floor(sorted.length/2)];
   T.raw=raw;T.data=raw;T.range=[Math.round(mn),Math.round(mx)];T.source='Mapterhorn z12';
  }catch(e){T.raw=null;T.data=null;T.median=0;T.range=[0,0];T.source='flat (高程載入失敗)'}
 }
 let waterSegs=[],roadCorridorSegs=[]; // collected before terrain mesh for carving
-function applyTerrainDensity(buildingCount){const T=terrain;if(!T.raw)return;
- T.factor=buildingCount>150?0.28:buildingCount>60?0.55:1;
+function applyTerrainDensity(buildingCount){const T=terrain;if(params.has('debug'))console.log('[density] call',buildingCount,!!T.raw);if(!T.raw)return;
+ const range=T.range[1]-T.range[0];
+ T.factor=buildingCount>150?(range>160?0.20:0.28):buildingCount>60?0.45:1;
+ // despike raw grid: clamp deviation from 3x3 median (cliff/building returns)
+ const desp=new Float32Array(T.raw);
+ for(let iz=1;iz<T.n-1;iz++)for(let ix=1;ix<T.n-1;ix++){
+  const nb=[];for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)nb.push(T.raw[(iz+dz)*T.n+ix+dx]);
+  nb.sort((a,b)=>a-b);const med=nb[4],i=iz*T.n+ix;
+  desp[i]=med+THREE.MathUtils.clamp(T.raw[i]-med,-18,18)}
  let d=new Float32Array(T.raw.length);
- for(let i=0;i<d.length;i++)d[i]=T.median+(T.raw[i]-T.median)*T.factor;
+ for(let i=0;i<d.length;i++)d[i]=T.median+(desp[i]-T.median)*T.factor;
  // edge falloff: blend outer ring toward median so no black cliff wall at mesh edge
  for(let iz=0;iz<T.n;iz++)for(let ix=0;ix<T.n;ix++){
   const dx=(ix/(T.n-1)-.5)*2,dz=(iz/(T.n-1)-.5)*2,r=Math.max(Math.abs(dx),Math.abs(dz));
   if(r>0.7){const k=Math.min(1,(r-0.7)/0.3),f=k*k*(3-2*k);
    d[iz*T.n+ix]=d[iz*T.n+ix]*(1-f)+(T.median-55)*f}}
- for(let pass=0;pass<2;pass++){const s=new Float32Array(d);
+ for(let pass=0;pass<(buildingCount>60?4:2);pass++){const s=new Float32Array(d);
   for(let iz=1;iz<T.n-1;iz++)for(let ix=1;ix<T.n-1;ix++){let sum=0;
    for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)sum+=d[(iz+dz)*T.n+ix+dx];
    s[iz*T.n+ix]=sum/9}
@@ -598,11 +616,13 @@ function terrainMesh(buildingCount){const T=terrain;
    for(let ix=gx2-1;ix<=gx2+1;ix++)for(let iz=gz2-1;iz<=gz2+1;iz++){
     const arr=rGrid.get(ix+','+iz);if(!arr)continue;
     for(const r of arr){const q=segPointDist(wx,wz,r);
-     if(q.d<r.halfW+9){const ry=THREE.MathUtils.lerp(r.yA,r.yB,q.t);
-      if(q.d<r.halfW+2.2){const k=THREE.MathUtils.clamp(1-Math.max(0,q.d-r.halfW)/2.2,0,1);
+     const urbanB=buildingCount>60,reach=r.halfW+(urbanB?15:9),inner=urbanB?3.2:2.2;
+     if(q.d<reach){const ry=THREE.MathUtils.lerp(r.yA,r.yB,q.t);
+      if(q.d<r.halfW+inner){const k=THREE.MathUtils.clamp(1-Math.max(0,q.d-r.halfW)/inner,0,1);
        h=h*(1-k*k)+(ry-0.25)*(k*k)}
-      else{const k=THREE.MathUtils.clamp(1-(q.d-r.halfW-2.2)/6.8,0,1);
-       const clamped=THREE.MathUtils.clamp(h,ry-2.4,ry+1.7);
+      else{const k=THREE.MathUtils.clamp(1-(q.d-r.halfW-inner)/(reach-r.halfW-inner),0,1);
+       const clamped=urbanB?THREE.MathUtils.clamp(h,ry-1.7,ry+1.15)
+                           :THREE.MathUtils.clamp(h,ry-2.4,ry+1.7);
        h=h+(clamped-h)*k*k}}}}}
   pos.setY(i,h-0.18);
   const ll=unproject(new THREE.Vector2(wx,wz));
@@ -831,7 +851,7 @@ function buildMarkings(lines,intersections,urban){
   const crossHalf=Math.min(9,Math.max(...arms.map(a=>a.s.w))/2);
   for(const arm of arms){
    const s=arm.s,li=s.li||laneInfo(s),dir=arm.dir,n=new THREE.Vector2(-dir.y,dir.x);
-   const baseY=heightAt(it.p.x,it.p.y);
+   const nrI=nearestRoadHeightAt(it.p.x,it.p.y,30);const baseY=nrI?nrI.h:heightAt(it.p.x,it.p.y);
    const yAtD=d=>{const px=it.p.x+dir.x*d,pz=it.p.y+dir.y*d;
     const r=segPointDist(px,pz,s);return THREE.MathUtils.lerp(s.ha,s.hb,r.t)+0.06};
    // zebra crossing across full marked width
@@ -903,7 +923,7 @@ function buildMarkings(lines,intersections,urban){
   const majorArms=arms.filter(a=>a.s.w>=10);
   if(majorArms.length>=3&&REGION.style!=='white'){
    const dir=majorArms[0].dir,n=new THREE.Vector2(-dir.y,dir.x),half=crossHalf-0.4;
-   const y=heightAt(it.p.x,it.p.y)+0.06;
+   const nrY=nearestRoadHeightAt(it.p.x,it.p.y,30);const y=(nrY?nrY.h:heightAt(it.p.x,it.p.y))+0.06;
    const corner=(a,b)=>new THREE.Vector3(it.p.x+dir.x*a+n.x*b,y,it.p.y+dir.y*a+n.y*b);
    for(const[a,b,c,d]of[[-half,-half,half,-half],[half,-half,half,half],[half,half,-half,half],[-half,half,-half,-half]]){
     const A=corner(a,b),B=corner(c,d),w=0.18;
@@ -952,7 +972,7 @@ function generateProps(ctx){
    for(let d=phase;d<len;d+=(s.bridge?36:42)){const side=(Math.floor(d/(s.bridge?36:42))%2)?1:-1;
     const off=side*(s.w/2+(s.bridge?-0.55:1.55)),p=at(d,off);
     const f={x:-n.x*side,z:-n.y*side};
-    const item={kind:'lamp',x:p.x,z:p.z,y:s.bridge?hAt(d):heightAt(p.x,p.z),yaw:Math.atan2(f.x,f.z),s:0.95+rand()*0.15};
+    const item={kind:'lamp',x:p.x,z:p.z,y:hAt(d),yaw:Math.atan2(f.x,f.z),s:0.95+rand()*0.15};
     if(place(T.lamp,item,s.bridge?-2:0.5)&&!s.bridge)addCollider(p.x,p.z,0.32)}}
   if(s.bridge||s.tunnel)continue;
   // trees on sidewalk
@@ -960,7 +980,7 @@ function generateProps(ctx){
    for(let d=8+rand()*14;d<len;d+=23+rand()*9){const side=rand()<0.5?1:-1;
     const p=at(d,side*(s.w/2+2.7));
     if(!clear(p.x,p.z,0.7))continue;
-    const item={kind:'tree',x:p.x,z:p.z,y:heightAt(p.x,p.z),yaw:rand()*6.28,s:0.72+rand()*0.42,
+    const item={kind:'tree',x:p.x,z:p.z,y:hAt(d),yaw:rand()*6.28,s:0.72+rand()*0.42,
      c:(BIOME==='snow'||BIOME==='alpine')?[0x2e5d43,0x35684a,0x2a5240][Math.floor(rand()*3)]:[0x3e7d3a,0x4c8a3f,0x5d9a48,0x35704a][Math.floor(rand()*4)]};
     if(place(T.tree,item,0.7))addCollider(p.x,p.z,0.42)}}
   // utility poles on smaller local roads (not alpine/snow/desert passes)
@@ -969,7 +989,7 @@ function generateProps(ctx){
    for(let d=phase+10;d<len;d+=(rural?58:38)){const side=rand()<0.5?1:-1;
     const p=at(d,side*(s.w/2+1.5));
     if(!clear(p.x,p.z,0.5))continue;
-    const item={kind:'utility',x:p.x,z:p.z,y:heightAt(p.x,p.z),yaw:yawRoad,s:0.78+rand()*0.08};
+    const item={kind:'utility',x:p.x,z:p.z,y:hAt(d),yaw:yawRoad,s:0.78+rand()*0.08};
     if(place(T.utility,item,0.5))addCollider(p.x,p.z,0.35)}}
   // scooter rows at sidewalk edge (Taiwan)
   if(s.w>=6.5&&urban&&['tw','th','id','vn','my'].includes(REGION.code)&&T.scooter.length<PROP_CAPS.scooter&&rand()<0.75){
@@ -978,7 +998,7 @@ function generateProps(ctx){
     const p=at(d,side*(s.w/2+1.05));
     if(!clear(p.x,p.z,0.25))continue;
     const face=rand()<0.6?-side:side;
-    place(T.scooter,{kind:'scooter',x:p.x,z:p.z,y:heightAt(p.x,p.z),
+    place(T.scooter,{kind:'scooter',x:p.x,z:p.z,y:hAt(d),
      yaw:Math.atan2(n.x*face,n.y*face)+(rand()-0.5)*0.14,s:0.95+rand()*0.1,
      c:scooterColors[Math.floor(rand()*scooterColors.length)]},0.25)}}
   // parked cars only on wide roads, at edge outside driving lanes
@@ -996,24 +1016,24 @@ function generateProps(ctx){
      addCollider(p.x-dir.x*1.45,p.z-dir.y*1.45,1.15)}}}
   // bus stops on major roads
   if(s.w>=9.5&&urban&&T.bus.length<PROP_CAPS.bus&&len>40&&rand()<0.4){
-   const side=rand()<0.5?1:-1,p=at(len*(0.3+rand()*0.4),side*(s.w/2+2.1));
+   const side=rand()<0.5?1:-1,bd=len*(0.3+rand()*0.4),p=at(bd,side*(s.w/2+2.1));
    if(clear(p.x,p.z,0.6)){const f={x:-n.x*side,z:-n.y*side};
-    place(T.bus,{kind:'bus',x:p.x,z:p.z,y:heightAt(p.x,p.z),yaw:Math.atan2(f.x,f.z)},0.6)}}
+    place(T.bus,{kind:'bus',x:p.x,z:p.z,y:hAt(bd),yaw:Math.atan2(f.x,f.z)},0.6)}}
   // small furniture sparse
   const small=(arr,kind,prob,off)=>{if(arr.length>=PROP_CAPS[kind]||rand()>prob||len<16)return;
-   const side=rand()<0.5?1:-1,p=at(rand()*len,side*(s.w/2+off));
-   if(clear(p.x,p.z,0.4))place(arr,{kind,x:p.x,z:p.z,y:heightAt(p.x,p.z),yaw:rand()*6.28},0.4)};
+   const side=rand()<0.5?1:-1,sd=rand()*len,p=at(sd,side*(s.w/2+off));
+   if(clear(p.x,p.z,0.4))place(arr,{kind,x:p.x,z:p.z,y:hAt(sd),yaw:rand()*6.28},0.4)};
   if(urban){small(T.bench,'bench',0.30,2.3);small(T.bin,'bin',0.34,1.7);
    small(T.hydrant,'hydrant',0.10,1.6);small(T.box,'box',0.26,1.8);
    // hedges / planters
    if(T.hedge.length<PROP_CAPS.hedge&&rand()<0.5&&len>20){const side=rand()<0.5?1:-1;
     const d=rand()*len,p=at(d,side*(s.w/2+2.15));
-    if(clear(p.x,p.z,0.5))place(T.hedge,{kind:'hedge',x:p.x,z:p.z,y:heightAt(p.x,p.z),
+    if(clear(p.x,p.z,0.5))place(T.hedge,{kind:'hedge',x:p.x,z:p.z,y:hAt(d),
      yaw:yawRoad,sz:3+rand()*4,sx:1,sy:0.8+rand()*0.4},0.5)}
    // cones cluster at curb
    if(T.cone.length<PROP_CAPS.cone&&rand()<0.16){const side=rand()<0.5?1:-1,d0=rand()*len;
     for(let k=0;k<4;k++){const p=at(d0+k*2.2,side*(s.w/2+0.55));
-     if(clear(p.x,p.z,0.2))place(T.cone,{kind:'cone',x:p.x,z:p.z,y:heightAt(p.x,p.z)},0.2)}}}
+     if(clear(p.x,p.z,0.2))place(T.cone,{kind:'cone',x:p.x,z:p.z,y:hAt(d0+k*2.2)},0.2)}}}
   // guardrails rural / mountain (split into 12m pieces, follow grade, no slab)
   if(rural&&s.w>=7.5&&['primary','trunk','secondary','tertiary'].includes(s.cls)&&T.guard.length<880){
    for(const side of[-1,1]){
@@ -1032,13 +1052,15 @@ function generateProps(ctx){
             z:it.p.y+dir.y*side*(it.maxW/2+2.6)+n.y*side*(it.maxW/2+1.4)};
    if(!clear(p.x,p.z,0.3))continue;
    const f={x:-dir.x*side,z:-dir.y*side};
-   const item={kind:'traffic',x:p.x,z:p.z,y:heightAt(p.x,p.z),yaw:Math.atan2(f.x,f.z),
+   const nrT=nearestRoadHeightAt(p.x,p.z,30);
+   const item={kind:'traffic',x:p.x,z:p.z,y:nrT?nrT.h:heightAt(p.x,p.z),yaw:Math.atan2(f.x,f.z),
     phase:hash(it.p.x+','+it.p.y)*12+(side>0?0:6)};
    if(place(T.traffic,item,0.3))addCollider(p.x,p.z,0.34)}}
  // OSM node props (exact where clear)
  for(const np of nodeProps){
   const p=project(np.lat,np.lon),t=np.tags||{};
-  const y=heightAt(p.x,p.y);
+  const nrN=nearestRoadHeightAt(p.x,p.y,25);
+  const y=nrN?nrN.h:heightAt(p.x,p.y);
   if(t.natural==='tree'&&T.tree.length<PROP_CAPS.tree&&clear(p.x,p.y,0.4)){
    if(place(T.tree,{kind:'tree',x:p.x,z:p.y,y,yaw:hash('t'+np.id)*6.28,s:0.9+hash('s'+np.id)*0.6,c:0x47853f},0.4))
     addCollider(p.x,p.y,0.42)}
@@ -1196,11 +1218,90 @@ function collideProps(){const gx=Math.floor(P.pos.x/10),gz=Math.floor(P.pos.z/10
     const f={x:Math.sin(P.yaw),z:Math.cos(P.yaw)};
     P.vx=P.vel.x*f.x+P.vel.z*f.z;P.vy=P.vel.x*(-f.z)+P.vel.z*f.x}}}}
 
-function profileHeights(pts,bridge,tunnel,layer){
+
+/* v2.3.2 global road-height solver: shared intersection nodes get ONE height,
+   every edge grade-capped (urban 9%, mountain 12%), target = long-window
+   smoothed DEM. Fixes per-way profiles disagreeing at crossings + 17% ramps. */
+let roadHeightByWay=new Map(),roadGradeStats=null,nearestRoadSegs=[],currentUrban=false;
+function roadWayWidth(tags){let w=roadWidth(tags.highway);
+ const lanesN=parseInt(tags.lanes)||0,widthN=parseFloat(tags.width)||0;
+ if(widthN>=3&&widthN<=30)w=widthN;
+ else if(lanesN>=1)w=THREE.MathUtils.clamp(lanesN*3.4+2.0,4.5,17);
+ return w}
+function solveRoadHeights(elements,urban){
+ roadHeightByWay=new Map();nearestRoadSegs=[];
+ const nodes=new Map(),edges=[],ways=[];
+ const nodeOf=p=>{const k=Math.round(p.x*4)+','+Math.round(p.y*4);
+  let nd=nodes.get(k);
+  if(!nd){nd={x:p.x,y:p.y,tSum:0,tW:0,h:heightAt(p.x,p.y),deg:0};nodes.set(k,nd)}
+  return nd};
+ for(const el of elements){const tags=el.tags||{};
+  if(el.type!=='way'||!tags.highway||!el.geometry||el.geometry.length<2)continue;
+  const layerN=parseInt(tags.layer)||0;
+  if(layerN<0||tags.location==='underground'||tags.indoor==='yes'||
+     ['corridor','elevator','steps','construction','proposed','platform'].includes(tags.highway))continue;
+  const w=roadWayWidth(tags);
+  const isBridge=(((tags.bridge&&tags.bridge!=='no')||layerN>=1)&&w>=5);
+  const isTunnel=(tags.tunnel&&tags.tunnel!=='no')&&w>=6.5;
+  if(isBridge||isTunnel)continue; // deck/tube profile separately, ends snap later
+  const pts=el.geometry.map(g=>project(g.lat,g.lon));
+  const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+pts[i].distanceTo(pts[i-1]));
+  const raw=pts.map(p=>heightAt(p.x,p.y)),win=urban?100:70,smo=[];
+  for(let i=0;i<pts.length;i++){let sum=0,wsum=0;
+   for(let j=0;j<pts.length;j++){const dd=Math.abs(cum[j]-cum[i]);
+    if(dd<win){const ww=1-dd/win;sum+=raw[j]*ww;wsum+=ww}}
+   smo.push(sum/wsum)}
+  const nds=pts.map((p,i)=>{const nd=nodeOf(p);
+   const wgt=w>=6.5?2:1;nd.tSum+=smo[i]*wgt;nd.tW+=wgt;return nd});
+  ways.push({id:el.id,pts,nds,w,cls:tags.highway});
+  const baseGrade=urban?(['footway','path','pedestrian','cycleway'].includes(tags.highway)?0.12:0.085):0.115;
+  for(let i=0;i<pts.length-1;i++){const len=cum[i+1]-cum[i];
+   if(len<0.05||nds[i]===nds[i+1])continue;
+   nds[i].deg++;nds[i+1].deg++;
+   edges.push({a:nds[i],b:nds[i+1],len,maxG:baseGrade,w,cls:tags.highway})}}
+ const nodeArr=[...nodes.values()];
+ for(const nd of nodeArr){nd.target=nd.tW?nd.tSum/nd.tW:nd.h;nd.h=nd.target}
+ // relax: pull to smoothed DEM target + project grade constraints (both ends move)
+ for(let iter=0;iter<1800;iter++){
+  const pull=iter<1100?0.03:0;
+  if(pull)for(const nd of nodeArr)nd.h+=(nd.target-nd.h)*pull;
+  let maxViol=0;
+  for(const e of edges){const dh=e.b.h-e.a.h,lim=e.len*e.maxG+0.02;
+   if(Math.abs(dh)>lim){const excess=(Math.abs(dh)-lim)*0.8*Math.sign(dh);
+    e.a.h+=excess;e.b.h-=excess;maxViol=Math.max(maxViol,Math.abs(dh)-lim)}}
+  if(iter>=1100&&maxViol<0.001)break}
+ // stats: drivable segment grades + sustained (>=30m window) grade
+ const grades=[];let sustained=0;
+ for(const e of edges)if(e.w>=4.5&&e.len>=6&&!['footway','path','pedestrian','cycleway'].includes(e.cls))
+  grades.push(Math.abs(e.b.h-e.a.h)/e.len);
+ for(const wy of ways){if(wy.w<4.5||['footway','path','pedestrian','cycleway'].includes(wy.cls))continue;
+  const cum=[0];for(let i=1;i<wy.pts.length;i++)cum.push(cum[i-1]+wy.pts[i].distanceTo(wy.pts[i-1]));
+  for(let i=0;i<wy.pts.length;i++)for(let j=i+1;j<wy.pts.length;j++){
+   const d=cum[j]-cum[i];if(d<30)continue;if(d>90)break;
+   sustained=Math.max(sustained,Math.abs(wy.nds[j].h-wy.nds[i].h)/d)}}
+ grades.sort((a,b)=>a-b);
+ roadGradeStats={nodes:nodeArr.length,edges:edges.length,
+  maxGrade:grades.length?+grades[grades.length-1].toFixed(4):0,
+  p95Grade:grades.length?+grades[Math.floor(grades.length*0.95)].toFixed(4):0,
+  sustained30:+sustained.toFixed(4),urban};
+ for(const wy of ways){const hs=wy.nds.map(nd=>nd.h);
+  roadHeightByWay.set(wy.id,hs);
+  if(wy.w>=4.5)for(let i=0;i<wy.pts.length-1;i++)
+   nearestRoadSegs.push({a:wy.pts[i],b:wy.pts[i+1],ha:hs[i],hb:hs[i+1],w:wy.w})}
+ return roadGradeStats}
+function nearestRoadHeightAt(x,z,maxDist=70){
+ let best=null,bd=1e18;
+ for(const sg of nearestRoadSegs){
+  if(Math.min(sg.a.x,sg.b.x)>x+maxDist||Math.max(sg.a.x,sg.b.x)<x-maxDist||
+     Math.min(sg.a.y,sg.b.y)>z+maxDist||Math.max(sg.a.y,sg.b.y)<z-maxDist)continue;
+  const r=segPointDist(x,z,sg);
+  if(r.d<bd){bd=r.d;best={h:THREE.MathUtils.lerp(sg.ha,sg.hb,r.t),dist:r.d,w:sg.w}}}
+ return best&&bd<=maxDist?best:null}
+function profileHeights(pts,bridge,tunnel,layer,ends){
  const raw=pts.map(p=>heightAt(p.x,p.y));
  const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+pts[i].distanceTo(pts[i-1]));
  const total=cum[cum.length-1]||1;let h=[...raw];
- if(bridge){const clear=layer>=2?8:5.5,endA=raw[0]+0.4,endB=raw[raw.length-1]+0.4;
+ if(bridge){const clear=layer>=2?8:5.5,endA=(ends?ends[0]:raw[0])+0.4,endB=(ends?ends[1]:raw[raw.length-1])+0.4;
   h=raw.map((r,i)=>{const fromEnd=Math.min(cum[i],total-cum[i]);
    const c=clear*Math.min(1,fromEnd/75);
    return Math.max(r+c,endA+(endB-endA)*(cum[i]/total))})}
@@ -1208,11 +1309,12 @@ function profileHeights(pts,bridge,tunnel,layer){
  for(let pass=0;pass<2;pass++){const s=[...h];
   for(let i=0;i<pts.length;i++){let sum=0,wsum=0;
    for(let j=0;j<pts.length;j++){const dd=Math.abs(cum[j]-cum[i]);
-    if(dd<45){const w=1-dd/45;sum+=h[j]*w;wsum+=w}}
+    const win=currentUrban?90:60;if(dd<win){const w=1-dd/win;sum+=h[j]*w;wsum+=w}}
    s[i]=sum/wsum}
   h=s}
- if(bridge){h[0]=raw[0]+0.4;h[h.length-1]=raw[raw.length-1]+0.4}
- const maxGrade=bridge?0.055:tunnel?0.08:0.17;
+ if(bridge){h[0]=(ends?ends[0]:raw[0])+0.4;h[h.length-1]=(ends?ends[1]:raw[raw.length-1])+0.4}
+ if(tunnel&&ends){h[0]=ends[0];h[h.length-1]=ends[1]}
+ const maxGrade=bridge?0.055:tunnel?0.07:(currentUrban?0.09:0.12);
  for(let pass=0;pass<3;pass++){
   for(let i=1;i<pts.length;i++){const seg=cum[i]-cum[i-1];
    h[i]=THREE.MathUtils.clamp(h[i],h[i-1]-seg*maxGrade,h[i-1]+seg*maxGrade)}
@@ -1220,7 +1322,7 @@ function profileHeights(pts,bridge,tunnel,layer){
    h[i]=THREE.MathUtils.clamp(h[i],h[i+1]-seg*maxGrade,h[i+1]+seg*maxGrade)}}
  return h;
 }
-function buildWorld(data){
+function buildWorld(data){if(params.has('debug'))console.log('[build] entry',data.elements?.length);const _bt=performance.now(),_bl=m=>{if(params.has('debug'))console.log('[build]',m,Math.round(performance.now()-_bt)+'ms')};
  const old=worldGroup;worldGroup=new THREE.Group();scene.add(worldGroup);scene.remove(old);
  old.traverse(o=>{if(o.geometry)o.geometry.dispose();
   if(o.isInstancedMesh)o.dispose();
@@ -1232,7 +1334,8 @@ function buildWorld(data){
  const elements=data.elements||[];
  const buildingTotal=elements.filter(e=>e.type==='way'&&e.tags&&e.tags.building).length;
  applyTerrainDensity(buildingTotal);
- const urban=buildingTotal>60,rural=buildingTotal<=60;
+ const urban=buildingTotal>60,rural=buildingTotal<=60;currentUrban=urban;
+ if(!(params.get('skip')||'').includes('solver'))solveRoadHeights(elements,urban);_bl('solver');
  // pre-scan water so terrain can carve channels (river visible under bridges)
  waterSegs=[];
  for(const el of elements){const tags=el.tags||{};
@@ -1257,9 +1360,10 @@ function buildWorld(data){
   else if(lanesN>=1)w=THREE.MathUtils.clamp(lanesN*3.4+2.0,4.5,17);
   if(w<4.5)continue;
   const pts=el.geometry.map(g=>project(g.lat,g.lon));
+  const shs=roadHeightByWay.get(el.id);
   for(let i=0;i<pts.length-1;i++)roadCorridorSegs.push({a:pts[i],b:pts[i+1],halfW:w/2,
-   yA:heightAt(pts[i].x,pts[i].y),yB:heightAt(pts[i+1].x,pts[i+1].y)})}
- worldGroup.add(terrainMesh(buildingTotal));
+   yA:shs?shs[i]:heightAt(pts[i].x,pts[i].y),yB:shs?shs[i+1]:heightAt(pts[i+1].x,pts[i+1].y)})}
+ if(!(params.get('skip')||'').includes('terrain'))worldGroup.add(terrainMesh(buildingTotal));_bl('terrain');
  // sea / lake base plane
  const sea=new THREE.Mesh(new THREE.CircleGeometry(1150,48),
   new THREE.MeshStandardMaterial({color:0x2a8fc7,roughness:.18,metalness:.22,transparent:true,opacity:.94,emissive:0x0a2e44,emissiveIntensity:.35}));
@@ -1298,7 +1402,11 @@ function buildWorld(data){
    const isBridge=(((tags.bridge&&tags.bridge!=='no')||parseInt(tags.layer)>=1)&&w>=5);
    const isTunnel=(tags.tunnel&&tags.tunnel!=='no')&&w>=6.5;
    if(isBridge)bridgeCount++;if(isTunnel)tunnelCount++;
-   const hs=profileHeights(pts,isBridge,isTunnel,parseInt(tags.layer)||0);
+   let hs=roadHeightByWay.get(el.id);
+   if(!hs){const e0=nearestRoadHeightAt(pts[0].x,pts[0].y,4),
+     e1=nearestRoadHeightAt(pts[pts.length-1].x,pts[pts.length-1].y,4);
+    hs=profileHeights(pts,isBridge,isTunnel,parseInt(tags.layer)||0,
+     (e0&&e1)?[e0.h,e1.h]:null)}
    const col=(tags.highway==='residential'||tags.highway==='service')?asphalt2:asphalt;
    let cum=0;
    for(let i=0;i<pts.length;i++){
@@ -1407,6 +1515,7 @@ function buildWorld(data){
      const beam=new THREE.Mesh(boxGeo(w+2.4,1.1,0.9),pMat(0x8f959a,.85));
      beam.position.set(p.x,base+6.4,p.y);beam.rotation.y=Math.atan2(dir.x,dir.y)+Math.PI/2;
      beam.castShadow=true;worldGroup.add(beam)}}
+  }else if(tags.building&&pts.length>=3&&(params.get('skip')||'').includes('buildings')){continue;
   }else if(tags.building&&pts.length>=3){
    buildCount++;let ring=pts.slice();
    if(ring[0].distanceTo(ring[ring.length-1])<0.1)ring.pop();if(ring.length<3)continue;
@@ -1423,7 +1532,11 @@ function buildWorld(data){
    const light=0.80+hash('l'+el.id)*0.20;
    const wall=new THREE.Color().setHSL(hue,BIOME==='desert'?0.30:0.06+hash('s'+el.id)*0.22,light),
     roof=new THREE.Color().setHSL(hue,0.16,0.34+hash('r'+el.id)*0.14);
-   const centerH=heightAt(center.x,center.y);const base=Math.min(...ring.map(p=>heightAt(p.x,p.y)))-0.8;const topY=centerH+h;
+   const ringHs=ring.map(p=>heightAt(p.x,p.y)).sort((a,b)=>a-b);
+   const medRing=ringHs[Math.floor(ringHs.length/2)];
+   const nrH=nearestRoadHeightAt(center.x,center.y,70);
+   const centerH=nrH?THREE.MathUtils.clamp(nrH.h,medRing-7,medRing+7):medRing;
+   const base=Math.min(centerH,ringHs[0])-0.8;const topY=centerH+h;
    let minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
    for(const p of ring){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);
     minZ=Math.min(minZ,p.y);maxZ=Math.max(maxZ,p.y)}
@@ -1487,8 +1600,8 @@ function buildWorld(data){
       new THREE.Vector3(c.x,heightAt(c.x,c.y)+0.03,c.y),parkCol,new THREE.Vector3(0,1,0))}}catch(e){}
   }
  }
- const intersections=[...intMap.values()];
- const signalized=buildMarkings(lines,intersections,urban)
+ _bl('roads+buildings');const intersections=[...intMap.values()];
+ const signalized=(params.get('skip')||'').includes('markings')?[]:buildMarkings(lines,intersections,urban)
   .filter(it=>it.maxW>=10).map(it=>({...it}));
  const addMesh=(builder,mat,cast=false)=>{if(!builder.idx.length)return;
   const m=builder.mesh(mat);m.castShadow=cast;m.receiveShadow=true;worldGroup.add(m)};
@@ -1515,7 +1628,7 @@ function buildWorld(data){
     :pMat([0x2f6db3,0xd8542e,0x1e9e5a,0xf0b429,0x7a4a9e][bbCount%5],.6));
   panel.position.set(bx,src.base+src.h*0.78,bz);
   panel.rotation.y=Math.atan2(fx,fz);panel.castShadow=true;worldGroup.add(panel);bbCount++}
- const props=generateProps({nodeProps,intersections,rooftops,urban,rural,piers,signalized});
+ _bl('markings+meshes');const props=(params.get('skip')||'').includes('props')?new THREE.Group():generateProps({nodeProps,intersections,rooftops,urban,rural,piers,signalized});_bl('props');
  if(smallPropsGroup)smallPropsGroup.visible=lastFps>=24;
  objectCounts.billboard=bbCount;objectCounts.total=(objectCounts.total||0)+bbCount;
  worldGroup.add(props);
@@ -1524,7 +1637,7 @@ function buildWorld(data){
   if(!d){d=document.createElement('div');d.id='debugStats';d.style.display='none';document.body.appendChild(d)}
   d.textContent=JSON.stringify({objects:objectCounts,markings:markingCounts,
    terrain:{source:terrain.source,range:terrain.range,median:Math.round(terrain.median),factor:terrain.factor},
-   bridges:bridgeCount,tunnels:tunnelCount,water:waterCount,colliders:propColliders.length,
+   bridges:bridgeCount,tunnels:tunnelCount,water:waterCount,colliders:propColliders.length,grades:roadGradeStats,
    roads:roadCount,buildings:buildCount})}
  $('streamState').textContent=`OSM 500m 已串流 · 高程 ${terrain.range[0]}–${terrain.range[1]}m`;
  return{roadCount,buildCount,bridgeCount,tunnelCount,waterCount};
@@ -1560,7 +1673,7 @@ async function fetchOSM(center){
  throw last;
 }
 let streamToken=0,lastWorldStats=null;
-async function streamAround(center,force=false){
+async function streamAround(center,force=false){if(params.has('debug'))console.log('[stream] start',center.lat,center.lon,force);
  if(loading&&!force)return lastWorldStats;
  const token=++streamToken;loading=true;$('streamState').textContent='OSM 串流載入中…';
  try{const[data]=await Promise.all([fetchOSM(center),fetchTerrain(center)]);
@@ -1599,11 +1712,13 @@ const brakeMat=new THREE.MeshStandardMaterial({color:0x7a1010,emissive:0xff1a1a,
 for(const bx of[-0.56,0.56]){const bl=new THREE.Mesh(new THREE.BoxGeometry(0.52,0.11,0.05),brakeMat);
  bl.position.set(bx,0.64,-2.16);car.add(bl)}
 const brakeGlow=new THREE.PointLight(0xff2a2a,0,7,2);brakeGlow.position.set(0,0.7,-2.6);car.add(brakeGlow);
-let frontWheels=[],spinWheels=[];
+let frontWheels=[],spinWheels=[];const carShellMats=[],carCockpitHide=[];
 let carLoaded=false,carFailed=false;
 const carReady=new Promise(res=>{
  new GLTFLoader().load('assets/car.glb',gltf=>{const m=gltf.scene;
-  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;
+    if(o.material&&['RM_Paint','RM_Carbon','RM_Glass','RM_CarbonFlat'].includes(o.material.name)&&!carShellMats.includes(o.material))carShellMats.push(o.material);
+    if(o.material&&['RM_Carbon','RM_CarbonFlat','RM_Glass'].includes(o.material.name))carCockpitHide.push(o)}
    if(o.name==='Wheel_FL'||o.name==='Wheel_FR')frontWheels.push(o);
    if(o.name.startsWith('Spin_'))spinWheels.push(o)});
   car.remove(carVisual);carVisual=m;car.add(m);carLoaded=true;res(true)},
@@ -1642,8 +1757,9 @@ function resetToRoad(){const n=nearestRoad(P.pos);if(!n)return;
  const pt=laneOffsetPoint(n.q,dir,n.w);
  P.pos.set(pt.x,0,pt.z);P.yaw=Math.atan2(dir.x,dir.y);resetPhys();
  P.pos.y=groundHeightAt(P.pos.x,P.pos.z,nearestRoad(P.pos))+0.02;
+ susp.y=null;susp.vy=0;
  car.position.copy(P.pos);car.rotation.y=P.yaw;camSnap=true;toast('已回路面')}
-function spawn(){
+function spawn(){if(params.has('debug'))console.log('[spawn] start',roadSegments.length,buildings.length);
  // Sample candidate points along segments (not just closest point), both
  // directions on two-way roads. Hard requirements: spawn clear, camera
  // pullback corridor (12m behind, at chase-cam height) clear of buildings,
@@ -1704,6 +1820,7 @@ function spawn(){
  P.pos.y=groundHeightAt(P.pos.x,P.pos.z,nearestRoad(P.pos))+0.02;
  car.position.copy(P.pos);car.rotation.y=P.yaw;
  blobShadow.position.set(P.pos.x,P.pos.y+0.045,P.pos.z);blobShadow.rotation.z=-P.yaw;
+ susp.y=null;susp.vy=0;susp.pitch=0;susp.roll=0;
  lastSpawn={name:best.seg.name||'',cls:best.seg.cls,w:best.w,dist:Math.round(best.dist),
   nearBuilding:Math.round(best.nearB*10)/10,bridge:!!best.seg.bridge};
  resetPhys();return true}
@@ -1747,7 +1864,7 @@ function collideBuildings(){const r=1.0;
    TCS/ABS/EBD/ESC on (RM GT defaults), semi tire at working temp = factor 1.0,
    setup defaults rollBias .53 / brakeBias .65 / aeroBal .40. 240Hz substeps. */
 const CAR={m:1350,g:9.81,L:2.84,a:1.335,b:1.505,h:0.52,track:1.58,Iz:2600,
- CdA:0.62,ClA:1.4,muAsphalt:1.10,muGrass:0.45,gearTops:[0,58,92,128,168,212,262]};
+ CdA:0.62,ClA:1.4,muAsphalt:1.28,muGrass:0.50,gearTops:[0,58,92,128,168,212,262]};
 const clampN=THREE.MathUtils.clamp;
 function tireCap(Nt,mu){Nt=Math.max(0,Nt);return mu*Nt*Math.pow(Math.max(Nt,1)/(CAR.m*CAR.g/4),-0.12)}
 function axleCap(N,mu,dLat){const half=Math.max(0,N/2),d=Math.min(Math.abs(dLat),half*0.95);
@@ -1762,8 +1879,13 @@ function gearRpm(kmh,gas){const tops=CAR.gearTops;
  return{gear:String(g),rpm:3200+clampN((kmh-lo)/(tops[g]-lo),0,1)*5000}}
 function physSub(S,inp,dt,env){
  const m=CAR.m,g=CAR.g,vx=S.vx,vy=S.vy,om=S.om,speed=Math.abs(vx);
- let lock=THREE.MathUtils.lerp(0.58,0.10,clampN(speed/42,0,1));
- if(vx<-0.5)lock=Math.min(lock,0.34);
+ // speed-sensitive lock: big at city/hairpin speed, calm at highway speed
+ const LOCK=[[0,0.72],[3,0.64],[8.3,0.44],[16.7,0.27],[25,0.18],[42,0.11]];
+ let lock=LOCK[LOCK.length-1][1];
+ for(let i=1;i<LOCK.length;i++)if(speed<=LOCK[i][0]){
+  lock=THREE.MathUtils.lerp(LOCK[i-1][1],LOCK[i][1],
+   (speed-LOCK[i-1][0])/(LOCK[i][0]-LOCK[i-1][0]));break}
+ if(vx<-0.5)lock=Math.min(lock,0.40);
  const delta=inp.steer*lock,gasAmt=inp.gasAmt||0;
  if(S.prevGasAmt>0.7&&gasAmt<0.25&&Math.abs(S.aLatF)>3&&speed>12)S.liftT=0.45;
  S.liftT=Math.max(0,(S.liftT||0)-dt);S.prevGasAmt=gasAmt;
@@ -1777,15 +1899,15 @@ function physSub(S,inp,dt,env){
  const capF=axleCap(Nf,env.mu,dLatTot*0.53);
  let capR=axleCap(Nr,env.mu,dLatTot*0.47);
  if(gasAmt>0.05)capR*=1+0.08*gasAmt*Math.min(1,Math.abs(S.aLatF)/8);
- if(S.liftT>0)capR*=1-0.03*(S.liftT/0.45);
+ if(S.liftT>0)capR*=1-0.015*(S.liftT/0.45);
  const vxE=Math.sign(vx||1)*Math.max(speed,3.0);
  const alphaF=(vy+CAR.a*om)/vxE-delta,alphaR=(vy-CAR.b*om)/vxE;
  const relaxV=vx<-0.5?Math.max(speed,7):speed;
  S.alphaFf+=(alphaF-S.alphaFf)*Math.min(1,relaxV*dt/0.22);
  S.alphaRf+=(alphaR-S.alphaRf)*Math.min(1,relaxV*dt/0.20);
- let FyF=magicLat(S.alphaFf,capF,9.5),FyR=magicLat(S.alphaRf,capR,12.5);
+ let FyF=magicLat(clampN(S.alphaFf,-0.24,0.24),capF*1.08,11),FyR=magicLat(clampN(S.alphaRf,-0.22,0.22),capR*1.04,15);
  if(vx>0&&gasAmt>0.55&&Math.abs(S.aLatF)>4)
-  FyR*=1-0.12*gasAmt*Math.min(1,(Math.abs(S.aLatF)-3.5)/5);
+  FyR*=1-0.07*gasAmt*Math.min(1,(Math.abs(S.aLatF)-3.5)/5);
  const gr=gearRpm(vx*3.6,gasAmt>0.05);
  let FxF=0,FxR=0;
  if(gasAmt>0.02&&vx>-0.5){
@@ -1798,7 +1920,7 @@ function physSub(S,inp,dt,env){
  if(gasAmt>0.02&&vx<=-0.5){const dem=m*5.2*gasAmt;FxF+=dem*0.62;FxR+=dem*0.38}
  const brakeDem=inp.brakeAmt||0;
  if(brakeDem>0){
-  if(vx>0.6){const dem=m*13.4*brakeDem;
+  if(vx>0.6){const dem=m*15.5*brakeDem;
    const biasF=0.65+0.23*Math.min(1,Math.abs(S.aLatF)/9);
    FxF-=Math.min(dem*biasF,capF*0.96);FxR-=Math.min(dem*(1-biasF),capR*0.96);
   }else{const taper=clampN((8.3+vx)/3.0,0,1);
@@ -1817,36 +1939,46 @@ function physSub(S,inp,dt,env){
  Fx-=Math.sign(vx)*(130+(env.offroad?850:0))*Math.min(1,speed/2);
  const Fy=FyF+FyR,ax=Fx/m+om*vy,ay=Fy/m-om*vx;
  const kinOm=vx/CAR.L*Math.tan(delta),rev=vx<-0.5;
- const blend=rev?clampN((speed-2)/6,0,0.35):clampN(speed/4,0,1);
+  const blend=rev?clampN((speed-2)/6,0,0.35):clampN(speed/6,0,1);
  let dOm=(CAR.a*FyF-CAR.b*FyR)/CAR.Iz-S.om*(0.95+(rev?1.3:0));
  if(vx>8&&brakeDem>0.12&&Math.abs(delta)>0.015)
   dOm+=Math.sign(delta)*brakeDem*Math.min(1,speed/34)*0.10;
- if(vx>6){const omGrip=env.mu*g*0.88/speed,omT=clampN(kinOm,-omGrip,omGrip);
-  if(Math.abs(S.om)>Math.abs(omT)&&S.om*omT>0)dOm-=3.6*(S.om-omT);
+  if(vx>6){const omGrip=env.mu*g*0.95/speed,omT=clampN(kinOm,-omGrip,omGrip);
+  if(Math.abs(S.om)>Math.abs(omT)&&S.om*omT>0)dOm-=4.5*(S.om-omT);
   const drift=Math.atan2(vy,Math.max(speed,3));
-  if(!inp.hand&&Math.abs(drift)>0.13)dOm-=2.2*(drift-Math.sign(drift)*0.13)*Math.sign(vx||1)}
- S.om+=dOm*dt*blend+(kinOm-S.om)*Math.min(1,dt*(rev?14:10))*(1-blend);
+  if(!inp.hand&&Math.abs(drift)>0.10)dOm-=3.2*(drift-Math.sign(drift)*0.10)*Math.sign(vx||1)}
+ S.om+=dOm*dt*blend+(kinOm-S.om)*Math.min(1,dt*(rev?14:14))*(1-blend);
  S.vx+=ax*dt;
  S.vy+=ay*dt*blend+((CAR.b*kinOm)-S.vy)*Math.min(1,dt*(rev?14:8))*(1-blend);
  if(rev&&Math.abs(inp.steer)<0.05){const dk=Math.exp(-dt*7);S.vy*=dk;S.om*=dk}
  if(gasAmt<0.02&&brakeDem<0.02&&Math.abs(S.vx)<0.3&&speed<0.6)S.vx=0;
- S.vx=clampN(S.vx,-8.3,64);S.vy=clampN(S.vy,rev?-6:-18,rev?6:18);S.om=clampN(S.om,-2.2,2.2);
+ S.vx=clampN(S.vx,-8.3,64);S.vy=clampN(S.vy,rev?-6:-12,rev?6:12);S.om=clampN(S.om,-2.2,2.2);
  S.aLongF+=((Fx/m)-S.aLongF)*Math.min(1,dt*7);
  S.aLatF+=((Fy/m)-S.aLatF)*Math.min(1,dt*7);
  S.diag={gear:gr.gear,rpm:gr.rpm,delta};
 }
 function steerShape(cur,target,dt,speed){
- const rampIn=THREE.MathUtils.lerp(4.2,3.4,clampN(speed/25,0,1));
- const rate=target===0?7.0:((cur!==0&&Math.sign(target)!==Math.sign(cur))?5.0:rampIn);
+ const rampIn=THREE.MathUtils.lerp(6.5,4.6,clampN(speed/25,0,1));
+ const rate=target===0?9.0:((cur!==0&&Math.sign(target)!==Math.sign(cur))?7.0:rampIn);
  return cur+clampN(target-cur,-rate*dt,rate*dt)}
-function steerEffective(s){return Math.sign(s)*Math.pow(Math.abs(s),1.35)}
+function steerEffective(s){return Math.sign(s)*Math.pow(Math.abs(s),1.15)}
 function groundHeightAt(x,z,near){
  const th=heightAt(x,z);
- if(near&&near.seg){const segH=THREE.MathUtils.lerp(near.seg.ha,near.seg.hb,near.t);
-  if(near.seg.bridge&&near.dist<near.w/2+1.2)return segH;
-  if(near.dist<near.w/2+0.6)return segH;
-  if(near.dist<near.w/2+4){const k=(near.dist-near.w/2-0.6)/3.4;return segH+(th-segH)*k}}
+ if(near&&near.seg){ // sample point's own projection (was: centre t for all points)
+  const r=segPointDist(x,z,near.seg);
+  const segH=THREE.MathUtils.lerp(near.seg.ha,near.seg.hb,r.t);
+  if(near.seg.bridge&&r.d<near.w/2+1.2)return segH;
+  if(r.d<near.w/2+0.6)return segH;
+  if(r.d<near.w/2+4){const k=(r.d-near.w/2-0.6)/3.4;return segH+(th-segH)*k}}
  return th}
+/* 4-wheel ground sampling + spring suspension: tires stay planted on grades,
+   pitch/roll follow the road plane, no centre-point float/sink/pitch snap. */
+const susp={y:null,vy:0,pitch:0,roll:0};
+function sampleWheels(near){
+ const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw),rx=fz,rz=-fx; // local +x side
+ const offs=[[1.30,0.81],[1.30,-0.81],[-1.30,0.81],[-1.30,-0.81]]; // FL FR RL RR (GLB)
+ return offs.map(([lon,lat])=>groundHeightAt(
+  P.pos.x+fx*lon+rx*lat,P.pos.z+fz*lon+rz*lat,near))}
 car.rotation.order='YXZ';
 function stepPhysics(dt){
  const steerIn=(input.right?1:0)-(input.left?1:0);
@@ -1856,11 +1988,10 @@ function stepPhysics(dt){
  const offroad=!!near&&near.dist>near.w/2+0.5;
  const env={mu:offroad?CAR.muGrass:CAR.muAsphalt,offroad};
  const inp={steer:steerEff,gasAmt:input.gas?1:0,brakeAmt:input.brake?1:0,hand:!!input.hand};
- // slope gravity along heading
- {const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw);
-  const hA=groundHeightAt(P.pos.x+fx*3,P.pos.z+fz*3,near),hB=groundHeightAt(P.pos.x-fx*3,P.pos.z-fz*3,near);
-  const grade=THREE.MathUtils.clamp((hA-hB)/6,-0.2,0.2);
-  P.vx-=9.81*grade*dt*0.85;P.grade=grade}
+ // slope gravity from the 4-wheel ground plane (front axle vs rear axle)
+ {const wh=sampleWheels(near);
+  const grade=THREE.MathUtils.clamp(((wh[0]+wh[1])/2-(wh[2]+wh[3])/2)/2.6,-0.12,0.12);
+  P.vx-=9.81*grade*dt*0.75;P.grade=grade;P.wheelH=wh}
  const n=Math.max(1,Math.ceil(dt/(1/240))),h=dt/n;
  for(let i=0;i<n;i++){
   physSub(P,inp,h,env);
@@ -1883,14 +2014,28 @@ function stepPhysics(dt){
     if(vn>3&&navigator.vibrate)navigator.vibrate(40)}}}
  P.speed=P.vx;
  const nearNow=nearestRoadCached(performance.now());
- const targetY=groundHeightAt(P.pos.x,P.pos.z,nearNow)+0.02;
- P.pos.y+=(targetY-P.pos.y)*Math.min(1,dt*14);
- if(Math.abs(targetY-P.pos.y)>2.5)P.pos.y=targetY;
+ const wh=sampleWheels(nearNow);P.wheelH=wh;
+ const front=(wh[0]+wh[1])/2,rear=(wh[2]+wh[3])/2;
+ const left=(wh[0]+wh[2])/2,right=(wh[1]+wh[3])/2;
+ const targetY=(front+rear)/2+0.015; // GLB tyre bottom sits at local y~0
+ if(susp.y===null||Math.abs(targetY-susp.y)>1.4){susp.y=targetY;susp.vy=0}
+ // critically-damped-ish spring: follows grade changes without lag-float or snap
+ const acc=(targetY-susp.y)*110-susp.vy*19;
+ susp.vy+=acc*dt;susp.y+=susp.vy*dt;
+ susp.y=clampN(susp.y,targetY-0.30,targetY+0.30);
+ P.pos.y=susp.y;
+ const pitchT=-Math.atan2(front-rear,2.6)
+  +clampN(P.aLongF*0.0035,-0.035,0.035); // subtle accel squat / brake dive
+ const rollT=clampN(Math.atan2(left-right,1.62)*0.85,-0.12,0.12)
+  +clampN(-P.aLatF*0.004,-0.04,0.04); // subtle body roll
+ const kP=Math.min(1,dt*9);
+ susp.pitch+=(pitchT-susp.pitch)*kP;
+ susp.roll+=(rollT-susp.roll)*kP;
  car.position.copy(P.pos);car.rotation.y=P.yaw;
- blobShadow.position.set(P.pos.x,targetY+0.045,P.pos.z);
+ blobShadow.position.set(P.pos.x,targetY+0.03,P.pos.z);
  blobShadow.rotation.z=-P.yaw;
- car.rotation.x=-Math.atan(THREE.MathUtils.clamp(P.grade||0,-0.25,0.25));
- car.rotation.z=clampN(-P.aLatF*0.006,-0.05,0.05);
+ car.rotation.x=susp.pitch;
+ car.rotation.z=susp.roll;
 }
 
 // ---------- Sprint ----------
@@ -2006,11 +2151,22 @@ $('menuPanel').addEventListener('click',e=>{if(e.target.closest('button'))closeM
 document.addEventListener('pointerdown',e=>{
  if($('menuPanel').classList.contains('open')&&
     !e.target.closest('#menuPanel,#menuBtn'))closeMenu()});
-let camSnap=true;
-function updateCamera(dt){const f=new THREE.Vector3(Math.sin(P.yaw),0,Math.cos(P.yaw));
+let camSnap=true;const cockpitEye={x:0.30,y:0.94,z:0.05};
+let lastCamMode=-1;
+function updateCamera(dt){
+ if(camMode!==lastCamMode){lastCamMode=camMode;
+  for(const mt of carShellMats){mt.side=camMode===3?THREE.FrontSide:THREE.DoubleSide;mt.needsUpdate=true}
+  for(const o of carCockpitHide)o.visible=camMode!==3}const f=new THREE.Vector3(Math.sin(P.yaw),0,Math.cos(P.yaw));
  let target,look;
- if(camMode===3){target=P.pos.clone().addScaledVector(f,-.15);target.y=P.pos.y+1.12;look=P.pos.clone().addScaledVector(f,35);look.y=P.pos.y+.75}
- else if(camMode===4){target=P.pos.clone().addScaledVector(f,1.55);target.y=P.pos.y+1.02;look=P.pos.clone().addScaledVector(f,35);look.y=P.pos.y+.8}
+ const rgt=new THREE.Vector3(f.z,0,-f.x); // local +x (driver side in GLB)
+ if(camMode===3){ // cockpit: eye at driver head, wheel+dash low in frame, roof edge only
+  target=P.pos.clone().addScaledVector(f,cockpitEye.z).addScaledVector(rgt,cockpitEye.x);
+  target.y=P.pos.y+cockpitEye.y;
+  look=P.pos.clone().addScaledVector(f,35).addScaledVector(rgt,cockpitEye.x);
+  look.y=P.pos.y+cockpitEye.y-0.27}
+ else if(camMode===4){ // hood view, separate from cockpit
+  target=P.pos.clone().addScaledVector(f,1.55);target.y=P.pos.y+1.02;
+  look=P.pos.clone().addScaledVector(f,35);look.y=P.pos.y+.8}
  else if(camMode===2){ // 360 free orbit around car, offset kept vs heading
   if(orbit.recenter&&performance.now()-orbit.lastTouch>4000){
    let dy=((orbit.yaw+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
@@ -2043,6 +2199,8 @@ function updateCamera(dt){const f=new THREE.Vector3(Math.sin(P.yaw),0,Math.cos(P
     if(buildingBlocks(q.x,q.z,q.y-0.4,0.7)){clear=false;break}}
    if(clear){target=cand;break}}
   if(!target){target=P.pos.clone().addScaledVector(f,-2.2);target.y=P.pos.y+7.5}}
+ const fovT=camMode===3?68:camMode===4?64:62;
+ if(Math.abs(camera.fov-fovT)>0.1){camera.fov+=(fovT-camera.fov)*Math.min(1,dt*8);camera.updateProjectionMatrix()}
  if(camSnap||buildingBlocks(camera.position.x,camera.position.z,camera.position.y-0.4,0.5)){
   camera.position.copy(target);camSnap=false}
  else camera.position.lerp(target,Math.min(1,dt*(camMode>=3?30:camMode===2?14:5)));
@@ -2175,6 +2333,6 @@ window.__rmow={P,sprint,input,streamAround,startDrive,newSprint,stepPhysics,phys
  heightAt,groundHeightAt,get roads(){return roadSegments.length},get buildings(){return buildings.length},
  get objects(){return objectCounts},get markings(){return markingCounts},
  get terrain(){return{source:terrain.source,range:terrain.range,median:terrain.median,factor:terrain.factor}},
- get bridges(){return roadSegments.filter(s=>s.bridge).length},
- get colliders(){return propColliders.length},get spawnInfo(){return lastSpawn},get carLoaded(){return carLoaded},carReady,get frontWheels(){return frontWheels.length},get street(){return $('streetName').textContent},closeMenu,orbit,setCam(m){camMode=m;camSnap=true},get camMode(){return camMode},get region(){return REGION},get biome(){return BIOME},get globeOpen(){return globeOpen},showGlobe,showMap,globeGo,spawn,resetToRoad,setSatellite,get satOn(){return satOn},scene,camera,ground};
+ get bridges(){return roadSegments.filter(s=>s.bridge).length},get grades(){return roadGradeStats},get susp(){return susp},
+ get colliders(){return propColliders.length},get spawnInfo(){return lastSpawn},get carLoaded(){return carLoaded},carReady,get frontWheels(){return frontWheels.length},get street(){return $('streetName').textContent},closeMenu,orbit,setEye(x,y,z){cockpitEye.x=x;cockpitEye.y=y;cockpitEye.z=z;camSnap=true},setCam(m){camMode=m;camSnap=true},get camMode(){return camMode},get region(){return REGION},get biome(){return BIOME},get globeOpen(){return globeOpen},showGlobe,showMap,globeGo,spawn,resetToRoad,setSatellite,get satOn(){return satOn},scene,camera,ground};
 </script></body></html>
