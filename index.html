@@ -97,7 +97,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 #loadTip{font-size:13px;color:#9db8cc;max-width:320px;line-height:1.55}
 </style></head><body class="picker">
 <div id="game"></div>
-<div id="hud" class="panel"><b>RM OPEN WORLD</b> <span style="color:#ffd84d;font-weight:900">v2.4.2</span><div class="sub"><span id="placeName">台灣</span><br><span id="fps">-- FPS</span> · <span id="worldStats">載入中</span><br><span id="streamState">OSM 串流準備中</span></div></div>
+<div id="hud" class="panel"><b>RM OPEN WORLD</b> <span style="color:#ffd84d;font-weight:900">v2.4.3</span><div class="sub"><span id="placeName">台灣</span><br><span id="fps">-- FPS</span> · <span id="worldStats">載入中</span><br><span id="streamState">OSM 串流準備中</span></div></div>
 <div id="sprint" class="panel"><div id="sprintTitle">衝刺賽</div><div id="sprintInfo">到達黃色光柱<br>-- m · 0.0s</div></div>
 <canvas id="minimap" width="264" height="264"></canvas>
 <div id="streetPlate"><div id="streetName">—</div><div id="streetSub"></div></div>
@@ -117,7 +117,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 <div id="toast"></div>
 
 <div id="globeOverlay">
- <div id="globeHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.4.2</span></h1>
+ <div id="globeHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.4.3</span></h1>
   <p>一顆地球，放大到任何城市開車。拖曳旋轉、雙指放大、點地球選出生點。</p>
   <div id="globeSearchRow"><input id="globeSearch" placeholder="搜尋全球地點，例如：東京澀谷" enterkeyhint="search"><button class="btn secondary" id="globeSearchBtn">搜尋</button></div>
   <div id="globeResults"></div>
@@ -135,7 +135,7 @@ body.picker #hud,body.picker #sprint,body.picker #minimap,body.picker #speed,bod
 </div>
 
 <div id="mapOverlay">
- <div id="mapHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.4.2</span></h1><p>拖曳地球、放大選出生點，手機即時串流周邊 950m 真實道路、建築與街道物件。</p>
+ <div id="mapHead"><h1>RM OPEN WORLD <span style="color:#ffd84d;font-size:18px">v2.4.3</span></h1><p>拖曳地球、放大選出生點，手機即時串流周邊 950m 真實道路、建築與街道物件。</p>
   <div id="searchRow"><input id="search" placeholder="搜尋全球地點，例如：巴黎凱旋門" enterkeyhint="search"><button class="btn secondary" id="searchBtn">搜尋</button></div>
   <div id="results"></div>
   <div id="presets"></div>
@@ -2557,7 +2557,14 @@ async function fetchOSM(center,onProgress,opts={}){
  if(params.get('osmurl')){const r=await fetch(params.get('osmurl'));return flattenOSM(await r.json())}
  const radii=opts.prefetch?[950]:opts.initial?[400,550]:opts.expand?[700,950]:[950,700,550];
  const query=r=>`[out:json][timeout:18];(way["highway"](around:${r},${center.lat},${center.lon});way["building"](around:${r},${center.lat},${center.lon});relation["building"](around:${r},${center.lat},${center.lon});way["natural"~"^(water|beach|sand|wood|coastline)$"](around:${r+120},${center.lat},${center.lon});way["waterway"~"^(river|stream|canal|riverbank)$"](around:${r+120},${center.lat},${center.lon});way["leisure"~"^(park|pitch|marina)$"](around:600,${center.lat},${center.lon});way["landuse"~"^(grass|forest|meadow|commercial|retail|industrial|port|harbour)$"](around:650,${center.lat},${center.lon});way["aeroway"~"^(runway|taxiway|apron|terminal|aerodrome)$"](around:${r},${center.lat},${center.lon});way["man_made"~"^(pier|breakwater|crane)$"](around:${r},${center.lat},${center.lon});way["highway"="pedestrian"]["area"="yes"](around:600,${center.lat},${center.lon});way["area:highway"](around:600,${center.lat},${center.lon});way["place"="square"](around:600,${center.lat},${center.lon});node["natural"="tree"](around:${Math.min(r,450)},${center.lat},${center.lon});node["highway"~"^(bus_stop|street_lamp)$"](around:${Math.min(r,450)},${center.lat},${center.lon});node["amenity"~"^(bench|waste_basket)$"](around:${Math.min(r,450)},${center.lat},${center.lon});node["emergency"="fire_hydrant"](around:${Math.min(r,450)},${center.lat},${center.lon}););out geom;`;
- const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
+ // verified 2026-12-30 from Beiyi query: de/fr/mail.ru answer w/ CORS *,
+ // private.coffee + kumi intermittently 504, nchc drops the connection.
+ // Old pair-race attempt2 was kumi+nchc only -> guaranteed fallback spawn.
+ const endpoints=['https://overpass-api.de/api/interpreter',
+  'https://overpass.openstreetmap.fr/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter'];
  if(!opts.initial&&!opts.expand&&!opts.prefetch){ // prefetched cell: instant hit,
   // incl. a nearby prefetched centre (stream centre rarely equals prefetch centre)
   for(const r of[950,700,550]){const key=center.lat.toFixed(3)+','+center.lon.toFixed(3)+'/'+r;
@@ -2573,19 +2580,39 @@ async function fetchOSM(center,onProgress,opts={}){
  for(let attempt=0;attempt<radii.length;attempt++){
   const r=radii[attempt],key=center.lat.toFixed(3)+','+center.lon.toFixed(3)+'/'+r;
   if(cache.has(key)){const v=cache.get(key);cache.delete(key);cache.set(key,v);return v}
+  try{const raw=localStorage.getItem('rmow_osm_'+key); // repeat visits (Beiyi) survive a bad Overpass minute
+   if(raw){const rec=JSON.parse(raw);
+    if(Date.now()-rec.t<7*864e5&&rec.d&&rec.d.elements){rec.d.__radius=r;cache.set(key,rec.d);return rec.d}
+    localStorage.removeItem('rmow_osm_'+key)}}catch(e){}
   if(onProgress)onProgress(attempt+1,radii.length,r);
-  const one=async ep=>{const ctl=new AbortController();
-   const to=setTimeout(()=>ctl.abort(),r>=950?11000:r>=700?9000:7000);
+  const ctls=[];
+  const one=async ep=>{const ctl=new AbortController();ctls.push(ctl);
+   const to=setTimeout(()=>ctl.abort(),r>=950?14000:r>=700?12000:10000);
    try{const resp=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(query(r)),
      headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},signal:ctl.signal});
     if(!resp.ok)throw new Error(resp.status);const data=flattenOSM(await resp.json());
-    if(!(data.elements||[]).some(e=>e.tags&&e.tags.highway))throw new Error('empty');
+    if(!(data.elements||[]).some(e=>e.tags&&e.tags.highway)){const er=new Error('empty');er.empty=true;throw er}
     data.__radius=r;return data}finally{clearTimeout(to)}};
-  try{ // race two endpoints: dense-city 60-101s waits were single-endpoint queues
-   const data=await Promise.any([one(endpoints[attempt%3]),one(endpoints[(attempt+1)%3])]);
+  try{ // hedged race: stagger endpoints, first real answer wins, abort losers.
+   // A single slow/504 endpoint can no longer sink the whole spawn.
+   const data=await new Promise((resolve,reject)=>{
+    let pending=endpoints.length,settled=false;const errs=[];
+    endpoints.forEach((ep,i)=>{
+     setTimeout(()=>{if(settled){pending--;return}
+      one(ep).then(d=>{if(!settled){settled=true;
+        for(const c of ctls)try{c.abort()}catch(e){}
+        resolve(d)}}).catch(e=>{errs.push(e);
+        if(--pending===0&&!settled){settled=true;
+         const er=new Error('overpass all failed');
+         er.empty=errs.length>0&&errs.every(x=>x&&x.empty);reject(er)}});
+     },[0,900,2200,4200,7000][i]||7000)});
+   });
    cache.set(key,data);while(cache.size>12)cache.delete(cache.keys().next().value);
+   try{const raw=JSON.stringify({t:Date.now(),d:data});
+    if(raw.length<900000)localStorage.setItem('rmow_osm_'+key,raw)}catch(e){}
    return data;
-  }catch(e){last=e;if(attempt<radii.length-1)await new Promise(res=>setTimeout(res,500+attempt*700))}}
+  }catch(e){last=e;if(e&&e.empty)break; // every endpoint agrees: truly no road here
+   if(attempt<radii.length-1)await new Promise(res=>setTimeout(res,500+attempt*700))}}
  throw last;
 }
 
@@ -2627,11 +2654,21 @@ async function streamAround(center,force=false,opts={}){
   // hard deadline: dense cities (Shibuya) must become playable, never spin
   // forever. On deadline we fall through to the fallback network and the
   // background retry swaps real roads in when Overpass finally answers.
-  const deadlineMs=opts.initial?18000:26000;
-  const work=Promise.allSettled([
-   fetchOSM(center,(a,n,r)=>setState(`下載道路 ${r}m（嘗試 ${a}/${n}）`),{initial:!!opts.initial,expand:!!opts.expand}),
-   fetchTerrain(center)]);
-  const timed=await Promise.race([work,new Promise(res=>setTimeout(()=>res('__deadline'),deadlineMs))]);
+  const deadlineMs=opts.initial?0:30000; // initial: NO deadline->fallback.
+  // Spawn must be real roads; the loading screen stays up and we retry.
+  let osmWork=fetchOSM(center,(a,n,r)=>setState(`下載道路 ${r}m（嘗試 ${a}/${n}）`),{initial:!!opts.initial,expand:!!opts.expand});
+  if(opts.initial)osmWork=(async()=>{
+   for(let round=1;;round++){
+    try{return await osmWork}catch(e){
+     if(e&&e.empty)throw e; // all endpoints agree there is no road
+     if(round>=6)throw e;
+     if(token!==streamToken)throw e;
+     setState(`OSM 連線失敗，重新連線中（第 ${round} 次）`);
+     if(opts.initial)loadProgress(Math.min(86,40+round*7),`OSM 連線失敗，重新連線中（第 ${round} 次）`);
+     await new Promise(res=>setTimeout(res,1500*round));
+     osmWork=fetchOSM(center,(a,n,r)=>setState(`下載道路 ${r}m（嘗試 ${a}/${n}）`),{initial:true})}}})();
+  const work=Promise.allSettled([osmWork,fetchTerrain(center)]);
+  const timed=deadlineMs?await Promise.race([work,new Promise(res=>setTimeout(()=>res('__deadline'),deadlineMs))]):await work;
   const[osmR,terrR]=timed==='__deadline'
    ?[{status:'rejected',reason:new Error('deadline '+deadlineMs+'ms')},{status:'rejected',reason:new Error('deadline')}]
    :timed;
@@ -2648,11 +2685,14 @@ async function streamAround(center,force=false,opts={}){
     if(worldRadius<950)setTimeout(()=>{if(playing&&!loading)streamAround(center,true,{expand:true})},9000)
   }else{
    console.error('streamAround failed',osmR.reason);
-   lastWorldStats={...(await buildWorldAsync(fallbackWorld())),fallback:true};
-   streamCenter={...center};streamFallback=true;
-   setState('OSM 連線失敗 · 備援路網（自動重試中）');
-   if(opts.initial)toast('先用備援路網，背景載入真實道路');
-   if(playing&&streamRetryCount<5){
+   // NEVER replace real roads / spawn with the fallback grid. Initial load
+   // already retried on the loading screen; report failure so startDrive
+   // returns to the globe. Mid-drive: keep the current world, retry behind.
+   streamFallback=true; // degraded flag only; world on screen stays real
+   if(opts.initial){lastWorldStats={roadCount:0,buildCount:0,fallback:false,
+     networkFail:!(osmR.reason&&osmR.reason.empty)};return lastWorldStats}
+   setState('OSM 連線失敗 · 保留目前道路（自動重試中）');
+   if(playing&&streamRetryCount<8){
     streamRetryCount++;
     clearTimeout(streamRetryTimer);
     streamRetryTimer=setTimeout(()=>{
@@ -2662,9 +2702,8 @@ async function streamAround(center,force=false,opts={}){
  }catch(e){ // buildWorld itself threw: never leave loading stuck / counts frozen
   console.error('streamAround build failed',e);
   if(token===streamToken){
-   try{lastWorldStats={...(await buildWorldAsync(fallbackWorld())),fallback:true};streamFallback=true}
-   catch(e2){console.error(e2)}
-   setState('生成失敗 · 備援路網（自動重試中）');
+   streamFallback=true; // keep current real world; never fallback grid
+   setState('生成失敗 · 保留目前道路（自動重試中）');
    if(playing&&streamRetryCount<5){streamRetryCount++;
     clearTimeout(streamRetryTimer);
     streamRetryTimer=setTimeout(()=>{
@@ -3179,7 +3218,7 @@ function stepPhysics(dt){
     const f={x:Math.sin(P.yaw),z:Math.cos(P.yaw)};
     P.vx=P.vel.x*f.x+P.vel.z*f.z;P.vy=P.vel.x*(-f.z)+P.vel.z*f.x;
     if(vn>3&&navigator.vibrate)navigator.vibrate(40)}}}
- if(streamFallback){const rr=Math.hypot(P.pos.x,P.pos.z);
+ if(lastWorldStats&&lastWorldStats.fallback){const rr=Math.hypot(P.pos.x,P.pos.z);
   if(rr>520){P.pos.x*=520/rr;P.pos.z*=520/rr;P.vel.multiplyScalar(0.6);
    const f2={x:Math.sin(P.yaw),z:Math.cos(P.yaw)};
    P.vx=P.vel.x*f2.x+P.vel.z*f2.z;P.vy=P.vel.x*(-f2.z)+P.vel.z*f2.x;
@@ -3248,7 +3287,7 @@ async function sprintCandidates(){
  // 700-1400m destination: roads-only Overpass around 1500m from current position
  const c=unproject(new THREE.Vector2(P.pos.x,P.pos.z));
  const q=`[out:json][timeout:25];way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential)$"](around:1500,${c.lat},${c.lon});out geom;`;
- for(const ep of['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter']){
+ for(const ep of['https://overpass-api.de/api/interpreter','https://overpass.openstreetmap.fr/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter']){
   try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),7000);
    const r=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(q),
     headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},signal:ctl.signal});
@@ -3592,7 +3631,9 @@ async function startDrive(){if(starting)return;starting=true;
   let ok=spawn(); // spawn first: car model loads in background, never blocks
   if(!ok){ok=resetToRoad()} // snap far admin/bridge picks to carriageway
   if(!ok||(stats&&!stats.fallback&&stats.roadCount===0)){
-   playing=false;worldReady=false;loadHide();toast('這裡沒有道路，換個地點');showGlobe();return}
+   playing=false;worldReady=false;loadHide();
+   toast(stats&&stats.networkFail?'OSM 連線失敗，請再按一次開始':'這裡沒有道路，換個地點');
+   showGlobe();return}
   playing=true;worldReady=true;loadHide();if(photoOn)schedulePhotoFacades(worldGroup);
   if(mode==='sprint')newSprint();else endSprintUI();
   camSnap=true;updateCamera(0.016);updateStreetPlate();
